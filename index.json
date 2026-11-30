@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generated": "2026-11-30T14:02:49Z",
+  "generated": "2026-11-30T15:05:57Z",
   "note": "Plugin catalogue for FoxSDR. The application fetches ONLY this file until you explicitly install something. Every download is verified against the sha256 recorded here before it is placed in the plugins directory.",
   "plugins": [
     {
@@ -37,7 +37,7 @@
     {
       "id": "sstv-decoder",
       "name": "SSTV and KG-STV Image Decoder",
-      "version": "1.3.1",
+      "version": "1.3.2",
       "author": "FoxSDR project",
       "licence": "Free to use, source not published",
       "abiVersion": 3,
@@ -48,8 +48,8 @@
       "description": "Decodes slow-scan television - amateur pictures sent as audio over SSB - and builds the image on screen line by line as it arrives. The mode is identified automatically from the transmission's own VIS header, so there is nothing to select unless you want to: Martin M1 and M2, Scottie S1, S2 and DX, and PD50, PD90, PD120, PD160, PD180, PD240 and PD290 are all recognised.\n\nKG-STV is one more mode, and it is EXPERIMENTAL: type KG-STV in the Force mode field and the plugin listens for pictures (320 x 240, in 16 x 16 blocks) and short texts sent with the KG-STV amateur program (1200 baud FSK or four-level FSK, with or without a convolutional code), from USB or FM audio. Pictures of both modes go to the same gallery and the same PNG saving (off until you tick it); KG-STV texts keep their own lines in the text output. Each block carries its own check, so a damaged one is refused and the neighbours survive. KG-STV is receive only and EXPERIMENTAL: its packet format and codec are taken from the open-kgstv project, which says full compatibility with the original program is not established; nothing here has seen a signal from the original program, the tests use signals made by an encoder written from the same reading, there is no automatic frequency correction, and text in the Japanese code page shows as question marks.\n\nTune to 14.230 MHz USB, the main international calling frequency, or use one of the plugin's own presets for the other bands. A picture takes a minute or more to arrive (the PD modes take from 50 to 289 seconds), and you will see it building rather than waiting for the end.\n\nThe receiver's clock is never quite the sender's, and that shows as a slanted picture in many decoders. This one measures the difference from the transmission's sync pulses and corrects it, reporting the offset it found in parts per million. It also follows a receiver tuned off by up to about 150 Hz and corrects for it; at 200 Hz off it no longer finds the header.\n\nRobot 36 and Robot 72 are built but OFF until you switch on Robot 36/72 modes in the settings; with the switch off a Robot header is reported and ignored. They decode the sample recordings of both modes to a correct, unslanted picture, but the picture width of 320 is not stated in the source used. Robot 8, 12 and 24 and the black-and-white modes are not built.\n\nThe other 1.1.0 additions are also off until you turn them on: a sensitivity level, a forced mode, starting a picture without a VIS header (it needs five matching sync pulses), reading a callsign sent as an FSK ID after a picture, saving finished pictures as uncompressed PNG files, recording the audio of each picture, and a key that decodes a WAV file. There are also RESTART and a 0 to 10 sync-quality reading. The FSK ID format rests on a single secondary source and no recording carried one, so treat it as unverified. The PD modes, header-less starts with PD, and the tuning correction were tried on generated signals only; the Martin, Scottie and Robot modes were checked on real recordings. Written clean-room from published mode specifications, cross-checked against independently published line-rate figures.",
       "category": "broadcast",
       "experimental": false,
-      "whatsNew": "1.3.1: Finds the next picture after one that was cut off. A picture that began with a header was never ended when the signal stopped, so the decoder stayed in it and read the next header as picture lines: a recording played again, or a second station, gave nothing. After about six seconds with no sync pulse the picture is kept as it is and the decoder listens for a new header. Tried on generated signals. 1.3.0: Starts a picture whose header the old reader could not follow. A faded recording had a leader tone that swung by up to 220 Hz, so the start bit was never found although the VIS bits were clear; the decoder now also reads the header from its spectrum (the start tone, then the eight bits and their parity) and decodes the picture. A header it cannot read clearly, or whose parity or mode is wrong, still starts nothing. Tried on generated signals and on one real recording (a lower-sideband Scottie 1: no picture before, the whole picture now); the other real recordings decode as before. 1.2.2: Hears a picture sent on the other sideband. A transmission received on the wrong sideband arrives with every tone reflected, and the header was read as nothing; the decoder now recognises a reflected header (a steady tone followed by a start tone 700 Hz ABOVE it), turns every tone back, and says so. Tried on generated signals; a real recording of one has its header recognised but its noise stops the picture. 1.2.1: KG-STV in its 4-level mode now follows a signal that is off frequency by up to about 200 Hz (it decoded nothing 30 Hz off). 1.2.0: Adds the KG-STV mode (320 x 240 pictures and short texts, receive only, generated signals only): type KG-STV in Force mode to listen for it. Its pictures use the same gallery and the same PNG saving, which stay off until you tick them. Your SSTV settings are unchanged. 1.1.0: Adds the seven PD modes and Robot 36 and 72 (Robot is off until you switch it on), follows a receiver tuned up to about 150 Hz off, and can save finished pictures as PNG, decode a WAV file and record each picture's audio. Everything new is off by default. The PD modes were tried on generated signals only.",
-      "published": "2026-11-18",
+      "whatsNew": "1.3.2: Changing one setting while the decoder ran put every other setting back to its default, so saving and recording could switch off. A change now takes effect at once and leaves the rest alone. 1.3.1: Finds the next picture after one that was cut off. A picture that began with a header was never ended when the signal stopped, so the decoder stayed in it and read the next header as picture lines: a recording played again, or a second station, gave nothing. After about six seconds with no sync pulse the picture is kept as it is and the decoder listens for a new header. Tried on generated signals. 1.3.0: Starts a picture whose header the old reader could not follow. A faded recording had a leader tone that swung by up to 220 Hz, so the start bit was never found although the VIS bits were clear; the decoder now also reads the header from its spectrum (the start tone, then the eight bits and their parity) and decodes the picture. A header it cannot read clearly, or whose parity or mode is wrong, still starts nothing. Tried on generated signals and on one real recording (a lower-sideband Scottie 1: no picture before, the whole picture now); the other real recordings decode as before. 1.2.2: Hears a picture sent on the other sideband. A transmission received on the wrong sideband arrives with every tone reflected, and the header was read as nothing; the decoder now recognises a reflected header (a steady tone followed by a start tone 700 Hz ABOVE it), turns every tone back, and says so. Tried on generated signals; a real recording of one has its header recognised but its noise stops the picture. 1.2.1: KG-STV in its 4-level mode now follows a signal that is off frequency by up to about 200 Hz (it decoded nothing 30 Hz off). 1.2.0: Adds the KG-STV mode (320 x 240 pictures and short texts, receive only, generated signals only): type KG-STV in Force mode to listen for it. Its pictures use the same gallery and the same PNG saving, which stay off until you tick them. Your SSTV settings are unchanged. 1.1.0: Adds the seven PD modes and Robot 36 and 72 (Robot is off until you switch it on), follows a receiver tuned up to about 150 Hz off, and can save finished pictures as PNG, decode a WAV file and record each picture's audio. Everything new is off by default. The PD modes were tried on generated signals only.",
+      "published": "2026-11-30",
       "screenshots": [],
       "minSupportedVersion": "1.0.0",
       "homepage": "https://github.com/wonderingStars/foxsdr-plugins",
@@ -57,10 +57,10 @@
         {
           "os": "windows",
           "arch": "x64",
-          "file": "sstv-decoder-1.3.1-abi3-win-x64.dll",
-          "url": "https://raw.githubusercontent.com/wonderingStars/foxsdr-plugins/master/plugins/sstv-decoder-1.3.1-abi3-win-x64.dll",
-          "sha256": "5ae36927eb766315287607ddc463230db430c7a1f8e9460d9ee8238c6ecd8c28",
-          "sizeBytes": 367616
+          "file": "sstv-decoder-1.3.2-abi3-win-x64.dll",
+          "url": "https://raw.githubusercontent.com/wonderingStars/foxsdr-plugins/master/plugins/sstv-decoder-1.3.2-abi3-win-x64.dll",
+          "sha256": "fdf294e576866b4cd63e737babe1d3982cf1d5839c3a783b8600905933ee1927",
+          "sizeBytes": 368128
         }
       ]
     },
@@ -309,7 +309,7 @@
     {
       "id": "ils-meter",
       "name": "ILS Meter",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "author": "FoxSDR project",
       "licence": "Free to use, source not published",
       "abiVersion": 3,
@@ -320,8 +320,8 @@
       "description": "An instrument landing system's localiser and glide path are AM carriers modulated with a 90 Hz and a 150 Hz tone. Which of them is stronger, and by how much, is what a cockpit needle shows. This reads the demodulated AM audio and prints, once a second, the depth of each tone in percent of the carrier, their difference (the DDM) with its sign, and what that sign means: on a localiser 90 Hz is stronger to the left of the course, so 'fly RIGHT'; on a glide path 90 Hz is stronger above the path, so 'fly DOWN'. A localiser's Morse identification, keyed on a 1020 Hz tone and always starting with the letter I, is decoded and printed each time it is heard.\n\nTHIS IS A MEASURING DISPLAY. IT IS NOT FOR NAVIGATION: a software-defined receiver, its demodulator and its audio path are not certified for it. Tune the localiser (108.10 to 111.95 MHz) or glide-path carrier in AM and set Mode to LOC or GS. The depth can be measured only if the demodulator leaves the carrier in the audio; if it removes it, the plugin says so and shows only which tone is larger and the ratio in dB. It has been tested on generated signals only: no ILS recording was available.",
       "category": "aircraft",
       "experimental": true,
-      "whatsNew": "0.1.0: New. Tone depths, DDM with its sign and the 1020 Hz ident of a localiser, from AM audio.",
-      "published": "2026-11-11",
+      "whatsNew": "0.1.1: The LOC or GS mode now takes effect while the meter runs. Before, a saved GS went back to LOC when the meter started. 0.1.0: New. Tone depths, DDM with its sign and the 1020 Hz ident of a localiser, from AM audio.",
+      "published": "2026-11-30",
       "screenshots": [],
       "minSupportedVersion": "0.1.0",
       "homepage": "https://github.com/wonderingStars/foxsdr-plugins",
@@ -329,17 +329,17 @@
         {
           "os": "windows",
           "arch": "x64",
-          "file": "ils-meter-0.1.0-abi3-win-x64.dll",
-          "url": "https://raw.githubusercontent.com/wonderingStars/foxsdr-plugins/master/plugins/ils-meter-0.1.0-abi3-win-x64.dll",
-          "sha256": "479227273e8bbc58cdb77b4f61a94d23529c53fe49955ccb7fc5b1fd74de8157",
-          "sizeBytes": 173056
+          "file": "ils-meter-0.1.1-abi3-win-x64.dll",
+          "url": "https://raw.githubusercontent.com/wonderingStars/foxsdr-plugins/master/plugins/ils-meter-0.1.1-abi3-win-x64.dll",
+          "sha256": "0d67a24f630cab24ac77ceb0def00f1dc598d5eb67e5f4be4ea836c24083378f",
+          "sizeBytes": 186880
         }
       ]
     },
     {
       "id": "per-tester",
       "name": "Packet Error Rate Tester",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "author": "FoxSDR project",
       "licence": "Free to use, source not published",
       "abiVersion": 3,
@@ -350,8 +350,8 @@
       "description": "A radio link is tested by sending a known pseudo-random pattern and counting what comes back wrong. This reads the demodulated audio of a two-level FSK or GFSK link at a symbol rate you set, finds the symbol timing, locks to a PN9 or PN15 pattern (either polarity: it tells you if the data are inverted), and prints once a second the bits compared, the bit errors, the bit error rate, and how many packets of the length you choose had at least one error, with a 95 % interval on the packet error rate. If sync is lost it says so and searches again.\n\nIt needs something that sends the pattern: a transmitter under test, or an I/Q file such as the one tools/make_per_iq.cpp writes (FoxSDR's built-in signal generator makes tones and noise, not data). Tune the channel in narrow FM so the audio is the discriminator output, with the squelch open. Tested on generated signals: injected error counts are reproduced exactly, and on noise the receiver is within 2.0 dB of an ideal one.",
       "category": "meters-paging",
       "experimental": true,
-      "whatsNew": "0.1.0: New. PN9 and PN15 bit and packet error counting for two-level FSK audio.",
-      "published": "2026-11-11",
+      "whatsNew": "0.1.1: Saved settings are now used, and changes (counter reset included) take effect while it runs. Before, they went back to PN9, 9600 baud and 256 bits. 0.1.0: New. PN9 and PN15 bit and packet error counting for two-level FSK audio.",
+      "published": "2026-11-30",
       "screenshots": [],
       "minSupportedVersion": "0.1.0",
       "homepage": "https://github.com/wonderingStars/foxsdr-plugins",
@@ -359,10 +359,10 @@
         {
           "os": "windows",
           "arch": "x64",
-          "file": "per-tester-0.1.0-abi3-win-x64.dll",
-          "url": "https://raw.githubusercontent.com/wonderingStars/foxsdr-plugins/master/plugins/per-tester-0.1.0-abi3-win-x64.dll",
-          "sha256": "112f0a6ff541e712208d3676658e9e708781d6a2437876ea41f8af63dd4da152",
-          "sizeBytes": 171520
+          "file": "per-tester-0.1.1-abi3-win-x64.dll",
+          "url": "https://raw.githubusercontent.com/wonderingStars/foxsdr-plugins/master/plugins/per-tester-0.1.1-abi3-win-x64.dll",
+          "sha256": "ba0c785b5911231baa02c20ade9f7ec2831a3e94ae65dc1fc598a4133a153a8b",
+          "sizeBytes": 186880
         }
       ]
     },
@@ -579,7 +579,7 @@
     {
       "id": "mpt1327-monitor",
       "name": "MPT 1327 Monitor",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "author": "FoxSDR project",
       "licence": "Free to use, source not published",
       "abiVersion": 3,
@@ -590,8 +590,8 @@
       "description": "MPT 1327 is the British signalling standard for trunked private land mobile radio. Its control channel sends 1200 bit/s tone-shift data. This decoder reads that data from FM discriminator audio, checks each 64-bit codeword with its error-checking code (one bit error is repaired) and prints what the system says: its system code, Aloha broadcasts, acknowledgements, ahoy calls, channel allocations for speech or data calls, and announcements.\n\nSignalling only: it does not follow a call onto its traffic channel and decodes no voice or data. One setting, Hide radio IDs (off by default), replaces each unit's number with [hidden]; nothing is written to disk. Receive only.\n\nWritten from the 1997 issue of the standard. It has never met a real MPT 1327 signal: it was tested on generated audio only, and the pair of tones it listens for comes from a data sheet and a manual rather than the standard, so treat it as unproven on the air. Requests from radio units, short data and standard data messages are not read.",
       "category": "meters-paging",
       "experimental": true,
-      "whatsNew": "0.1.0: New. MPT 1327 control-channel signalling from FM audio. Generated signals only.",
-      "published": "2026-11-11",
+      "whatsNew": "0.1.1: Privacy fix: Hide radio IDs now hides them. In 0.1.0 the box did nothing at all: unit numbers stayed in the decoder text whether it was ticked while running or before FoxSDR started. 0.1.0: New. MPT 1327 control-channel signalling from FM audio. Generated signals only.",
+      "published": "2026-11-30",
       "screenshots": [],
       "minSupportedVersion": "0.1.0",
       "homepage": "https://github.com/wonderingStars/foxsdr-plugins",
@@ -599,10 +599,10 @@
         {
           "os": "windows",
           "arch": "x64",
-          "file": "mpt1327-monitor-0.1.0-abi3-win-x64.dll",
-          "url": "https://raw.githubusercontent.com/wonderingStars/foxsdr-plugins/master/plugins/mpt1327-monitor-0.1.0-abi3-win-x64.dll",
-          "sha256": "6d4195abe0fd2de9d4dad6a61d18d6880af4064ec8258e1029559e6ffc508f7f",
-          "sizeBytes": 195072
+          "file": "mpt1327-monitor-0.1.1-abi3-win-x64.dll",
+          "url": "https://raw.githubusercontent.com/wonderingStars/foxsdr-plugins/master/plugins/mpt1327-monitor-0.1.1-abi3-win-x64.dll",
+          "sha256": "3c46baf666538011d61171f1b5e687f244cbeddd9256890dd9f97622d149bd1c",
+          "sizeBytes": 199680
         }
       ]
     },
@@ -1391,7 +1391,7 @@
     {
       "id": "navtex-dsc-decoder",
       "name": "NAVTEX & DSC (marine)",
-      "version": "1.1.1",
+      "version": "1.1.2",
       "author": "FoxSDR project",
       "licence": "Free to use, source not published",
       "abiVersion": 3,
@@ -1403,8 +1403,8 @@
       "description": "Decodes the two text services a ship's radio keeps watch on. NAVTEX is the navigational and meteorological warning broadcast from coast stations on 518 kHz (international, English), 490 kHz and 4209.5 kHz (national): SITOR collective B-mode, 100 Bd, every character sent twice and checked for four marks and three spaces, framed ZCZC B1B2B3B4 ... NNNN. Each message is printed whole under a header naming the transmitter letter, the subject and the message number and counting the characters the second copy repaired and the ones neither copy could supply, which are printed as an asterisk. Digital Selective Calling is the GMDSS's calling system: distress alerts, all-ships urgency and safety calls, and individual calls and their acknowledgements, 1200 Bd on VHF channel 70 and 100 Bd on 2187.5, 4207.5, 6312, 8414.5, 12577 and 16804.5 kHz. A call prints as one line - format, category, the sender's MMSI, the nature of distress, the position and the UTC time where the call carries them - and a call whose error-check character does not match is refused and named, never printed as if it were good. A call that carries a position (a distress alert, a distress relay or acknowledgement, a position acknowledgement) also puts that vessel on the map.\n\nTUNE UPPER SIDEBAND, 1.7 kHz BELOW THE PUBLISHED FREQUENCY. NAVTEX and HF DSC frequencies are published as the centre of the two tones, which a single-sideband transmitter sends 1.7 kHz above its carrier: for 518 kHz tune 516.3 kHz USB. The presets already do this. Tuning the published frequency decodes nothing; tuning lower sideband puts the tones the wrong way round and the plugin says so once in five minutes. VHF channel 70 is 156.525 MHz in narrowband FM, with no offset.\n\nWHAT IT DOES NOT DO. It is an audio decoder and does not know the frequency, so a NAVTEX header shows the transmitter letter and not the NAVAREA. It reads the 7-unit signals the right way up only: selectively addressed NAVTEX transmissions are sent inverted so that only the station called prints them, and are not decoded. A NAVTEX message whose preamble is damaged is not printed; every repeat of a message is printed; and a DSC call with an unreadable character is refused, not guessed. It decodes no DSC telephone-number or automatic-connection messages.\n\nIt fits a TELEPRINTER instrument window with the printed lines on its paper, and offers ten presets.\n\nOPTIONS ADDED IN 1.1.0 - ALL OFF OR EMPTY BY DEFAULT, so the output is as before until you set them. Station (B1) and subject (B2) filters for NAVTEX, with a line naming why a message was not printed; the urgent subjects A, B, D and L are never hidden by the subject filter, and a message numbered 00 prints through both filters. Repeat suppression, which prints a message once for 72 hours. An alarm, which puts an ALERT line before the message and raises the instrument's ALERT flag for 60 seconds for those NAVTEX subjects and for a DSC distress alert, relay or acknowledgement; it is a visual notice only and plays no sound. Country, kind of station and ship type shown after a DSC MMSI from the ITU MID table, with names from a file of your own (no station-name list is shipped). The next 24 hours of NAVTEX broadcast slots offered to the host as schedule hints.\n\nLIMITS OF THE OPTIONS. The country table was typed in from the ITU page and has not been checked row by row against the ITU spreadsheet. A DSC call whose check character fails is refused and raises no alert, even if it looks like distress. The settings form, the schedule hints and the ALERT flag have been tried only against a stand-in host; whether FoxSDR lists the hints or records anything from them is up to the host.\n\nWritten clean-room from ITU-R M.625, M.476, M.540, M.493 and M.541 and the IMO NAVTEX Manual (MSC.1/Circ.1403); no NAVTEX or DSC decoder was read. The 32 7-unit signals and all 128 DSC characters are checked in the plugin's own test against the Recommendations' tables, and the NAVTEX messages it transmits are the IMO manual's own worked examples. NAVTEX has been tried on generated signals only (the manual's own worked messages). DSC has also been run on five real recordings of VHF channel 70 calls - two individual calls, a distress relay, a distress acknowledgement and an all-ships call - which decoded to the sender identities listed with the recordings. No Recommendation publishes a numerically complete DSC call, so the DSC calls in the built-in test are built from the message tables: they prove the decoder agrees with the transmitter, not with a ship. Nothing was transmitted to test it - a DSC distress alert is not something to radiate.",
       "category": "marine",
       "experimental": false,
-      "whatsNew": "1.1.1: Starting no longer freezes FoxSDR while the names files are read. 1.1.0: Adds optional NAVTEX station and subject filters, repeat suppression and an ALERT line for urgent NAVTEX and DSC distress calls, plus country names for DSC MMSIs. All of it is off until you switch it on. DSC has now also decoded five real VHF channel 70 recordings; NAVTEX is still generated-signal only.",
-      "published": "2026-11-24",
+      "whatsNew": "1.1.2: A setting changed while the decoder runs now takes effect at once, and the schedule slots are refreshed every ten minutes. 1.1.1: Starting no longer freezes FoxSDR while the names files are read. 1.1.0: Adds optional NAVTEX station and subject filters, repeat suppression and an ALERT line for urgent NAVTEX and DSC distress calls, plus country names for DSC MMSIs. All of it is off until you switch it on. DSC has now also decoded five real VHF channel 70 recordings; NAVTEX is still generated-signal only.",
+      "published": "2026-11-30",
       "screenshots": [],
       "legalNotice": "THIS IS NOT A GMDSS WATCH RECEIVER AND IS NOT PART OF THE GMDSS. Nothing in this plugin sounds an alarm. A receiver that is tuned elsewhere, switched off, or without a usable antenna misses a call completely, and a line on a screen is no substitute for the radio watch the SOLAS Convention requires a ship to keep.\n\nA DISTRESS ALERT DECODED HERE IS REAL. If it decodes a DSC distress alert, relay or acknowledgement, or a NAVTEX message with subject letter D, contact the coastguard or your national rescue co-ordination centre with the frequency, the time, the MMSI and the position. Do not assume somebody else has heard it, and do not wait to see whether it repeats. Never transmit a distress alert or any DSC call to test a receiver: a false alert puts real people to work.\n\nReceiving is lawful. TRANSMITTING ON THE DSC DISTRESS AND SAFETY FREQUENCIES, OR ON 518, 490 OR 4209.5 kHz, IS NOT: those channels are reserved internationally for distress and safety traffic, and transmitting on them without authority is an offence in most jurisdictions.\n\nMost DSC calls are addressed to a particular ship or coast station: individual and group calls, their acknowledgements and position replies. Distress, urgency, safety and all-ships calls and NAVTEX broadcasts are meant for everybody; the addressed ones are not. In the United Kingdom it is an offence under section 48 of the Wireless Telegraphy Act 2006 to intercept a message you are not authorised to receive, or to disclose its contents, and comparable restrictions apply in many other jurisdictions. This plugin is distributed separately from the application, and is not included in it, so that installing it is your informed decision. You are responsible for ensuring that your use of it is lawful where you are.",
       "minSupportedVersion": "1.0.0",
@@ -1413,9 +1413,9 @@
         {
           "os": "windows",
           "arch": "x64",
-          "file": "navtex-dsc-decoder-1.1.1-abi3-win-x64.dll",
-          "url": "https://raw.githubusercontent.com/wonderingStars/foxsdr-plugins/master/plugins/navtex-dsc-decoder-1.1.1-abi3-win-x64.dll",
-          "sha256": "2af0c594dbce5c0637d713fe5f78e8ae9a25d91cddd553fa175161a09dda87ce",
+          "file": "navtex-dsc-decoder-1.1.2-abi3-win-x64.dll",
+          "url": "https://raw.githubusercontent.com/wonderingStars/foxsdr-plugins/master/plugins/navtex-dsc-decoder-1.1.2-abi3-win-x64.dll",
+          "sha256": "59bc32b4f5517895ec35532379e97ad5940e80093a79c5b867ab0dd309da11df",
           "sizeBytes": 266752
         }
       ]
@@ -1592,7 +1592,7 @@
     {
       "id": "dmr-monitor",
       "name": "DMR and D-STAR Monitor (voice off by default)",
-      "version": "0.9.2",
+      "version": "0.9.3",
       "author": "FoxSDR project",
       "licence": "Free to use, source not published",
       "abiVersion": 3,
@@ -1600,10 +1600,10 @@
         "CASCADE_CAP_DECODER"
       ],
       "summary": "Signalling from DMR, D-STAR, System Fusion and dPMR: talkgroups, radio IDs, callsigns, colour code and flags, with optional voice (off by default, no decryption); not confirmed off air (generated signals only).",
-      "description": "Decodes the DMR (ETSI TS 102 361) burst structure from demodulated audio and reports what a burst's signalling carries: colour code, whether a call is a group or private call, the talkgroup or destination radio, the source radio ID, the emergency flag, and whether the burst is flagged encrypted. A voice burst is recognised and counted; its payload is not examined unless you switch voice on (see VOICE below).\n\nDMR AND D-STAR. 0.2.0 adds the D-STAR radio header (GMSK, 4800 bit/s): it prints the callsigns and flags a transmission starts with - who is transmitting (MY), who is called (UR), the two repeaters, voice or data, direct or via a repeater, emergency - and never the voice that follows. The header is descrambled, de- interleaved and error-corrected as the JARL D-STAR standard describes; two small parts that the standard shows only in figures (the encoder taps and the scrambler start) are tried in four plausible readings and the header's own check decides, and the line says if it was not the first. NO REAL D-STAR SIGNAL HAS BEEN DECODED: it has been run on generated frames only. P25 Phase 1 frames are followed for their voice only (see VOICE below); NXDN is not implemented.\n\nMORE SYSTEMS, SIGNALLING. DMR also shows the channel-access data (CACH and short link control), the Tier III system identity and channel grants, embedded signalling, talker aliases, GPS position reports and the privacy-indicator flag. D-STAR also shows its slow data. System Fusion (C4FM, 9600 bit/s) and dPMR (6.25 kHz) signalling are read as well. Three settings, all off or empty to start with: Hide radio IDs replaces a radio ID, alias or callsign with [hidden] (and with it any name you have given that radio), Show positions lets a position report show its coordinates, and Alias list file names a text file of your own that gives names to radio IDs and talkgroups (none is shipped; only the path is kept as a setting and the names live in memory). Nothing about a transmission is written to disk. Nothing here has been checked against a real off-air signal: every system was tested on generated signals, and the System Fusion layout comes from a third-party copy of the manufacturer's document.\n\nROSTER, CALL LENGTHS AND DATA HEADERS (0.7.0). Each call is timed from the bits received and its end line gives the length; for a base-station stream the timeslot of a burst is shown. A DMR roster panel lists the last 12 calls and the last 8 data channel grants (shown only: nothing is retuned), with counts of bursts, colour codes, slots, data headers and data blocks, sync and error figures, the host's own channel-power reading, and the manufacturer feature-set numbers it has seen. Those numbers are counted, not read: Capacity Plus, Connect Plus and Hytera systems are not recognised by name. Data headers (unconfirmed, confirmed, short data, UDT) show the type, destination, source and how many blocks follow; data blocks are counted and never read, so no message text, status code or position in data is shown. An encrypted call is counted by its flag only; the algorithm and key are not read. Hide radio IDs applies to every cell of the roster, which is kept in memory only.\n\nP25 CALLS AND TALKER ALIASES (0.9.1). With P25 voice decoding on, each call's link control word is read and corrected (a Reed-Solomon code, checked against real P25 voice recordings) and one line says a call began; the talkgroup and unit numbers show only if you also switch on Show P25 talkgroup/unit numbers and Hide radio IDs is off, otherwise the line says [hidden]. Only the plain group-voice word is read; the meaning of its bytes is unchecked against the standard's text. No P25 talker alias: the vendor alias words are not documented anywhere this project may read. The DMR roster panel now lists the last eight DMR talker aliases heard (hidden with Hide radio IDs).\n\nVOICE (0.8.0), OFF BY DEFAULT. Five switches in the settings, all off: D-STAR voice decoding, P25 voice decoding (Phase 1), ProVoice voice decoding (0.9.0: the EDACS format, 9600 bit/s two-level FSK, found by its 32-bit sync in either polarity; a ProVoice call carries no flag this program can read, so an encrypted one cannot be told from a clear one and would play as noise; the radio-ID field is never shown), Fusion wide voice (an experiment: the layout inside the voice frame is an assumption that the plugin checks while running, and it mutes the audio and says so when the frames do not look right) and Half-rate voice. Turning one on shows a notice that you are responsible for what the law where you live allows you to listen to. Audio is 8 kHz mono. Encrypted P25 calls and DMR calls flagged private are muted, never decrypted. DMR, NXDN, narrow-band Fusion and P25 Phase 2 use a half-rate vocoder whose patent is still in force, so the program has no half-rate decoder: with the Half-rate switch on, DMR voice is played only if you add an mbelib library (mbelib.dll, in the plugin folder or the folder named in the settings), and with none it says so; the speaker then carries the raw signal, which sounds like noise. NXDN and narrow-band Fusion voice are not wired in. Nothing was listened to: all of this was tried on generated frames, and no real D-STAR, P25, Fusion or DMR voice has been decoded. Whether the D-STAR decoder is covered by a patent was not assessed.\n\nEXPERIMENTAL, AND NOT VERIFIED AGAINST A REAL SIGNAL. Every check runs against a synthetic transmitter built from the same reading of the standard, plus several checks anchored to properties the standard states independently of that transmitter (the Golay (20,8) code's three-error correction, the BPTC interleaver being a genuine permutation, the six SYNC patterns' complement relationship) - stronger than pure self-agreement, but no DMR burst captured off air has been decoded. Version 0.1.1 says EXPERIMENTAL for that reason.\n\nNeeds demodulated NFM audio on a DMR channel (12.5 kHz, 4800 symbols/s 4-level FSK). The one preset lands on 446.000 MHz NFM as a starting point only: DMR channels are locally coordinated, so there is no frequency this plugin could publish that would be right for more than a handful of installs - find your own repeater's frequency and tune there.\n\nWritten clean-room from ETSI TS 102 361-1 and -2, both freely published. The voice decoders use tables from mbelib and dsd (ISC licence) and p25.rs (MIT); the GPL and AGPL parts of those projects were not read.",
+      "description": "Decodes the DMR (ETSI TS 102 361) burst structure from demodulated audio and reports what a burst's signalling carries: colour code, whether a call is a group or private call, the talkgroup or destination radio, the source radio ID, the emergency flag, and whether the burst is flagged encrypted. A voice burst is recognised and counted; its payload is not examined unless you switch voice on (see VOICE below).\n\nDMR AND D-STAR. 0.2.0 adds the D-STAR radio header (GMSK, 4800 bit/s): it prints the callsigns and flags a transmission starts with - who is transmitting (MY), who is called (UR), the two repeaters, voice or data, direct or via a repeater, emergency - and never the voice that follows. The header is descrambled, de- interleaved and error-corrected as the JARL D-STAR standard describes; two small parts that the standard shows only in figures (the encoder taps and the scrambler start) are tried in four plausible readings and the header's own check decides, and the line says if it was not the first. NO REAL D-STAR SIGNAL HAS BEEN DECODED: it has been run on generated frames only. P25 Phase 1 frames are followed for their voice only (see VOICE below); NXDN is not implemented.\n\nMORE SYSTEMS, SIGNALLING. DMR also shows the channel-access data (CACH and short link control), the Tier III system identity and channel grants, embedded signalling, talker aliases, GPS position reports and the privacy-indicator flag. D-STAR also shows its slow data. System Fusion (C4FM, 9600 bit/s) and dPMR (6.25 kHz) signalling are read as well. Three settings, all off or empty to start with: Hide radio IDs replaces a radio ID, alias or callsign with [hidden] (and with it any name you have given that radio), Show positions lets a position report show its coordinates, and Alias list file names a text file of your own that gives names to radio IDs and talkgroups (none is shipped; only the path is kept as a setting and the names live in memory). Nothing about a transmission is written to disk. Nothing here has been checked against a real off-air signal: every system was tested on generated signals, and the System Fusion layout comes from a third-party copy of the manufacturer's document.\n\nROSTER, CALL LENGTHS AND DATA HEADERS (0.7.0). Each call is timed from the bits received and its end line gives the length; for a base-station stream the timeslot of a burst is shown. A DMR roster panel lists the last 12 calls and the last 8 data channel grants (shown only: nothing is retuned), with counts of bursts, colour codes, slots, data headers and data blocks, sync and error figures, the host's own channel-power reading, and the manufacturer feature-set numbers it has seen. Those numbers are counted, not read: Capacity Plus, Connect Plus and Hytera systems are not recognised by name. Data headers (unconfirmed, confirmed, short data, UDT) show the type, destination, source and how many blocks follow; data blocks are counted and never read, so no message text, status code or position in data is shown. An encrypted call is counted by its flag only; the algorithm and key are not read. Hide radio IDs applies to every cell of the roster, which is kept in memory only.\n\nP25 CALLS AND TALKER ALIASES (0.9.1). With P25 voice decoding on, each call's link control word is read and corrected (a Reed-Solomon code, checked against real P25 voice recordings) and one line says a call began; the talkgroup and unit numbers show only if you also switch on Show P25 talkgroup/unit numbers and Hide radio IDs is off, otherwise the line says [hidden]. Only the plain group-voice word is read; the meaning of its bytes is unchecked against the standard's text. No P25 talker alias: the vendor alias words are not documented anywhere this project may read. The DMR roster panel now lists the last eight DMR talker aliases heard (hidden with Hide radio IDs).\n\nVOICE (0.8.0), OFF BY DEFAULT. Five switches in the settings, all off: D-STAR voice decoding, P25 voice decoding (Phase 1), ProVoice voice decoding (0.9.0: the EDACS format, 9600 bit/s two-level FSK, found by its 32-bit sync in either polarity; a ProVoice call carries no flag this program can read, so an encrypted one cannot be told from a clear one and would play as noise; the radio-ID field is never shown), Fusion wide voice (an experiment: the layout inside the voice frame is an assumption that the plugin checks while running, and it mutes the audio and says so when the frames do not look right) and Half-rate voice. Turning one on shows a notice that you are responsible for what the law where you live allows you to listen to. Audio is 8 kHz mono. Encrypted P25 calls and DMR calls flagged private are muted, never decrypted. DMR voice is decoded only when the call is known to be clear (0.9.3): the protect flag counts as private too, a call whose start was not heard is held back until its flags are read and plays only if they say it is clear, and one whose flags are never read does not play. DMR, NXDN, narrow-band Fusion and P25 Phase 2 use a half-rate vocoder whose patent is still in force, so the program has no half-rate decoder: with the Half-rate switch on, DMR voice is played only if you add an mbelib library (mbelib.dll, in the plugin folder or the folder named in the settings), and with none it says so; the speaker then carries the raw signal, which sounds like noise. NXDN and narrow-band Fusion voice are not wired in. Nothing was listened to: all of this was tried on generated frames, and no real D-STAR, P25, Fusion or DMR voice has been decoded. Whether the D-STAR decoder is covered by a patent was not assessed.\n\nEXPERIMENTAL, AND NOT VERIFIED AGAINST A REAL SIGNAL. Every check runs against a synthetic transmitter built from the same reading of the standard, plus several checks anchored to properties the standard states independently of that transmitter (the Golay (20,8) code's three-error correction, the BPTC interleaver being a genuine permutation, the six SYNC patterns' complement relationship) - stronger than pure self-agreement, but no DMR burst captured off air has been decoded. Version 0.1.1 says EXPERIMENTAL for that reason.\n\nNeeds demodulated NFM audio on a DMR channel (12.5 kHz, 4800 symbols/s 4-level FSK). The one preset lands on 446.000 MHz NFM as a starting point only: DMR channels are locally coordinated, so there is no frequency this plugin could publish that would be right for more than a handful of installs - find your own repeater's frequency and tune there.\n\nWritten clean-room from ETSI TS 102 361-1 and -2, both freely published. The voice decoders use tables from mbelib and dsd (ISC licence) and p25.rs (MIT); the GPL and AGPL parts of those projects were not read.",
       "category": "broadcast",
       "experimental": true,
-      "whatsNew": "0.9.2: Privacy fix: a box ticked while the plugin runs now takes effect at once. Before, nothing changed until a restart, so Hide radio IDs ticked while running hid nothing, and ticking another box could switch it off. When DMR voice cannot play, the panel and the decoder text now say why it sounds like noise, that your own mbelib is needed, the file and folder, and where to get it. Colour codes read 1 (379 bursts). Not tried with a real mbelib or a real DMR signal. 0.9.1: P25 call lines from the link control (numbers hidden unless you ask), tried on three real P25 voice recordings; DMR talker aliases listed in the roster panel. 0.9.0: ProVoice (EDACS) voice, a fifth voice switch, off by default; the decoder had been in the program since 0.8.0 with nothing that called it. Generated signals only: the one ProVoice recording tried had no usable signal in it. 0.8.1: One spike in the demodulated audio (a start-up transient, a click) no longer stops every later symbol from being read. 0.8.0: Can play the voice of D-STAR, P25 Phase 1 and wide System Fusion, and of DMR half-rate voice through a library you add yourself. Four switches, all off by default; encrypted calls are muted, never decrypted. Generated signals only: nothing was listened to or tried on air.",
+      "whatsNew": "0.9.3: Safety: DMR voice is decoded only when the call is known to be clear. An encrypted call is not decoded. A call whose start was not heard is held back until its flags are read, and plays only if they say it is clear; if they are never read, it does not play. The protect flag now counts as encrypted too, and each timeslot is judged on its own. Not tried with a real mbelib or a real DMR signal. 0.9.2: Privacy fix: a box ticked while the plugin runs now takes effect at once. Before, nothing changed until a restart, so Hide radio IDs ticked while running hid nothing, and ticking another box could switch it off. When DMR voice cannot play, the panel and the decoder text now say why it sounds like noise, that your own mbelib is needed, the file and folder, and where to get it. Colour codes read 1 (379 bursts). Not tried with a real mbelib or a real DMR signal. 0.9.1: P25 call lines from the link control (numbers hidden unless you ask), tried on three real P25 voice recordings; DMR talker aliases listed in the roster panel. 0.9.0: ProVoice (EDACS) voice, a fifth voice switch, off by default; the decoder had been in the program since 0.8.0 with nothing that called it. Generated signals only: the one ProVoice recording tried had no usable signal in it. 0.8.1: One spike in the demodulated audio (a start-up transient, a click) no longer stops every later symbol from being read. 0.8.0: Can play the voice of D-STAR, P25 Phase 1 and wide System Fusion, and of DMR half-rate voice through a library you add yourself. Four switches, all off by default; encrypted calls are muted, never decrypted. Generated signals only: nothing was listened to or tried on air.",
       "published": "2026-11-30",
       "screenshots": [],
       "legalNotice": "This plugin decodes DMR signalling: talkgroups, radio IDs, colour codes and flags. Voice decoding is off until you switch it on, and nothing is decrypted - an encrypted call is reported as encrypted and its audio is muted. In the United Kingdom it is an offence under section 48 of the Wireless Telegraphy Act 2006 to intercept a message you are not authorised to receive, or to disclose it; using this plugin to receive transmissions that are not your own can be such an offence, and comparable restrictions apply in many other jurisdictions. Install it only if you accept that you alone are responsible for how you use it.",
@@ -1613,10 +1613,10 @@
         {
           "os": "windows",
           "arch": "x64",
-          "file": "dmr-monitor-0.9.2-abi3-win-x64.dll",
-          "url": "https://raw.githubusercontent.com/wonderingStars/foxsdr-plugins/master/plugins/dmr-monitor-0.9.2-abi3-win-x64.dll",
-          "sha256": "a6e88216bcb6e0cfb94a02ff43adff013d5cb0fdccfb445ffa4f1734e6ba0467",
-          "sizeBytes": 650752
+          "file": "dmr-monitor-0.9.3-abi3-win-x64.dll",
+          "url": "https://raw.githubusercontent.com/wonderingStars/foxsdr-plugins/master/plugins/dmr-monitor-0.9.3-abi3-win-x64.dll",
+          "sha256": "290702bc403220d62eceb23e630a33f5169ee424f506c05ba6b9ff6cfcf249f9",
+          "sizeBytes": 651264
         }
       ]
     },
@@ -2367,7 +2367,7 @@
     {
       "id": "signal-identifier",
       "name": "Signal Identifier (MIL-STD-188-110, STANAG 4285, PACTOR and reference table)",
-      "version": "0.4.2",
+      "version": "0.4.3",
       "author": "FoxSDR project",
       "licence": "Free to use, source not published",
       "abiVersion": 3,
@@ -2379,8 +2379,8 @@
       "description": "Give it the receiver's live I/Q, or the path of an I/Q recording, and it finds each occupied signal and measures it: centre, occupied bandwidth, spectral lines, keying and burst structure, symbol rate, and a modulation class (AM, narrow and wide FM, SSB, CW, FSK, PSK, QAM, OFDM, noise-like and others; for PSK and QAM it names the class, not the order). It then compares those measurements with a reference table of 97 signals (amateur, aircraft, marine, paging, broadcast, time, navigation, satellite, sensors, utility and numbers-station TYPES) and shows the best three with a confidence, or 'unknown' when nothing fits. It shows up as many signals at once as the Most signals to report setting allows (1 to 24, 8 by default; the panel showed four before 0.4.0). The confidence is a share between the candidates and a fixed allowance for 'not in the table'; it is not a probability.\n\nIt also looks, in captures of 2 seconds or more, for an RSID identification burst (15 tones) and reports its tone numbers and the frequency of its first tone. It names the mode only from a code table that you supply; none is shipped, because the construction that turns a mode number into the tones was not available from any source the project could use.\n\nThree detectors listen to demodulated USB audio, each with its own tick box in the settings (all on by default; all three together use under 2 % of one core): the HF Modem Identifier finds the MIL-STD-188-110 serial-tone preamble and says the data rate and interleaver it announces, and the tone header of the 188-110A-MOD hybrid waveform; the STANAG 4285 Identifier says when the repeating frame structure of STANAG 4285 is present and when it is gone; the PACTOR Monitor finds PACTOR-II and PACTOR-III bursts and says the tone set, the speed level, the packet kind and the cycle. Each reports in its own words in the decoder output. They identify only: no message is read, nothing is stored or sent, and no network is used. All three were tried on generated signals only (no recording of these waveforms was available), so their thresholds are untested on real fading HF channels. The reference-table match is a tick box too (on). Their limits: the HF Modem Identifier does not follow mid-stream mode changes; STANAG 4285's preamble, probe symbols and pulse shape are unchecked on a real signal; PACTOR-II order is shown as \"3 or 4\" where it cannot be told apart, and PACTOR-I and IV are not recognised.\n\nWHAT DEPENDS ON DATA. The reference table is built into the plugin (97 rows, each with its source address and a status). Of those, 47 were checked against a primary page (ITU-R, ETSI, US regulations and similar), 39 only against Wikipedia, and 11 could not be confirmed and are shown as unverified; even checked rows have fields that could not be confirmed, and the bandwidths are ranges a measurement could show, not exact widths. You can add your own rows with an extra table file, and a code table for RSID names. The plugin uses no database or service on the internet and has no network access.\n\nLICENCE AND PRIVACY LIMITS. Only facts (numbers and names) were taken from the sources; no text, sound or picture is copied. Wikipedia material is CC BY-SA 4.0 and its credit is recorded in the project. No sample sounds or pictures are shipped, because the Signal Identification Wiki states no licence. No broadcast schedules are shipped, because the one complete schedule source is licensed for non-commercial use only; numbers stations appear as signal types (a buzzer, voice, Morse, digital), and a station cannot be told apart by measuring the radio signal. The plugin keeps only properties of the signal (where, how wide, how it keys and modulates) in memory for the latest analysis, writes nothing to disk, prints nothing to the console (the detectors below report in the decoder output) and receives only.\n\nHOW WELL IT WORKS (the reference-table match; the three detectors are described above). It is modest. It was run on real recordings from a local sample folder, many of which are audio put on a carrier or processed audio rather than radio captures, and part of them were used to set its thresholds. The right table entry was among the three shown for 52 to 56 percent of the recordings and was the first for 25 to 39 percent. It did well on RTTY, CW, SSTV, FLEX, EAS, VHF DSC, DAB, VDL2, TETRA, VHF ACARS and VOR, and badly on bursts of very unequal strength (AIS), wide signals that fill the capture (ADS-B, ERT), pagers recorded as processed audio, simultaneous tones and look-alike FSK families (NXDN, M17, P25, DMR). On generated signals the class was right in 24 of 24 trials at 30 dB, 22 of 24 at 15 dB and 12 of 24 at 8 dB, and white noise gave no signal in 40 captures. It has only been run against a stand-in host, never inside FoxSDR on a live radio, so the live path is untested. Treat every verdict as a lead, not an answer.",
       "category": "maps-tools",
       "experimental": true,
-      "whatsNew": "0.4.2: A service is no longer offered for a signal far outside its band (a 2.44 GHz burst had been named ADS-B / Mode S at 1090 MHz, and signals at 162 MHz or 405 MHz had been named Loran-C or DRM), and an FM signal with a clean data-rate clock line is no longer called Narrow FM voice (a real RS41 radiosonde carrier was). 0.4.1: Names a strong FM broadcast station as FM broadcast (stereo): its 38 kHz stereo subcarrier had been read as a data signal, so every strong real station came out unknown or as a satellite downlink. Checked on real recordings. 0.4.0: A setting for the most signals to report (1 to 24, 8 by default); the panel showed only four however many the analysis found. Generated signals only. 0.3.0: Adds three detectors, each with its own tick box and all on by default: the HF Modem Identifier (MIL-STD-188-110), the STANAG 4285 Identifier and the PACTOR Monitor (PACTOR-II and III). They identify only and say what they see in their own words. The reference-table match is now a tick box too (on). The detectors were tried on generated signals only. 0.1.0: first release (the reference-table match).",
-      "published": "2026-11-16",
+      "whatsNew": "0.4.3: An audio detector can now be switched off while it runs, and changing a setting no longer switches unticked detectors back on. 0.4.2: A service is no longer offered for a signal far outside its band (a 2.44 GHz burst had been named ADS-B / Mode S at 1090 MHz, and signals at 162 MHz or 405 MHz had been named Loran-C or DRM), and an FM signal with a clean data-rate clock line is no longer called Narrow FM voice (a real RS41 radiosonde carrier was). 0.4.1: Names a strong FM broadcast station as FM broadcast (stereo): its 38 kHz stereo subcarrier had been read as a data signal, so every strong real station came out unknown or as a satellite downlink. Checked on real recordings. 0.4.0: A setting for the most signals to report (1 to 24, 8 by default); the panel showed only four however many the analysis found. Generated signals only. 0.3.0: Adds three detectors, each with its own tick box and all on by default: the HF Modem Identifier (MIL-STD-188-110), the STANAG 4285 Identifier and the PACTOR Monitor (PACTOR-II and III). They identify only and say what they see in their own words. The reference-table match is now a tick box too (on). The detectors were tried on generated signals only. 0.1.0: first release (the reference-table match).",
+      "published": "2026-11-30",
       "screenshots": [],
       "minSupportedVersion": "0.1.0",
       "homepage": "https://github.com/wonderingStars/foxsdr-plugins",
@@ -2388,10 +2388,10 @@
         {
           "os": "windows",
           "arch": "x64",
-          "file": "signal-identifier-0.4.2-abi3-win-x64.dll",
-          "url": "https://raw.githubusercontent.com/wonderingStars/foxsdr-plugins/master/plugins/signal-identifier-0.4.2-abi3-win-x64.dll",
-          "sha256": "6cbef99eb5e3c21546914c0a301002b6bad5df1e6d5d9de7eb990bca92d914af",
-          "sizeBytes": 609792
+          "file": "signal-identifier-0.4.3-abi3-win-x64.dll",
+          "url": "https://raw.githubusercontent.com/wonderingStars/foxsdr-plugins/master/plugins/signal-identifier-0.4.3-abi3-win-x64.dll",
+          "sha256": "9411d9a24c71a4218deffc2d5b48ea614dcc462f74207f4a3568d0c580983c59",
+          "sizeBytes": 610304
         }
       ]
     },
@@ -2631,7 +2631,7 @@
     {
       "id": "p25-trunk",
       "name": "P25 Trunk Follower",
-      "version": "0.1.1",
+      "version": "0.1.2",
       "author": "FoxSDR project",
       "licence": "Free to use, source not published",
       "abiVersion": 3,
@@ -2642,8 +2642,8 @@
       "description": "Tune the control channel of a P25 trunked system (48 kHz FM discriminator audio). The plugin finds the frame sync, corrects the network identifier, reads the trunking blocks and prints lines such as \"P25: TG 1001 -> 852.2500 MHz\", with EMERGENCY and ENCRYPTED (not followed) marked, plus the site and network lines. It decodes no voice.\n\nFOLLOWING IS OFF BY DEFAULT. It needs the setting switched on, a list of talkgroups you give, and the TUNE permission on this plugin's row. A grant to a listed, unencrypted voice talkgroup then retunes the receiver to the voice channel, and it returns to the control channel when the call ends, after a hold time of 3 seconds or after a longest-call limit of 120 seconds. Encrypted calls, data calls, unit-to-unit calls and telephone calls are never followed. Unit addresses are not kept in any table and are not printed or stored.\n\nLIMITS. No off-air P25 recording was available: everything is proven on generated signals and published test vectors. The 4-level FSK front end it shares with the DMR monitor lost lock on a heavily smoothed generated pulse, so a real signal is untested. Not built: VHF/UHF and TDMA identifier updates, explicit grant updates, affiliation traffic, following to an adjacent site, Phase 2 and any voice decoding.",
       "category": "broadcast",
       "experimental": true,
-      "whatsNew": "0.1.1: One spike in the demodulated audio no longer stops every later symbol from being read. 0.1.0: first release. Reads P25 Phase 1 control-channel grants; following is off by default; tested on generated signals only.",
-      "published": "2026-11-13",
+      "whatsNew": "0.1.2: The decoder text now says where unencrypted P25 voice is heard: DMR Monitor, P25 voice decoding. 0.1.1: One spike in the demodulated audio no longer stops every later symbol from being read. 0.1.0: first release. Reads P25 Phase 1 control-channel grants; following is off by default; tested on generated signals only.",
+      "published": "2026-11-30",
       "screenshots": [],
       "legalNotice": "This plugin reads the control channel of P25 radio systems and can follow talkgroups you list. It does not decode voice and does not decrypt anything - an encrypted call is reported as encrypted and is never followed. In the United Kingdom it is an offence under section 48 of the Wireless Telegraphy Act 2006 to intercept a message you are not authorised to receive, or to disclose it, and comparable restrictions apply in many other jurisdictions. Install it only if you accept that you alone are responsible for how you use it.",
       "minSupportedVersion": "0.1.0",
@@ -2652,10 +2652,10 @@
         {
           "os": "windows",
           "arch": "x64",
-          "file": "p25-trunk-0.1.1-abi3-win-x64.dll",
-          "url": "https://raw.githubusercontent.com/wonderingStars/foxsdr-plugins/master/plugins/p25-trunk-0.1.1-abi3-win-x64.dll",
-          "sha256": "ad7eda0d96bfeebb8cfc066493404b0f9c3c4aae6ad9411552b4a8910cd13fd2",
-          "sizeBytes": 181248
+          "file": "p25-trunk-0.1.2-abi3-win-x64.dll",
+          "url": "https://raw.githubusercontent.com/wonderingStars/foxsdr-plugins/master/plugins/p25-trunk-0.1.2-abi3-win-x64.dll",
+          "sha256": "d029068e6f9965171682dc532df67862bfe953a1f035a354bb9457d78a9c3bce",
+          "sizeBytes": 182272
         }
       ]
     },
