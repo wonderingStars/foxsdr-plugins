@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generated": "2026-11-30T15:05:57Z",
+  "generated": "2026-11-30T18:36:15Z",
   "note": "Plugin catalogue for FoxSDR. The application fetches ONLY this file until you explicitly install something. Every download is verified against the sha256 recorded here before it is placed in the plugins directory.",
   "plugins": [
     {
@@ -369,19 +369,20 @@
     {
       "id": "m17-decoder",
       "name": "M17 Decoder",
-      "version": "0.1.1",
+      "version": "0.2.0",
       "author": "FoxSDR project",
       "licence": "Free to use, source not published",
       "abiVersion": 3,
       "capabilities": [
-        "CASCADE_CAP_DECODER"
+        "CASCADE_CAP_DECODER",
+        "CASCADE_CAP_TRACK_SOURCE"
       ],
-      "summary": "Shows who is calling on M17 digital radio - callsigns, text, position and packet messages - from the FM audio. No voice.",
-      "description": "M17 is an open digital mode for amateur radio: 4-level FSK at 4800 symbols a second in a 9 kHz channel, with voice, short packets and data. This reads the signalling and the data, not the speech. For every transmission it prints the link setup - who is calling (the source callsign), who they are calling (a callsign, a reflector or ALL) and the type: voice, data or packet, the channel access number and whether it is encrypted - then any text and GNSS position the sender put in the link information, and when a stream ends how many frames it held, how many were missed and an estimate of the bit error rate. A packet-mode message, such as an SMS text, is shown once its checksum passes; one that fails is reported as wrong and not shown.\n\nA transmission picked up part-way through is joined from the link information repeated in every frame. Frames that fail their own checks are refused rather than shown wrongly: tick 'Show refused frames' to see them.\n\nNO VOICE. M17 voice is carried by the Codec 2 vocoder, which is not part of this plugin; voice transmissions are announced and their signalling shown, and the speech is not decoded. Encrypted transmissions are labelled and their contents left alone.\n\nTune a channel in narrow FM with de-emphasis off (the two presets do that); it needs the discriminator audio, flat, at least 3 kHz wide. The two presets are the frequencies the M17 Project's news page quoted for IARU Region 1 (144.875 MHz and 433.475 MHz): check your own band plan before relying on them.",
+      "summary": "Shows who is calling on M17 digital radio - callsigns, text and packet messages - from the FM audio. GPS positions are hidden until you tick 'Show where people are (GPS)'. No voice.",
+      "description": "M17 is an open digital mode for amateur radio: 4-level FSK at 4800 symbols a second in a 9 kHz channel, with voice, short packets and data. This reads the signalling and the data, not the speech. For every transmission it prints the link setup - who is calling (the source callsign), who they are calling (a callsign, a reflector or ALL) and the type: voice, data or packet, the channel access number and whether it is encrypted - then any text the sender put in the link information (a GNSS position too, but only as PEOPLE'S POSITIONS below says), and when a stream ends how many frames it held, how many were missed and an estimate of the bit error rate. A packet-mode message, such as an SMS text, is shown once its checksum passes; one that fails is reported as wrong and not shown.\n\nA transmission picked up part-way through is joined from the link information repeated in every frame. Frames that fail their own checks are refused rather than shown wrongly: tick 'Show refused frames' to see them.\n\nNO VOICE. M17 voice is carried by the Codec 2 vocoder, which is not part of this plugin; voice transmissions are announced and their signalling shown, and the speech is not decoded. Encrypted transmissions are labelled and their contents left alone.\n\nTune a channel in narrow FM with de-emphasis off (the two presets do that); it needs the discriminator audio, flat, at least 3 kHz wide. The two presets are the frequencies the M17 Project's news page quoted for IARU Region 1 (144.875 MHz and 433.475 MHz): check your own band plan before relying on them.\n\nPEOPLE'S POSITIONS (0.2.0). A GNSS position says where a person is, so it is hidden unless you tick 'Show where people are (GPS)' in the settings. Unticked, the position, height, speed, bearing and accuracy radius are left out: the text says only that a position was sent, once for a sender, and nothing goes on the map. Ticked, they are in the text and the sender is on the M17 map, and they go wherever FoxSDR sends a plugin's text and map markers (its web page, for one). Unticking empties the map. The box covers the GNSS position field only: packet payloads (APRS carried in M17 packets included), typed text messages and raw data bytes are shown as before, whatever they say. Tried in FoxSDR 0.99.117 with a generated test signal: unticked, no position appeared; ticked, the marker was seen drawn. Never tried with a real M17 signal.",
       "category": "broadcast",
       "experimental": true,
-      "whatsNew": "0.1.1: A stream now ends on the end marker only when two windows in a row match it, and a new transmission whose link setup was missed is started afresh when the frame counter goes backwards, instead of being merged with the one before. Generated signals only; no voice.",
-      "published": "2026-11-12",
+      "whatsNew": "0.2.0: Positions are now hidden until you switch them on. A sender's GPS position, height, speed, bearing and accuracy radius are shown only if you tick 'Show where people are (GPS)'; 0.1.1 showed them with no way to turn that off. Ticked, senders also appear on the map. 0.1.1: A stream now ends on the end marker only when two windows in a row match it, and a new transmission whose link setup was missed is started afresh when the frame counter goes backwards, instead of being merged with the one before. Generated signals only; no voice.",
+      "published": "2026-11-30",
       "screenshots": [],
       "minSupportedVersion": "0.1.0",
       "homepage": "https://github.com/wonderingStars/foxsdr-plugins",
@@ -389,10 +390,10 @@
         {
           "os": "windows",
           "arch": "x64",
-          "file": "m17-decoder-0.1.1-abi3-win-x64.dll",
-          "url": "https://raw.githubusercontent.com/wonderingStars/foxsdr-plugins/master/plugins/m17-decoder-0.1.1-abi3-win-x64.dll",
-          "sha256": "3cf82598fa0c21106c93c4d6ae3a8add8870db67ef941702016109314c5a1ae6",
-          "sizeBytes": 181760
+          "file": "m17-decoder-0.2.0-abi3-win-x64.dll",
+          "url": "https://raw.githubusercontent.com/wonderingStars/foxsdr-plugins/master/plugins/m17-decoder-0.2.0-abi3-win-x64.dll",
+          "sha256": "ae44ea463d039f491a4c15f7daafc7274912a28e3589f5bd3aacfc67aa543f74",
+          "sizeBytes": 201728
         }
       ]
     },
@@ -821,19 +822,20 @@
     {
       "id": "vor-decoder",
       "name": "VOR Navigation Decoder",
-      "version": "1.1.1",
+      "version": "1.2.0",
       "author": "FoxSDR project",
       "licence": "Free to use, source not published",
       "abiVersion": 3,
       "capabilities": [
-        "CASCADE_CAP_DECODER"
+        "CASCADE_CAP_DECODER",
+        "CASCADE_CAP_TRACK_SOURCE"
       ],
       "summary": "Reads the radial you are on from an aviation VOR beacon, and its Morse ident.",
-      "description": "A VHF omnidirectional range is a ground beacon that tells every aircraft in range which bearing from the station it is on, and it does that by transmitting two 30 Hz signals whose phase difference IS the bearing. This reads them and prints the answer once a second: the radial you are sitting on, clockwise from magnetic north at the station, and the reciprocal course that would take you to it - both of them, because confusing the two is the classic way to read a VOR backwards.\n\nIt reads the station's callsign as well. Every VOR sends two or three letters in Morse at about seven words a minute, three times in each half minute, and without them a bearing is a number from nowhere in particular.\n\nIt also opens an instrument window - the cockpit course indicator the reading belongs on, with the compass card turned to your radial, the ident and its Morse on the glass beneath, an OBS knob that selects a course and swings the deviation bar and the TO/FROM flag from the bearing being received, and a NAV warning flag across the face whenever there is no valid signal.\n\nSET THE CHANNEL WIDE. Tune anywhere from 108.000 to 117.950 MHz in AM, and make the channel AT LEAST ABOUT 22 kHz wide. That is the one thing you have to get right and the one thing that fails silently: the bearing reference rides on a 9,960 Hz subcarrier that a normal 6 or 10 kHz AM filter removes entirely, and what is left still sounds exactly like a VOR. Rather than sit there producing nothing, the decoder says so in as many words when the subcarrier is missing.\n\nThere are no preset frequencies, deliberately. Every other decoder here ships them because a mode lives on the same frequency the world over; VOR channels are assigned station by station, so any list would be wrong for almost everyone who installed it. Find your local beacon on a chart, or turn on the Airports and Navaids plugin, which knows where they are.\n\nNothing is invented from an empty channel: the decoder wants both 30 Hz signals present, at the strengths the standard specifies, before it will report a bearing at all. Written clean-room from ICAO Annex 10, Volume I, section 3.3, with the Morse alphabet reused from this project's own CW decoder. Conventional and Doppler VOR both read correctly - the standard requires them to look the same from the receiver's side - and the bearing is magnetic, as the station transmits it. A true-north radial is added only when it can be: from a declination you set, or, once the ident has matched, from the magnetic variation the navaid list gives that station.\n\nNEW IN 1.1.0. If the Airports and Navaids plugin's navaid list is cached on this machine, the decoded ident is compared with the VOR stations listed within 5 kHz of the tuned frequency, and the plugin says whether it matches or is NOT on the list (it says nothing if there is no list). Each line also shows the strengths of the 30 Hz reference and variable tones, and from the third reading a circular average for that station over the last readings (up to 12 within 60 seconds). An optional scan (FOXSDR_VOR_SCAN=113.6,114.5, off by default) asks FoxSDR to retune across the channels you list, which needs the receiver-control permission, and reports each station's average.\n\nWHAT IT WILL NOT DO / LIMITS: the true radial needs a declination (FOXSDR_VOR_DECLINATION_DEG, east positive) or a matched ident; none is claimed otherwise. The 30 Hz strengths are relative qualities, not absolute levels. These switches are environment variables only; there is no settings screen for them. Tried on generated signals and test files only: no real VOR recording was available, and the scan on a real FoxSDR, or a station whose tuned frequency differs from the list by more than 5 kHz, was not checked.",
+      "description": "A VHF omnidirectional range is a ground beacon that tells every aircraft in range which bearing from the station it is on, and it does that by transmitting two 30 Hz signals whose phase difference IS the bearing. This reads them and prints the answer once a second: the radial you are sitting on, clockwise from magnetic north at the station, and the reciprocal course that would take you to it - both of them, because confusing the two is the classic way to read a VOR backwards.\n\nIt reads the station's callsign as well. Every VOR sends two or three letters in Morse at about seven words a minute, three times in each half minute, and without them a bearing is a number from nowhere in particular.\n\nIt also opens an instrument window - the cockpit course indicator the reading belongs on, with the compass card turned to your radial, the ident and its Morse on the glass beneath, an OBS knob that selects a course and swings the deviation bar and the TO/FROM flag from the bearing being received, and a NAV warning flag across the face whenever there is no valid signal.\n\nSET THE CHANNEL WIDE. Tune anywhere from 108.000 to 117.950 MHz in AM, and make the channel AT LEAST ABOUT 22 kHz wide. That is the one thing you have to get right and the one thing that fails silently: the bearing reference rides on a 9,960 Hz subcarrier that a normal 6 or 10 kHz AM filter removes entirely, and what is left still sounds exactly like a VOR. Rather than sit there producing nothing, the decoder says so in as many words when the subcarrier is missing.\n\nThere are no preset frequencies, deliberately. Every other decoder here ships them because a mode lives on the same frequency the world over; VOR channels are assigned station by station, so any list would be wrong for almost everyone who installed it. Find your local beacon on a chart, or turn on the Airports and Navaids plugin, which knows where they are.\n\nNothing is invented from an empty channel: the decoder wants both 30 Hz signals present, at the strengths the standard specifies, before it will report a bearing at all. Written clean-room from ICAO Annex 10, Volume I, section 3.3, with the Morse alphabet reused from this project's own CW decoder. Conventional and Doppler VOR both read correctly - the standard requires them to look the same from the receiver's side - and the bearing is magnetic, as the station transmits it. A true-north radial is added only when it can be: from a declination you set, or, once the ident has matched, from the magnetic variation the navaid list gives that station.\n\nNEW IN 1.1.0. If the Airports and Navaids plugin's navaid list is cached on this machine, the decoded ident is compared with the VOR stations listed within 5 kHz of the tuned frequency, and the plugin says whether it matches or is NOT on the list (it says nothing if there is no list). Each line also shows the strengths of the 30 Hz reference and variable tones, and from the third reading a circular average for that station over the last readings (up to 12 within 60 seconds). An optional scan (FOXSDR_VOR_SCAN=113.6,114.5, off by default) asks FoxSDR to retune across the channels you list, which needs the receiver-control permission, and reports each station's average.\n\nWHAT IT WILL NOT DO / LIMITS: the true radial needs a declination (FOXSDR_VOR_DECLINATION_DEG, east positive) or a matched ident; none is claimed otherwise. The 30 Hz strengths are relative qualities, not absolute levels. These switches are environment variables only; there is no settings screen for them. Tried on generated signals and test files only: no real VOR recording was available, and the scan on a real FoxSDR, or a station whose tuned frequency differs from the list by more than 5 kHz, was not checked.\n\nNEW IN 1.2.0. A station whose Morse ident matched the Airports and Navaids list is marked on FoxSDR's map, with a line along the true radial heard, for five minutes after it was last heard. Where two stations' lines cross, another marker says 'You are here (approximate)': that is roughly where your own antenna is, so it shows in a screenshot of the map too. No line is drawn where the magnetic variation is not known (yours or the list's). Tried on generated signals only, and no marker from this plugin has been seen drawn in the FoxSDR window.",
       "category": "aircraft",
       "experimental": false,
-      "whatsNew": "1.1.1: Starting no longer freezes FoxSDR while the navaid list is read. 1.1.0: Checks the Morse ident against the navaid list of the Airports and Navaids plugin, adds a true-north radial from a declination you give or the station's listed variation, a running average per station, and an optional scan across channels you list. Generated signals only.",
-      "published": "2026-11-24",
+      "whatsNew": "1.2.0: VOR stations you have identified appear on the map with the radial heard; two of them give a rough position marked 'You are here (approximate)'. Needs the Airports and Navaids list. 1.1.1: Starting no longer freezes FoxSDR while the navaid list is read. 1.1.0: Checks the Morse ident against the navaid list of the Airports and Navaids plugin, adds a true-north radial from a declination you give or the station's listed variation, a running average per station, and an optional scan across channels you list. Generated signals only.",
+      "published": "2026-11-30",
       "screenshots": [],
       "minSupportedVersion": "1.0.0",
       "homepage": "https://github.com/wonderingStars/foxsdr-plugins",
@@ -841,10 +843,10 @@
         {
           "os": "windows",
           "arch": "x64",
-          "file": "vor-decoder-1.1.1-abi3-win-x64.dll",
-          "url": "https://raw.githubusercontent.com/wonderingStars/foxsdr-plugins/master/plugins/vor-decoder-1.1.1-abi3-win-x64.dll",
-          "sha256": "ba6bae1e4a1c1806b24b5dbb24b3eddbb0da8fa3ccc44faf606b68734f85745e",
-          "sizeBytes": 272896
+          "file": "vor-decoder-1.2.0-abi3-win-x64.dll",
+          "url": "https://raw.githubusercontent.com/wonderingStars/foxsdr-plugins/master/plugins/vor-decoder-1.2.0-abi3-win-x64.dll",
+          "sha256": "f499a02164217a51377979bcbc8cf8f1d71afd8a49194db68f9ef9c618b87fd0",
+          "sizeBytes": 299008
         }
       ]
     },
@@ -1685,19 +1687,20 @@
     {
       "id": "propagation-tools",
       "name": "Propagation Tools",
-      "version": "0.2.0",
+      "version": "0.3.0",
       "author": "FoxSDR project",
       "licence": "Free to use, source not published",
       "abiVersion": 3,
       "capabilities": [
-        "CASCADE_CAP_IMAGE_DECODER"
+        "CASCADE_CAP_IMAGE_DECODER",
+        "CASCADE_CAP_TRACK_SOURCE"
       ],
       "summary": "Band conditions and solar indices, the NCDXF beacon schedule with tune presets, a meteor-shower calendar, and a world map with the grey line and a heat map of the bands likely to be open - by the built-in VOACAP.",
-      "description": "HF propagation in one picture and one table. The picture has five pages (NEXT PAGE key): a world map with the day and night sides, the grey line, the Sun, your locator, the 18 beacons of the NCDXF/IARU International Beacon Project and a heat map showing, for every 5-degree cell, the highest band of 80/40/30/20/17/15/12/10 m that looks usable from your locator, with a strip of solar flux, A and K indices, the last day of Kp, N0NBH's day and night band words, the beacons on air and the meteor shower of the day; the beacon schedule with bearing and distance from you and the seconds until each beacon next transmits; the meteor calendar with the radiant's altitude and azimuth from your locator; the solar numbers with a week of Kp and NOAA's three-day forecast; and a 24-hour by 8-band table for the path to a target locator. Five presets tune the receiver to the beacon frequencies (14.100, 18.110, 21.150, 24.930 and 28.200 MHz) in CW.\n\nWHAT MADE THE FIGURES. Every picture and panel names its engine. VOACAP, the prediction program of the US Voice of America and NTIA's Institute for Telecommunication Sciences (ITS), is the engine of choice, and it is BUILT IN: ITS's own Fortran program, translated to C and carried inside this plugin with ITS's data, nothing to install and no program started. It shows VOACAP's reliabilities, MUF and signal figures for your power, antenna and noise - monthly MEDIAN predictions, not today's conditions - and the map shows the most reliable band in each 5-degree cell. On ITS's own test circuits it agrees with ITS's program to the printed digit in most cells (a few long circuits differ; the plugin's README gives the counts), but it has never been compared with the air. If the built-in engine cannot run, or you ask for an antenna file only an installed VOACAP understands, the plugin can run a copy YOU have installed (ITS HFWIN32, free from its.ntia.gov) as a separate program. Without either the figures are EMPIRICAL: a rule of thumb (secant law and a hand-made F2 climatology, written out in the plugin's README) that is an INDICATION, not a prediction, never checked against measurements, and says so on every picture.\n\nNETWORK. The plugin makes four requests (and up to two more if you switch on the optional feeds described below), only while one of its windows is open, never faster than each source asks, and backs off after a failure: https://www.hamqsl.com/solarxml.php (N0NBH, at most once an hour), and from services.swpc.noaa.gov (NOAA's Space Weather Prediction Center) the Kp history (every 30 minutes), the 10.7 cm flux and the 3-day forecast (every 3 hours). Each server learns your IP address and a user agent, 'FoxSDR-PropagationTools/0.1.0', and nothing else - except that the optional PSK Reporter feed below sends your 4-character grid square. Your full locator and your receiver's position are never sent anywhere. The last answer of each is kept on this machine (%LOCALAPPDATA%\\foxsdr\\propagation\\cache; Linux: $XDG_DATA_HOME/foxsdr/propagation/cache) and shown with its age when you are offline. There is a setting to switch all fetching off. The plugin never contacts voacap.com.\n\nTWO OPTIONAL FEEDS (0.2.0), both off until you turn them on in the settings, and both also need the network setting on. DRAP fetches NOAA's D-Region Absorption Prediction table every 15 minutes and adds a panel block: the highest frequency absorbed by 1 dB at your locator and worldwide, with the product's own time. An overlay setting tints the map red where that frequency is 5 MHz or more. PSK Reporter spots asks pskreporter.info every 10 minutes for the reports heard by receivers in your 4-character grid square in the last 30 minutes (FT8, FT4, WSPR and other modes arrive this way) and shows, for each HF band, how many paths, how many sender squares, the longest and the median distance, with a dot on the map at each sender square. This is a measured opening beside the model's predicted one. The spot reader keeps only the two locators, frequency, mode, SNR and time of each report: callsigns are never read into a variable, stored, shown or logged. The live answers of both services have never been fetched; the parsers were written from their published descriptions and tested against a stand-in server.\n\nThe built-in engine writes ITS's data (84 files, under 1 MB) into %LOCALAPPDATA%\\foxsdr\\propagation\\itshfbc (Linux: the same folder under $XDG_DATA_HOME/foxsdr) the first time it is used, and scratch files there that it deletes after each run; nothing else is written and nothing is sent. If you point the plugin at an installed VOACAP it writes an input file into that install's run folder, starts voacapw.exe (a 32-bit ITS program; on Linux voacapl) as a separate process, reads its output and deletes both files. It checks the file's header before starting it and refuses anything that is not a program for your system.\n\nVOACAP: Institute for Telecommunication Sciences, NTIA, U.S. Department of Commerce, translated to C by the FoxSDR project with netlib's f2c and libf2c (AT&T, Lucent, Bellcore); their notices are in the plugin's README and the NTIA terms are in the legal notice. Solar data by N0NBH (hamqsl.com); Kp, flux and forecast from NOAA SWPC (public domain); coastline from Natural Earth (public domain); beacon schedule from ncdxf.org; meteor showers from the IMO's 2027 calendar. Needs FoxSDR 0.99.43 or later; the path field for an installed VOACAP needs 0.99.74 or later (the built-in engine needs nothing).",
+      "description": "HF propagation in one picture and one table. The picture has five pages (NEXT PAGE key): a world map with the day and night sides, the grey line, the Sun, your locator, the 18 beacons of the NCDXF/IARU International Beacon Project and a heat map showing, for every 5-degree cell, the highest band of 80/40/30/20/17/15/12/10 m that looks usable from your locator, with a strip of solar flux, A and K indices, the last day of Kp, N0NBH's day and night band words, the beacons on air and the meteor shower of the day; the beacon schedule with bearing and distance from you and the seconds until each beacon next transmits; the meteor calendar with the radiant's altitude and azimuth from your locator; the solar numbers with a week of Kp and NOAA's three-day forecast; and a 24-hour by 8-band table for the path to a target locator. Five presets tune the receiver to the beacon frequencies (14.100, 18.110, 21.150, 24.930 and 28.200 MHz) in CW.\n\nWHAT MADE THE FIGURES. Every picture and panel names its engine. VOACAP, the prediction program of the US Voice of America and NTIA's Institute for Telecommunication Sciences (ITS), is the engine of choice, and it is BUILT IN: ITS's own Fortran program, translated to C and carried inside this plugin with ITS's data, nothing to install and no program started. It shows VOACAP's reliabilities, MUF and signal figures for your power, antenna and noise - monthly MEDIAN predictions, not today's conditions - and the map shows the most reliable band in each 5-degree cell. On ITS's own test circuits it agrees with ITS's program to the printed digit in most cells (a few long circuits differ; the plugin's README gives the counts), but it has never been compared with the air. If the built-in engine cannot run, or you ask for an antenna file only an installed VOACAP understands, the plugin can run a copy YOU have installed (ITS HFWIN32, free from its.ntia.gov) as a separate program. Without either the figures are EMPIRICAL: a rule of thumb (secant law and a hand-made F2 climatology, written out in the plugin's README) that is an INDICATION, not a prediction, never checked against measurements, and says so on every picture.\n\nNETWORK. The plugin makes four requests (and up to two more if you switch on the optional feeds described below), only while one of its windows is open, never faster than each source asks, and backs off after a failure: https://www.hamqsl.com/solarxml.php (N0NBH, at most once an hour), and from services.swpc.noaa.gov (NOAA's Space Weather Prediction Center) the Kp history (every 30 minutes), the 10.7 cm flux and the 3-day forecast (every 3 hours). Each server learns your IP address and a user agent, 'FoxSDR-PropagationTools/0.1.0', and nothing else - except that the optional PSK Reporter feed below sends your 4-character grid square. Your full locator and your receiver's position are never sent anywhere. The last answer of each is kept on this machine (%LOCALAPPDATA%\\foxsdr\\propagation\\cache; Linux: $XDG_DATA_HOME/foxsdr/propagation/cache) and shown with its age when you are offline. There is a setting to switch all fetching off. The plugin never contacts voacap.com.\n\nTWO OPTIONAL FEEDS (0.2.0), both off until you turn them on in the settings, and both also need the network setting on. DRAP fetches NOAA's D-Region Absorption Prediction table every 15 minutes and adds a panel block: the highest frequency absorbed by 1 dB at your locator and worldwide, with the product's own time. An overlay setting tints the map red where that frequency is 5 MHz or more. PSK Reporter spots asks pskreporter.info every 10 minutes for the reports heard by receivers in your 4-character grid square in the last 30 minutes (FT8, FT4, WSPR and other modes arrive this way) and shows, for each HF band, how many paths, how many sender squares, the longest and the median distance, with a dot on the map at each sender square. This is a measured opening beside the model's predicted one. The spot reader keeps only the two locators, frequency, mode, SNR and time of each report: callsigns are never read into a variable, stored, shown or logged. The live answers of both services have never been fetched; the parsers were written from their published descriptions and tested against a stand-in server.\n\nThe built-in engine writes ITS's data (84 files, under 1 MB) into %LOCALAPPDATA%\\foxsdr\\propagation\\itshfbc (Linux: the same folder under $XDG_DATA_HOME/foxsdr) the first time it is used, and scratch files there that it deletes after each run; nothing else is written and nothing is sent. If you point the plugin at an installed VOACAP it writes an input file into that install's run folder, starts voacapw.exe (a 32-bit ITS program; on Linux voacapl) as a separate process, reads its output and deletes both files. It checks the file's header before starting it and refuses anything that is not a program for your system.\n\nVOACAP: Institute for Telecommunication Sciences, NTIA, U.S. Department of Commerce, translated to C by the FoxSDR project with netlib's f2c and libf2c (AT&T, Lucent, Bellcore); their notices are in the plugin's README and the NTIA terms are in the legal notice. Solar data by N0NBH (hamqsl.com); Kp, flux and forecast from NOAA SWPC (public domain); coastline from Natural Earth (public domain); beacon schedule from ncdxf.org; meteor showers from the IMO's 2027 calendar. Needs FoxSDR 0.99.43 or later; the path field for an installed VOACAP needs 0.99.74 or later (the built-in engine needs nothing).\n\nNEW IN 0.3.0. FoxSDR's map page for this plugin shows the 18 NCDXF/IARU beacon sites and the day/night line. A beacon the schedule says is transmitting now is labelled ON AIR with its band (that comes from the clock, nothing is heard). The map needs only the time: it reads no setting and fetches nothing, and your own position is not on it. Seen drawn in FoxSDR 0.99.117.",
       "category": "maps-tools",
       "experimental": true,
-      "whatsNew": "0.2.0: Two optional feeds, both off by default: NOAA's D-region absorption (DRAP) table as a panel block with an optional red tint on the map, and a measured-openings feed from PSK Reporter for your 4-character grid square. With the defaults it behaves as 0.1.1; neither feed has been tried against the live service.",
-      "published": "2026-11-12",
+      "whatsNew": "0.3.0: The NCDXF/IARU beacon sites, with those on air named, and the day/night line are now on FoxSDR's map. 0.2.0: Two optional feeds, both off by default: NOAA's D-region absorption (DRAP) table as a panel block with an optional red tint on the map, and a measured-openings feed from PSK Reporter for your 4-character grid square. With the defaults it behaves as 0.1.1; neither feed has been tried against the live service.",
+      "published": "2026-11-30",
       "screenshots": [],
       "legalNotice": "This plugin contains the VOACAP HF propagation software of the Institute for Telecommunication Sciences (ITS), NTIA, U.S. Department of Commerce, translated from Fortran to C by the FoxSDR project. NTIA's terms for copies and derivative works, word for word: \"Disclaimer: The downloads made available through links on this page contain software developed by NTIA. NTIA does not make any warranty of any kind, express, implied or statutory, including, without limitation, the implied warranty of merchantability, fitness for a particular purpose, non-infringement and data accuracy. NTIA does not warrant or make any representations regarding the use of the software or the results thereof, including but not limited to the correctness, accuracy, reliability or usefulness of the software or the results. You can use, copy, modify, and redistribute the NTIA-developed software upon your acceptance of these terms and conditions and upon your express agreement to provide appropriate acknowledgments of NTIA's ownership of and development of the software by keeping this exact text present in any copied or derivative works.\" The translation and its edits are the FoxSDR project's and carry no endorsement or warranty from NTIA/ITS or the U.S. Government. ITS's statement that its software is not subject to copyright protection is a statement about the United States. VOACAP's figures are monthly median predictions, not today's conditions. The full ITS and libf2c notices are in the plugin's README.",
       "minSupportedVersion": "0.1.0",
@@ -1706,10 +1709,10 @@
         {
           "os": "windows",
           "arch": "x64",
-          "file": "propagation-tools-0.2.0-abi3-win-x64.dll",
-          "url": "https://raw.githubusercontent.com/wonderingStars/foxsdr-plugins/master/plugins/propagation-tools-0.2.0-abi3-win-x64.dll",
-          "sha256": "8b4f6e2c44d1fd3f2ce225883c742d7625539ec96f88b3c869ae34da37d28d10",
-          "sizeBytes": 2032640
+          "file": "propagation-tools-0.3.0-abi3-win-x64.dll",
+          "url": "https://raw.githubusercontent.com/wonderingStars/foxsdr-plugins/master/plugins/propagation-tools-0.3.0-abi3-win-x64.dll",
+          "sha256": "48bcb2196f1cc32d9442f97eab6e494372b84dd5df61194761708688d5e18a0a",
+          "sizeBytes": 2035200
         }
       ]
     },
@@ -3213,20 +3216,21 @@
     {
       "id": "companion-sondes",
       "name": "Radiosondes: RS92, MRZ, LMS6, MK2A - rs1729 radiosonde decoders companion",
-      "version": "0.1.2",
+      "version": "0.2.0",
       "author": "FoxSDR project",
       "licence": "Free to use, source not published",
       "abiVersion": 3,
       "capabilities": [
         "CASCADE_CAP_DECODER",
-        "CASCADE_CAP_IQ_DECODER"
+        "CASCADE_CAP_IQ_DECODER",
+        "CASCADE_CAP_TRACK_SOURCE"
       ],
       "summary": "Runs rs1729 radiosonde decoders as a companion program next to FoxSDR and shows what it decodes: Radiosondes: RS92, MRZ, LMS6, MK2A.",
-      "description": "A companion plugin for rs1729 radiosonde decoders (Radiosondes (weather balloons)). The decoder itself is a separate program that you add; this small plugin starts it, feeds it the signal of the radio you give it, and shows what it decodes and how it is doing (running, restarted, stalled, stopped and why). Several companions can run at the same time, each on its own radio. This program cannot hide identifiers: whatever it decodes (callsigns, addresses, serial numbers, message text) is shown exactly as the program prints it. The program's source is published at https://github.com/wonderingStars/foxsdr-companions.\n\nModes and what to search for: LMS6 (Lockheed Martin Sippican); MK2A; MRZ; MTS01; CF06; Vaisala RS92 (needs an ephemeris file in the helper options).\n\nSearch words: balloon iia mark mk2a radiosonde weather.",
+      "description": "A companion plugin for rs1729 radiosonde decoders (Radiosondes (weather balloons)). The decoder itself is a separate program that you add; this small plugin starts it, feeds it the signal of the radio you give it, and shows what it decodes and how it is doing (running, restarted, stalled, stopped and why). Several companions can run at the same time, each on its own radio. This program cannot hide identifiers: whatever it decodes (callsigns, addresses, serial numbers, message text) is shown exactly as the program prints it. The program's source is published at https://github.com/wonderingStars/foxsdr-companions.\n\nModes and what to search for: LMS6 (Lockheed Martin Sippican); MK2A; MRZ; MTS01; CF06; Vaisala RS92 (needs an ephemeris file in the helper options).\n\nSearch words: balloon iia mark mk2a radiosonde weather.\n\nNEW IN 0.2.0. The radiosondes the program decodes are drawn on FoxSDR's map with their height and climb, and a trail. Tested on lines the real program printed from its own test signal; no marker has been seen drawn in the FoxSDR window, and no real sonde has been received through this plugin.",
       "category": "companions",
       "experimental": true,
-      "whatsNew": "0.1.2: names the repository that holds the program's source, says on its row whether the program can hide identifiers, and shows fldigimodes as GPL-3.0-only. 0.1.1: tells the host which radio it runs on and reports a companion that crashed, stalled, broke or was given up on (a count, nothing else).",
-      "published": "2026-11-16",
+      "whatsNew": "0.2.0: Radiosondes now appear on the map, with trails. 0.1.2: names the repository that holds the program's source, says on its row whether the program can hide identifiers, and shows fldigimodes as GPL-3.0-only. 0.1.1: tells the host which radio it runs on and reports a companion that crashed, stalled, broke or was given up on (a count, nothing else).",
+      "published": "2026-11-30",
       "screenshots": [],
       "legalNotice": "The companion program is separate software under its own licence (GPL-3.0-only) and is not included. Nothing here decodes encrypted traffic or transmits. Check what you may receive where you live.",
       "companion": {
@@ -3247,10 +3251,10 @@
         {
           "os": "windows",
           "arch": "x64",
-          "file": "companion-sondes-0.1.2-abi3-win-x64.dll",
-          "url": "https://raw.githubusercontent.com/wonderingStars/foxsdr-plugins/master/plugins/companion-sondes-0.1.2-abi3-win-x64.dll",
-          "sha256": "3ef181a103ef569fc7ebfeeb603dda267f4b5fc917b712f7ce11815e1a1762b7",
-          "sizeBytes": 563200
+          "file": "companion-sondes-0.2.0-abi3-win-x64.dll",
+          "url": "https://raw.githubusercontent.com/wonderingStars/foxsdr-plugins/master/plugins/companion-sondes-0.2.0-abi3-win-x64.dll",
+          "sha256": "b1667feed40abd6f828f9cc2c862b4cfb6199a9703e15c0e25f7f165f5aec83f",
+          "sizeBytes": 567808
         }
       ]
     },
@@ -3433,20 +3437,21 @@
     {
       "id": "companion-hfdl",
       "name": "HFDL aircraft data link - dumphfdl companion",
-      "version": "0.1.2",
+      "version": "0.2.0",
       "author": "FoxSDR project",
       "licence": "Free to use, source not published",
       "abiVersion": 3,
       "capabilities": [
         "CASCADE_CAP_DECODER",
-        "CASCADE_CAP_IQ_DECODER"
+        "CASCADE_CAP_IQ_DECODER",
+        "CASCADE_CAP_TRACK_SOURCE"
       ],
       "summary": "Runs dumphfdl as a companion program next to FoxSDR and shows what it decodes: HFDL aircraft data link.",
-      "description": "A companion plugin for dumphfdl (HFDL aircraft data link (dumphfdl)). The decoder itself is a separate program that you add; this small plugin starts it, feeds it the signal of the radio you give it, and shows what it decodes and how it is doing (running, restarted, stalled, stopped and why). Several companions can run at the same time, each on its own radio. It has a switch to hide identifiers (Hide identifiers, on by default), so callsigns, addresses and serial numbers are left out unless you turn it off. The program's source is published at https://github.com/wonderingStars/foxsdr-companions.\n\nModes and what to search for: HFDL (aircraft HF data link).\n\nSearch words: 635 acars aircraft arinc hfdl.",
+      "description": "A companion plugin for dumphfdl (HFDL aircraft data link (dumphfdl)). The decoder itself is a separate program that you add; this small plugin starts it, feeds it the signal of the radio you give it, and shows what it decodes and how it is doing (running, restarted, stalled, stopped and why). Several companions can run at the same time, each on its own radio. It has a switch to hide identifiers (Hide identifiers, on by default), so callsigns, addresses and serial numbers are left out unless you turn it off. The program's source is published at https://github.com/wonderingStars/foxsdr-companions.\n\nModes and what to search for: HFDL (aircraft HF data link).\n\nSearch words: 635 acars aircraft arinc hfdl.\n\nNEW IN 0.2.0. Aircraft whose HFDL reports carry a position are drawn on FoxSDR's map, and a marker is kept for 15 minutes after the last report. Height is not shown. With Hide identifiers on (the default), a marker is named by the aircraft's temporary HFDL number and the ground station's, so one aircraft heard through two ground stations can show twice. The field names come from what the program printed for a real recording; the plugin was tested on invented lines of that shape. No marker has been seen drawn in the FoxSDR window.",
       "category": "companions",
       "experimental": true,
-      "whatsNew": "0.1.2: names the repository that holds the program's source, says on its row whether the program can hide identifiers, and shows fldigimodes as GPL-3.0-only. 0.1.1: tells the host which radio it runs on and reports a companion that crashed, stalled, broke or was given up on (a count, nothing else).",
-      "published": "2026-11-16",
+      "whatsNew": "0.2.0: HFDL aircraft that report a position now appear on the map. 0.1.2: names the repository that holds the program's source, says on its row whether the program can hide identifiers, and shows fldigimodes as GPL-3.0-only. 0.1.1: tells the host which radio it runs on and reports a companion that crashed, stalled, broke or was given up on (a count, nothing else).",
+      "published": "2026-11-30",
       "screenshots": [],
       "legalNotice": "The companion program is separate software under its own licence (GPL-3.0-or-later) and is not included. Nothing here decodes encrypted traffic or transmits. Check what you may receive where you live.",
       "companion": {
@@ -3467,10 +3472,10 @@
         {
           "os": "windows",
           "arch": "x64",
-          "file": "companion-hfdl-0.1.2-abi3-win-x64.dll",
-          "url": "https://raw.githubusercontent.com/wonderingStars/foxsdr-plugins/master/plugins/companion-hfdl-0.1.2-abi3-win-x64.dll",
-          "sha256": "256b087f578e79b1300c091aa3f6ea1feec2ed5b0825e8489b51da07f52c9a50",
-          "sizeBytes": 563200
+          "file": "companion-hfdl-0.2.0-abi3-win-x64.dll",
+          "url": "https://raw.githubusercontent.com/wonderingStars/foxsdr-plugins/master/plugins/companion-hfdl-0.2.0-abi3-win-x64.dll",
+          "sha256": "ed8dfcf71ab768523c31ee67131f59199f49a3bd78cf6dc9f61d41b5e52757f3",
+          "sizeBytes": 574464
         }
       ]
     },
