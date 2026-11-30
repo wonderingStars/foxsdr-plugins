@@ -207,6 +207,28 @@ Editing it by hand here will be overwritten.
 3. State your licence honestly. It is shown to every user before they install,
    and again in the application's Plugins panel after loading.
 
+## Third-party material
+
+### Radio Astronomy: star positions from the HYG star database (CC BY-SA 4.0)
+
+The star table inside the Radio Astronomy module is **adapted from the HYG star database** (Hipparcos, Yale Bright
+Star and Gliese catalogues combined) by David Nash.
+
+- Project: https://codeberg.org/astronexus/hyg
+- Licence: Creative Commons Attribution-ShareAlike 4.0 International, https://creativecommons.org/licenses/by-sa/4.0/
+- The licence statement in that repository (`LICENSE`, and `data/hyg/README.md`):
+  "This work is licensed under a Creative Commons Attribution-ShareAlike 4.0 International License."
+- File used: https://codeberg.org/astronexus/hyg/media/branch/main/data/hyg/CURRENT/hyg_v44.csv.gz (HYG v4.4),
+  13,636,362 bytes, sha256 `00b349893b9a53106dd488d8371e8d2fa586043e500bb3cdb8bff3931682197d`, retrieved 2026-11-30.
+- Changes made: only stars of magnitude 5.5 or brighter, without the Sun (2,865 stars); only right ascension (turned
+  from hours into degrees), declination and magnitude; proper names only for stars of magnitude 1.5 or brighter;
+  rounded; sorted brightest first.
+
+**ShareAlike:** the adapted star table is itself licensed under CC BY-SA 4.0. The rest of the plugin is MIT, so the
+module that embeds the table declares `MIT AND CC-BY-SA-4.0`, and its sky map carries the credit
+"Stars: HYG database (D. Nash), CC BY-SA 4.0". The galactic plane the map draws is computed, not data. No code from
+any other radio astronomy program is used.
+
 ## Licence
 
 The catalogue metadata in this repository is MIT. **Each plugin carries its own
