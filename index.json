@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generated": "2026-12-01T21:56:12Z",
+  "generated": "2026-12-01T22:38:19Z",
   "note": "Plugin catalogue for FoxSDR. The application fetches ONLY this file until you explicitly install something. Every download is verified against the sha256 recorded here before it is placed in the plugins directory.",
   "plugins": [
     {
@@ -309,7 +309,7 @@
     {
       "id": "ils-meter",
       "name": "ILS Meter",
-      "version": "0.1.1",
+      "version": "0.1.2",
       "author": "FoxSDR project",
       "licence": "Free to use, source not published",
       "abiVersion": 3,
@@ -317,11 +317,11 @@
         "CASCADE_CAP_DECODER"
       ],
       "summary": "Measure an airport ILS landing beam: its 90 and 150 Hz tones and Morse ident. Not for navigation.",
-      "description": "WHAT YOU NEED\nA radio that covers 108.10 to 111.95 MHz (the localiser band) or the glide-path carrier, tuned in AM. The AM carrier must be left in the audio, or it can show only which tone is larger. Tested on generated signals only. A measuring display, not for navigation.\n\nWHAT YOU WILL SEE\nA text line once a second: the depth of each tone in percent, their difference (DDM) with its sign and what it means (for example \"fly RIGHT\"), and the Morse ident each time it is heard. There is no dial or meter.\n\nHOW TO START\nIt has no preset. Tune the localiser in AM and press START on its row. \"Mode (LOC or GS)\" is LOC by default; type GS for a glide path.\n\nDETAILS\n\nEarlier summary: Measures an ILS localiser or glide path: the depth of the 90 and 150 Hz tones, their difference, and the 1020 Hz Morse ident. Not for navigation.\n\nAn instrument landing system's localiser and glide path are AM carriers modulated with a 90 Hz and a 150 Hz tone. Which of them is stronger, and by how much, is what a cockpit needle shows. This reads the demodulated AM audio and prints, once a second, the depth of each tone in percent of the carrier, their difference (the DDM) with its sign, and what that sign means: on a localiser 90 Hz is stronger to the left of the course, so 'fly RIGHT'; on a glide path 90 Hz is stronger above the path, so 'fly DOWN'. A localiser's Morse identification, keyed on a 1020 Hz tone and always starting with the letter I, is decoded and printed each time it is heard.\n\nTHIS IS A MEASURING DISPLAY. IT IS NOT FOR NAVIGATION: a software-defined receiver, its demodulator and its audio path are not certified for it. Tune the localiser (108.10 to 111.95 MHz) or glide-path carrier in AM and set Mode to LOC or GS. The depth can be measured only if the demodulator leaves the carrier in the audio; if it removes it, the plugin says so and shows only which tone is larger and the ratio in dB. It has been tested on generated signals only: no ILS recording was available.",
+      "description": "WHAT YOU NEED\nA radio that covers 108.10 to 111.95 MHz (the localiser band) or the glide-path carrier, tuned in AM. The AM carrier must be left in the audio, or it can show only which tone is larger. Tested on generated signals only. A measuring display, not for navigation.\n\nWHAT YOU WILL SEE\nA text line once a second: the depth of each tone in percent, their difference (DDM) with its sign and what it means (for example \"fly RIGHT\"), and the Morse ident each time it is heard. There is no dial or meter.\n\nHOW TO START\nIt has no preset. Tune the localiser in AM and press START on its row. \"Mode\" is a drop-down, Localiser (LOC) by default; pick Glide path (GS) for a glide path.\n\nDETAILS\n\nEarlier summary: Measures an ILS localiser or glide path: the depth of the 90 and 150 Hz tones, their difference, and the 1020 Hz Morse ident. Not for navigation.\n\nAn instrument landing system's localiser and glide path are AM carriers modulated with a 90 Hz and a 150 Hz tone. Which of them is stronger, and by how much, is what a cockpit needle shows. This reads the demodulated AM audio and prints, once a second, the depth of each tone in percent of the carrier, their difference (the DDM) with its sign, and what that sign means: on a localiser 90 Hz is stronger to the left of the course, so 'fly RIGHT'; on a glide path 90 Hz is stronger above the path, so 'fly DOWN'. A localiser's Morse identification, keyed on a 1020 Hz tone and always starting with the letter I, is decoded and printed each time it is heard.\n\nTHIS IS A MEASURING DISPLAY. IT IS NOT FOR NAVIGATION: a software-defined receiver, its demodulator and its audio path are not certified for it. Tune the localiser (108.10 to 111.95 MHz) or glide-path carrier in AM and set Mode to LOC or GS. The depth can be measured only if the demodulator leaves the carrier in the audio; if it removes it, the plugin says so and shows only which tone is larger and the ratio in dB. It has been tested on generated signals only: no ILS recording was available.",
       "category": "aircraft",
       "experimental": true,
-      "whatsNew": "0.1.1: The LOC or GS mode now takes effect while the meter runs. Before, a saved GS went back to LOC when the meter started. 0.1.0: New. Tone depths, DDM with its sign and the 1020 Hz ident of a localiser, from AM audio.",
-      "published": "2026-11-30",
+      "whatsNew": "0.1.2: Mode is now a drop-down: Localiser (LOC) or Glide path (GS). 0.1.1: The LOC or GS mode now takes effect while the meter runs. Before, a saved GS went back to LOC when the meter started. 0.1.0: New. Tone depths, DDM with its sign and the 1020 Hz ident of a localiser, from AM audio.",
+      "published": "2026-12-01",
       "screenshots": [],
       "minSupportedVersion": "0.1.0",
       "homepage": "https://github.com/wonderingStars/foxsdr-plugins",
@@ -329,17 +329,17 @@
         {
           "os": "windows",
           "arch": "x64",
-          "file": "ils-meter-0.1.1-abi3-win-x64.dll",
-          "url": "https://raw.githubusercontent.com/wonderingStars/foxsdr-plugins/master/plugins/ils-meter-0.1.1-abi3-win-x64.dll",
-          "sha256": "0d67a24f630cab24ac77ceb0def00f1dc598d5eb67e5f4be4ea836c24083378f",
-          "sizeBytes": 186880
+          "file": "ils-meter-0.1.2-abi3-win-x64.dll",
+          "url": "https://raw.githubusercontent.com/wonderingStars/foxsdr-plugins/master/plugins/ils-meter-0.1.2-abi3-win-x64.dll",
+          "sha256": "df1872a772b7ccbb5b3df6c75ba05077caf3ba7752ce805b24ab47aa9ffb966e",
+          "sizeBytes": 190464
         }
       ]
     },
     {
       "id": "per-tester",
       "name": "Packet Error Rate Tester",
-      "version": "0.1.1",
+      "version": "0.1.2",
       "author": "FoxSDR project",
       "licence": "Free to use, source not published",
       "abiVersion": 3,
@@ -347,11 +347,11 @@
         "CASCADE_CAP_DECODER"
       ],
       "summary": "Count bit errors and bad packets of a radio link against a known test pattern (PN9 or PN15).",
-      "description": "WHAT YOU NEED\nSomething that sends the test pattern: a transmitter under test, or an I/Q file such as the one tools/make_per_iq.cpp writes. FoxSDR's built-in signal generator makes tones and noise, not data. Tune the channel in narrow FM with the squelch open. For two-level FSK at a symbol rate you set. Aimed at radio developers.\n\nWHAT YOU WILL SEE\nA text line once a second: bits compared, bit errors, bit error rate, and how many packets of your chosen length had an error, with a 95 % interval. It says when the data are inverted and when sync is lost.\n\nHOW TO START\nIt has no preset. Tune the test channel in NFM and press START on its row. Set \"Symbol rate (baud)\" (9600 by default) to match your link. \"Pattern (PN9 or PN15)\" is PN9 and \"Packet length (bits)\" is 256. The Fitted modules list names it \"PER\".\n\nDETAILS\n\nEarlier summary: Counts bit errors and bad packets against a PN9 or PN15 test pattern sent as FSK data, at a symbol rate you choose.\n\nA radio link is tested by sending a known pseudo-random pattern and counting what comes back wrong. This reads the demodulated audio of a two-level FSK or GFSK link at a symbol rate you set, finds the symbol timing, locks to a PN9 or PN15 pattern (either polarity: it tells you if the data are inverted), and prints once a second the bits compared, the bit errors, the bit error rate, and how many packets of the length you choose had at least one error, with a 95 % interval on the packet error rate. If sync is lost it says so and searches again.\n\nIt needs something that sends the pattern: a transmitter under test, or an I/Q file such as the one tools/make_per_iq.cpp writes (FoxSDR's built-in signal generator makes tones and noise, not data). Tune the channel in narrow FM so the audio is the discriminator output, with the squelch open. Tested on generated signals: injected error counts are reproduced exactly, and on noise the receiver is within 2.0 dB of an ideal one.",
+      "description": "WHAT YOU NEED\nSomething that sends the test pattern: a transmitter under test, or an I/Q file such as the one tools/make_per_iq.cpp writes. FoxSDR's built-in signal generator makes tones and noise, not data. Tune the channel in narrow FM with the squelch open. For two-level FSK at a symbol rate you set. Aimed at radio developers.\n\nWHAT YOU WILL SEE\nA text line once a second: bits compared, bit errors, bit error rate, and how many packets of your chosen length had an error, with a 95 % interval. It says when the data are inverted and when sync is lost.\n\nHOW TO START\nIt has no preset. Tune the test channel in NFM and press START on its row. Set \"Symbol rate (baud)\" (9600 by default) to match your link. \"Pattern\" is a drop-down, PN9 by default (or PN15), and \"Packet length (bits)\" is 256. The Fitted modules list names it \"PER\".\n\nDETAILS\n\nEarlier summary: Counts bit errors and bad packets against a PN9 or PN15 test pattern sent as FSK data, at a symbol rate you choose.\n\nA radio link is tested by sending a known pseudo-random pattern and counting what comes back wrong. This reads the demodulated audio of a two-level FSK or GFSK link at a symbol rate you set, finds the symbol timing, locks to a PN9 or PN15 pattern (either polarity: it tells you if the data are inverted), and prints once a second the bits compared, the bit errors, the bit error rate, and how many packets of the length you choose had at least one error, with a 95 % interval on the packet error rate. If sync is lost it says so and searches again.\n\nIt needs something that sends the pattern: a transmitter under test, or an I/Q file such as the one tools/make_per_iq.cpp writes (FoxSDR's built-in signal generator makes tones and noise, not data). Tune the channel in narrow FM so the audio is the discriminator output, with the squelch open. Tested on generated signals: injected error counts are reproduced exactly, and on noise the receiver is within 2.0 dB of an ideal one.",
       "category": "meters-paging",
       "experimental": true,
-      "whatsNew": "0.1.1: Saved settings are now used, and changes (counter reset included) take effect while it runs. Before, they went back to PN9, 9600 baud and 256 bits. 0.1.0: New. PN9 and PN15 bit and packet error counting for two-level FSK audio.",
-      "published": "2026-11-30",
+      "whatsNew": "0.1.2: Pattern is now a drop-down: PN9 or PN15. 0.1.1: Saved settings are now used, and changes (counter reset included) take effect while it runs. Before, they went back to PN9, 9600 baud and 256 bits. 0.1.0: New. PN9 and PN15 bit and packet error counting for two-level FSK audio.",
+      "published": "2026-12-01",
       "screenshots": [],
       "minSupportedVersion": "0.1.0",
       "homepage": "https://github.com/wonderingStars/foxsdr-plugins",
@@ -359,10 +359,10 @@
         {
           "os": "windows",
           "arch": "x64",
-          "file": "per-tester-0.1.1-abi3-win-x64.dll",
-          "url": "https://raw.githubusercontent.com/wonderingStars/foxsdr-plugins/master/plugins/per-tester-0.1.1-abi3-win-x64.dll",
-          "sha256": "ba0c785b5911231baa02c20ade9f7ec2831a3e94ae65dc1fc598a4133a153a8b",
-          "sizeBytes": 186880
+          "file": "per-tester-0.1.2-abi3-win-x64.dll",
+          "url": "https://raw.githubusercontent.com/wonderingStars/foxsdr-plugins/master/plugins/per-tester-0.1.2-abi3-win-x64.dll",
+          "sha256": "7fb78f73c5319da448782fbbc0bfbfbe8a022a67955a68b16716caaf0b080da0",
+          "sizeBytes": 189952
         }
       ]
     },
@@ -400,7 +400,7 @@
     {
       "id": "freedv-rx",
       "name": "FreeDV Receive",
-      "version": "0.1.1",
+      "version": "0.1.3",
       "author": "FoxSDR project",
       "licence": "Free to use, source not published",
       "abiVersion": 3,
@@ -408,11 +408,11 @@
         "CASCADE_CAP_DECODER"
       ],
       "summary": "Listen to FreeDV digital voice on the amateur HF bands, using a Codec 2 library that you add.",
-      "description": "WHAT YOU NEED\nThe Codec 2 library as a file named codec2.dll, which you add yourself (next to the plugin, or give its path in \"Codec 2 library\"). None is shipped and the plugin does nothing without it. Also a radio that hears HF, in a sideband mode.\n\nWHAT YOU WILL SEE\nYou hear the speech through your speakers. The text the sender transmits (usually a callsign) and the sync and signal-to-noise figures appear as lines in Decoder output. With no library, a line says the library is needed.\n\nHOW TO START\nIt has no preset. Add codec2.dll, tune a FreeDV signal, press START on its row, then press \"Show decoder output\" in the left drawer to read the lines. \"FreeDV mode\" is 700D by default.\n\nDETAILS\n\nEarlier summary: Plays FreeDV digital voice (1600, 700C, 700D, 700E, 2020) from sideband audio and shows the text and sync the transmitter sends, through a Codec 2 library that you add yourself; none is shipped. Receive only.\n\nFreeDV is the open digital-voice mode amateurs use on HF. This plugin takes demodulated sideband audio (8 kHz), plays the speech through the receiver's speakers, prints the text the transmitter sends (usually a callsign) as a line of Decoder output, and reports sync and signal-to-noise.\n\nTHE PLUGIN CONTAINS NO FREEDV CODE, NO MODEM AND NO CODEC. They live in the Codec 2 library, which is under the LGPL and which YOU add: put codec2.dll next to the plugin or give its path in the settings. Without it the plugin says so and does nothing. Receive only: no transmit function is even looked up. The decoded text is held in memory only and is never written to a file, a setting or the log.\n\nWHAT IS AND IS NOT PROVEN. The names of the eleven library calls it uses were checked against the export table of an unmodified Codec 2 1.2.0 library (read as bytes, nothing executed). Their argument types and the number the library uses for each mode were written from understanding and are NOT confirmed, because the only document that gives them is the library's source header, which was not read; a setting lets you give another mode number. The whole chain was tested against stand-in libraries written for the test: no FreeDV signal and no real Codec 2 library has been run through it.",
+      "description": "WHAT YOU NEED\nThe Codec 2 library as a file named codec2.dll, which you add yourself (next to the plugin, or give its path in \"Codec 2 library\"). None is shipped and the plugin does nothing without it. Also a radio that hears HF, in a sideband mode.\n\nWHAT YOU WILL SEE\nYou hear the speech through your speakers. The text the sender transmits (usually a callsign) and the sync and signal-to-noise figures appear as lines in Decoder output. With no library, a line says the library is needed.\n\nHOW TO START\nAdd codec2.dll, then press one of the three presets (FreeDV Australia 7.197 MHz LSB, UK 3.640 MHz LSB, Texas USA 7.177 MHz LSB: nets at set times, so a quiet channel is normal) or tune a FreeDV signal yourself, and press START on its row. Then press \"Show decoder output\" in the left drawer to read the lines. \"FreeDV mode\" is a drop-down, 700D by default.\n\nDETAILS\n\nEarlier summary: Plays FreeDV digital voice (1600, 700C, 700D, 700E, 2020) from sideband audio and shows the text and sync the transmitter sends, through a Codec 2 library that you add yourself; none is shipped. Receive only.\n\nFreeDV is the open digital-voice mode amateurs use on HF. This plugin takes demodulated sideband audio (8 kHz), plays the speech through the receiver's speakers, prints the text the transmitter sends (usually a callsign) as a line of Decoder output, and reports sync and signal-to-noise.\n\nTHE PLUGIN CONTAINS NO FREEDV CODE, NO MODEM AND NO CODEC. They live in the Codec 2 library, which is under the LGPL and which YOU add: put codec2.dll next to the plugin or give its path in the settings. Without it the plugin says so and does nothing. Receive only: no transmit function is even looked up. The decoded text is held in memory only and is never written to a file, a setting or the log.\n\nWHAT IS AND IS NOT PROVEN. The names of the eleven library calls it uses were checked against the export table of an unmodified Codec 2 1.2.0 library (read as bytes, nothing executed). Their argument types and the number the library uses for each mode were written from understanding and are NOT confirmed, because the only document that gives them is the library's source header, which was not read; a setting lets you give another mode number. The whole chain was tested against stand-in libraries written for the test: no FreeDV signal and no real Codec 2 library has been run through it.",
       "category": "broadcast",
       "experimental": true,
-      "whatsNew": "0.1.1: Starting no longer freezes FoxSDR while the Codec 2 library loads: it starts in the background and shows \"starting\". 0.1.0: first release. FreeDV 1600, 700C, 700D, 700E and 2020 through a Codec 2 library you add; tried against stand-in libraries only.",
-      "published": "2026-11-24",
+      "whatsNew": "0.1.3: FreeDV mode is a drop-down, the Codec 2 library box says it needs codec2.dll, and there are three presets for FreeDV nets: Australia 7.197 MHz, UK 3.640 MHz and Texas USA 7.177 MHz (lower sideband). 0.1.1: Starting no longer freezes FoxSDR while the Codec 2 library loads: it starts in the background and shows \"starting\". 0.1.0: first release. FreeDV 1600, 700C, 700D, 700E and 2020 through a Codec 2 library you add; tried against stand-in libraries only.",
+      "published": "2026-12-01",
       "screenshots": [],
       "minSupportedVersion": "0.1.0",
       "homepage": "https://github.com/wonderingStars/foxsdr-plugins",
@@ -420,10 +420,10 @@
         {
           "os": "windows",
           "arch": "x64",
-          "file": "freedv-rx-0.1.1-abi3-win-x64.dll",
-          "url": "https://raw.githubusercontent.com/wonderingStars/foxsdr-plugins/master/plugins/freedv-rx-0.1.1-abi3-win-x64.dll",
-          "sha256": "5d08ca1327cf9f279f4c3eabc8613b13e71f68db295ccface03d790887eff1e1",
-          "sizeBytes": 203264
+          "file": "freedv-rx-0.1.3-abi3-win-x64.dll",
+          "url": "https://raw.githubusercontent.com/wonderingStars/foxsdr-plugins/master/plugins/freedv-rx-0.1.3-abi3-win-x64.dll",
+          "sha256": "5e143c31698a7e2c8fa1fdc12a1c6fdd77285a1dffd06deb60738a088188e8b6",
+          "sizeBytes": 207360
         }
       ]
     },
@@ -490,7 +490,7 @@
     {
       "id": "feld-hell",
       "name": "Feld-Hell",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "author": "FoxSDR project",
       "licence": "Free to use, source not published",
       "abiVersion": 3,
@@ -498,11 +498,11 @@
         "CASCADE_CAP_IMAGE_DECODER"
       ],
       "summary": "Show Feld-Hell (Hellschreiber) radio text as a scrolling picture that you read with your own eyes.",
-      "description": "WHAT YOU NEED\nA radio and aerial that can hear a Hell signal, tuned in upper sideband so it sounds as a steady tone between 700 and 2000 Hz (or type the tone in \"Carrier Hz (blank = find it)\"). No Hell signal has been received off the air. Only the traditional on-off mode is shown.\n\nWHAT YOU WILL SEE\nA grey strip scrolling left, each sample drawn twice, one column's height apart, so you read the letters yourself. The plugin does not turn it into text. Nothing is drawn until a steady tone has been found, about five seconds.\n\nHOW TO START\nIt has no preset. Tune a Hell signal in USB, press START on its row and wait about five seconds. Leave \"Carrier Hz (blank = find it)\" empty to let it find the tone.\n\nDETAILS\n\nEarlier summary: Shows Feld-Hell (Hellschreiber) as the picture it is: a scrolling strip you read with your eyes, with every sample drawn twice.\n\nHellschreiber sends text as a picture. Each character is a grid of dots, sent a column at a time by switching a tone on and off, 17.5 columns a second; nothing is coded, so noise makes a character harder to read but cannot turn it into a different one. This finds the tone (between 700 and 2000 Hz, or the frequency you give it) and draws what the tone does, as a grey-scale strip scrolling to the left, 21 samples for every column. Each sample is drawn twice, one column's height apart, which is how the mode has always been received: it makes the letters readable whatever the receiver's timing is against the sender's, so you read the text on whichever copy sits square.\n\nIt does not turn the picture into letters. The mode was never meant to be read by machine, and the standard font is not in the specification it was written from. Nothing is drawn until a steady carrier has been found, which takes about five seconds; noise and speech do not start it in the tests. The traditional on-off mode only: the multi-tone Hell modes (C/MT, S/MT), PSK-Hell and FM-Hell are not here. No Hell signal has been received off the air.",
+      "description": "WHAT YOU NEED\nA radio and aerial that can hear a Hell signal, tuned in upper sideband so it sounds as a steady tone between 700 and 2000 Hz (or type the tone in \"Carrier Hz (blank = find it)\"). No Hell signal has been received off the air. Only the traditional on-off mode is shown.\n\nWHAT YOU WILL SEE\nA grey strip scrolling left, each sample drawn twice, one column's height apart, so you read the letters yourself. The plugin does not turn it into text. Nothing is drawn until a steady tone has been found, about five seconds.\n\nHOW TO START\nPress one of the four presets (Feld Hell 20 m calling 14.063 MHz, 15 m 21.063 MHz, 12 m 24.924 MHz, 10 m 28.063 MHz: the Feld Hell Club suggests these, and no signal is promised), or tune a Hell signal in USB, then press START on its row and wait about five seconds. Leave \"Carrier Hz (blank = find it)\" empty to let it find the tone.\n\nDETAILS\n\nEarlier summary: Shows Feld-Hell (Hellschreiber) as the picture it is: a scrolling strip you read with your eyes, with every sample drawn twice.\n\nHellschreiber sends text as a picture. Each character is a grid of dots, sent a column at a time by switching a tone on and off, 17.5 columns a second; nothing is coded, so noise makes a character harder to read but cannot turn it into a different one. This finds the tone (between 700 and 2000 Hz, or the frequency you give it) and draws what the tone does, as a grey-scale strip scrolling to the left, 21 samples for every column. Each sample is drawn twice, one column's height apart, which is how the mode has always been received: it makes the letters readable whatever the receiver's timing is against the sender's, so you read the text on whichever copy sits square.\n\nIt does not turn the picture into letters. The mode was never meant to be read by machine, and the standard font is not in the specification it was written from. Nothing is drawn until a steady carrier has been found, which takes about five seconds; noise and speech do not start it in the tests. The traditional on-off mode only: the multi-tone Hell modes (C/MT, S/MT), PSK-Hell and FM-Hell are not here. No Hell signal has been received off the air.",
       "category": "broadcast",
       "experimental": true,
-      "whatsNew": "0.1.0: New. Feld-Hell picture strip from the audio, carrier found automatically.",
-      "published": "2026-11-11",
+      "whatsNew": "0.1.1: Four presets from the Feld Hell Club's frequency list: 14.063 MHz (20 m calling), 21.063, 24.924 and 28.063 MHz, upper sideband. 0.1.0: New. Feld-Hell picture strip from the audio, carrier found automatically.",
+      "published": "2026-12-01",
       "screenshots": [],
       "minSupportedVersion": "0.1.0",
       "homepage": "https://github.com/wonderingStars/foxsdr-plugins",
@@ -510,10 +510,10 @@
         {
           "os": "windows",
           "arch": "x64",
-          "file": "feld-hell-0.1.0-abi3-win-x64.dll",
-          "url": "https://raw.githubusercontent.com/wonderingStars/foxsdr-plugins/master/plugins/feld-hell-0.1.0-abi3-win-x64.dll",
-          "sha256": "074d64b31e91f77c4c07b7c4d8027a618b4f073672c588993bfb1402db85b688",
-          "sizeBytes": 166400
+          "file": "feld-hell-0.1.1-abi3-win-x64.dll",
+          "url": "https://raw.githubusercontent.com/wonderingStars/foxsdr-plugins/master/plugins/feld-hell-0.1.1-abi3-win-x64.dll",
+          "sha256": "012e06ea49fbd4121dfa5610fd08072c78b2750b98342772d9dc479ee382e567",
+          "sizeBytes": 166912
         }
       ]
     },
@@ -640,7 +640,7 @@
     {
       "id": "lora-monitor",
       "name": "LoRa Monitor",
-      "version": "0.4.0",
+      "version": "0.4.1",
       "author": "FoxSDR project",
       "licence": "Free to use, source not published",
       "abiVersion": 3,
@@ -652,7 +652,7 @@
       "description": "WHAT YOU NEED\nA radio that covers the LoRa channel you want; no frequencies are built in. Spreading factors 7 to 12 are handled; 125 kHz bandwidth is the default and about 1 MS/s is preferred. To read more than frame headers on real signals you must type your own \"Whitening bytes (hex)\": none are supplied. Tested on generated signals only.\n\nWHAT YOU WILL SEE\nA LoRa panel with counts, the frame header (length, coding rate, payload check) and, where whitening bytes are given, the message type, counters, port and route of LoRaWAN or MeshCore packets. Payloads show only as a length; device addresses are hidden.\n\nHOW TO START\nIt has no preset. Tune a LoRa channel and press START on its row. \"Spreading factor (0 = scan)\" starts at 0 and scans. To mark Meshtastic positions that are unencrypted or use the public default key on the map, tick \"Show where Meshtastic nodes are\"; it is off.\n\nDETAILS\n\nEarlier summary: Receives LoRa transmissions from raw I/Q (spreading factors 7 to 12) and shows the frame header and, where it can, the LoRaWAN or MeshCore header fields. It shows headers; if you switch it on, it also puts Meshtastic positions sent unencrypted or with the publicly known default key on the map. No other message content. Receive only.\n\nLoRa is the chirp modulation used by many low-power sensors and mesh networks. This plugin finds the preamble, demodulates the symbols, undoes the interleaving and the error correction, and checks the frame header and the payload check. It shows the header fields (length, coding rate, whether a payload check is present) and, for LoRaWAN and MeshCore, the header fields of the packet: message type, counters, port, route and hop count. It shows the payload as a length only; the one exception is a Meshtastic position, below. Spreading factor and bandwidth can be set or scanned.\n\nDevice addresses (DevAddr, JoinEUI, DevEUI) are hidden by default: the setting Hide device addresses is on until you turn it off, and nothing about a device is written to disk. Receive only, and no network.\n\nThe scrambling sequence LoRa applies to the payload is not in the sources used, so it is not built in: unless you type a sequence into its settings, the payload is reported as not descrambled and the LoRaWAN and MeshCore fields cannot be read from real frames. Meshtastic frames are recognised by their sync word (0x2B) and their 16-byte routing header is shown: destination, sender, packet id, flags (hop limit, want-ack, via MQTT), channel hash, next hop and relay node. Node numbers are hidden by default like the other addresses, and the payload is counted, not shown. Like the LoRaWAN and MeshCore fields this needs the whitening bytes, so it has never run on a real frame, and the flag bit positions and packet-id byte order are unverified. Tested on generated signals only, so treat it as unproven on the air.\n\nMESHTASTIC POSITIONS (0.4.0). Off until you tick Show where Meshtastic nodes are. Then a Meshtastic position packet that was sent unencrypted, or encrypted with Meshtastic's publicly known default key, is marked on the map as \"device 1 (Meshtastic)\". Only that public key is ever tried; no other key is guessed or attacked, and any other packet stays \"payload encrypted, length N\" or a length. No message text is opened. This plugin is not marked private, so with the box ticked and FoxSDR's web page on, these markers can appear on that page. Like the other header fields this needs your own whitening bytes, so it has never run on a real frame; tested on generated signals and test whitening.",
       "category": "meters-paging",
       "experimental": true,
-      "whatsNew": "0.4.0: Meshtastic positions sent unencrypted or with the public default key can be shown on the map (off until you tick it; real frames still need your whitening bytes). Fixed: at spreading factor 7 some network words were misread, including Meshtastic's. 0.3.1: Back in the catalogue. 0.2.0: Recognises Meshtastic frames by their sync word and shows the 16-byte routing header (destination, sender, packet id, flags, channel hash, relay), with node numbers hidden by default. Still needs your own whitening bytes, so it has not run on a real frame; generated signals only.",
+      "whatsNew": "0.4.1: The panel names the switch for Meshtastic places and says what a missing whitening sequence means. 0.4.0: Meshtastic positions sent unencrypted or with the public default key can be shown on the map (off until you tick it; real frames still need your whitening bytes). Fixed: at spreading factor 7 some network words were misread, including Meshtastic's. 0.3.1: Back in the catalogue. 0.2.0: Recognises Meshtastic frames by their sync word and shows the 16-byte routing header (destination, sender, packet id, flags, channel hash, relay), with node numbers hidden by default. Still needs your own whitening bytes, so it has not run on a real frame; generated signals only.",
       "published": "2026-12-01",
       "screenshots": [],
       "minSupportedVersion": "0.1.0",
@@ -661,10 +661,10 @@
         {
           "os": "windows",
           "arch": "x64",
-          "file": "lora-monitor-0.4.0-abi3-win-x64.dll",
-          "url": "https://raw.githubusercontent.com/wonderingStars/foxsdr-plugins/master/plugins/lora-monitor-0.4.0-abi3-win-x64.dll",
-          "sha256": "a8ce612dfa3ccf134aaf2e4b78f94834b0f88d55c520a4006d82a2c70002a688",
-          "sizeBytes": 295424
+          "file": "lora-monitor-0.4.1-abi3-win-x64.dll",
+          "url": "https://raw.githubusercontent.com/wonderingStars/foxsdr-plugins/master/plugins/lora-monitor-0.4.1-abi3-win-x64.dll",
+          "sha256": "f8c867d187fd261c2ca180f8155377eae201a922a1ce67f2c0e83470998580de",
+          "sizeBytes": 295936
         }
       ]
     },
@@ -1324,7 +1324,7 @@
     {
       "id": "eas-decoder",
       "name": "EAS / SAME Alert Decoder",
-      "version": "1.1.0",
+      "version": "1.1.1",
       "author": "FoxSDR project",
       "licence": "Free to use, source not published",
       "abiVersion": 3,
@@ -1335,8 +1335,8 @@
       "description": "WHAT YOU NEED\nA radio that covers the NOAA Weather Radio channels, 162.400 to 162.550 MHz (United States), in narrow FM; the presets set that. Real alerts are rare: every transmitter sends a Required Weekly Test, which is the way to check it works. It is not an alerting device and makes no sound.\n\nWHAT YOU WILL SEE\nEach alert as words: what the event is, who issued it, the state and counties (counties as numbers unless you give a county file), how long it lasts and which station sent it, with the raw header under it. A quiet panel between alerts is normal.\n\nHOW TO START\nChoose the first preset, \"NOAA Weather Radio  162.400 MHz\" (or the channel you can hear best), and press START. Nothing needs switching on.\n\nDETAILS\n\nEarlier summary: Reads US Emergency Alert System and NOAA Weather Radio alert headers.\n\nDecodes the digital headers that carry every United States Emergency Alert System message and every NOAA Weather Radio alert - Specific Area Message Encoding, the bursts of tones before the announcement - and prints each one in words: what the event is, who issued it, which counties it covers, how long it is valid for, and which station sent it.\n\nThe header is transmitted three times so that a receiver can vote on it, and this decoder does. Two copies that agree are reported immediately; three are merged character by character, so an alert survives noise that damages each copy in a different place. A single copy is still reported, and says that it was alone and unconfirmed. The raw header string is printed under every alert, so the reading can be checked against what was actually sent. The two-tone attention signal is reported separately, with the duration it ran for.\n\nThe presets tune the seven NOAA Weather Radio channels between 162.400 and 162.550 MHz, which carry these headers in normal service - a Required Weekly Test goes out on every transmitter, every week, which makes them the way to check the decoder is working. EAS headers on broadcast stations decode the same way; they simply have no fixed frequency to offer as a preset.\n\nThere is deliberately no county-name table built in: over three thousand US counties, a list that changes, and naming the wrong one during a tornado warning would be worse than printing the number for you to look up. By default the state is named and the county is numbered; if you name a county file of your own in the settings (the Census Bureau's national_county.txt layout, or a plain code,name list), the names from your file are shown beside the numbers.\n\nWritten clean-room from 47 CFR 11.31, the FCC section that defines the EAS protocol, with the state numbers from the Census Bureau and the channel list from the National Weather Service. NEW IN 1.1.0 (settings page; the defaults give the 1.0.0 output): areas to watch (state, county or six-digit location code) and events to watch, each event with an action - alert (the block is marked and the host gets a notice naming the event), show or hide - and a switch to drop alerts outside the filter; extra event codes you name yourself; a Canadian location display (CLC nnnnnn); one JSON object per line instead of text; a daily log (off); and a recording (off) of the spoken message, saved as a 12 kHz mono WAV from the alert report to the end-of-message code, capped between 10 and 180 seconds.\n\nWHAT IT WILL NOT DO / LIMITS: no command is run per alert. The Mexican SASMEX event code is not built in (add it yourself as an extra event code), and there is no Canadian province table - Canadian codes are displayed as numbers, with names only from your file. The recording is the audio the decoder itself is given, so it is silent while the host's squelch is closed. No off-air EAS signal has been decoded. The one public sample tried (origin unverified, possibly synthetic) has a seven-character station field, which the strict parser calls a malformed header, so it is reported as malformed.",
       "category": "broadcast",
       "experimental": false,
-      "whatsNew": "1.1.0: Filter alerts by area and event with an alert, show or hide action, name counties from your own file, add extra event codes, and get JSON output. A daily log and a recording of the spoken message are available and off by default.",
-      "published": "2026-11-12",
+      "whatsNew": "1.1.1: The empty panel now says a real alert is rare and that NOAA's weekly test is the way to check. 1.1.0: Filter alerts by area and event with an alert, show or hide action, name counties from your own file, add extra event codes, and get JSON output. A daily log and a recording of the spoken message are available and off by default.",
+      "published": "2026-12-01",
       "screenshots": [],
       "legalNotice": "THIS IS NOT AN ALERTING DEVICE. It decodes what it hears on the frequency it is tuned to. It has no county database and cannot tell you whether an alert applies where you are, it sounds no alarm, and a receiver tuned elsewhere, squelched shut, or simply not running is enough to miss an alert completely. Do not rely on it for safety information: use a certified NOAA Weather Radio receiver for warnings that matter.\n\nReceiving these broadcasts is lawful - they are public safety transmissions intended for general reception. Transmitting them is not. 47 CFR 11.45: \"No person may transmit or cause to transmit the EAS codes or Attention Signal, or a recording or simulation thereof, in any circumstance other than in an actual National, State or Local Area emergency or authorized test of the EAS.\" This plugin only receives. Do not put its output, or a recording of what it decoded, on the air.",
       "minSupportedVersion": "1.0.0",
@@ -1345,10 +1345,10 @@
         {
           "os": "windows",
           "arch": "x64",
-          "file": "eas-decoder-1.1.0-abi3-win-x64.dll",
-          "url": "https://raw.githubusercontent.com/wonderingStars/foxsdr-plugins/master/plugins/eas-decoder-1.1.0-abi3-win-x64.dll",
-          "sha256": "cbaecb93879e48a1ceff225b2dfeb36335b825398dcfe738040bb5e7cd0259c7",
-          "sizeBytes": 306176
+          "file": "eas-decoder-1.1.1-abi3-win-x64.dll",
+          "url": "https://raw.githubusercontent.com/wonderingStars/foxsdr-plugins/master/plugins/eas-decoder-1.1.1-abi3-win-x64.dll",
+          "sha256": "f0e9f3a82ed81b7b5bbc111c4a350c90127627358a279059a71af6cca3cebaa5",
+          "sizeBytes": 316416
         }
       ]
     },
@@ -1754,7 +1754,7 @@
     {
       "id": "packet-tnc",
       "name": "Packet TNC (KISS)",
-      "version": "0.2.2",
+      "version": "0.2.3",
       "author": "FoxSDR project",
       "licence": "Free to use, source not published",
       "abiVersion": 3,
@@ -1766,8 +1766,8 @@
       "description": "WHAT YOU NEED\nA packet program on the same PC that speaks KISS over TCP (for example Winlink Express: Packet TNC Type KISS, serial port TCP, 127.0.0.1, port 8100). Receiving needs only a radio on a packet channel in narrow FM. Transmitting needs a licence, the plugin's transmit permission and the TRANSMIT page armed each session; nothing is sent otherwise.\n\nWHAT YOU WILL SEE\nA \"Packet TNC (KISS)\" panel: the server and its clients, frames received and sent, whether the channel is clear or busy and why, and the last frames. Every frame is also a line in Decoder output.\n\nHOW TO START\nChoose \"Packet  144.800 MHz (Europe)\" or \"Packet  144.390 MHz (N America)\" and press START, then point your packet program at 127.0.0.1, port 8100 (\"KISS TCP port\"). If you transmit, set the TRANSMIT page to DATA (flat).\n\nDETAILS\n\nEarlier summary: A software TNC: packet radio for Winlink Express, APRS clients and other packet programs, over KISS on a local TCP port.\n\nA software TNC (the modem a packet program talks to). It decodes 1200 baud AFSK packet radio - AX.25, the mode behind APRS and Winlink over packet - from the receiver's NFM audio, and turns frames back into audio, and exposes both to any program that speaks KISS over TCP: Winlink Express on the same PC (Packet TNC Type KISS, serial port TCP, 127.0.0.1, port 8100), an APRS client, a packet BBS terminal.\n\nSince 0.2.0 it also receives FX.25 and IL2P frames (packet with built-in error correction) and, on up to three extra channels that you choose, 300 baud HF packet, 2400, 4800 and 9600 baud FSK (9600 is the G3RUH design) and HAPN 4800, all from the same audio. A frame heard on an extra channel is printed as RX chN and goes to KISS programs only if you switch that on. The rest is off by default: one-bit repair and pass-all (frames with a bad check, marked in the text and never sent to a KISS or AGW program), a passive monitor of connected-mode links that never sends anything, and an AGW-protocol socket for programs that use it. Transmitting is unchanged: 1200 baud AFSK on the first channel only. The new modes, FX.25 and IL2P are receive only, and AGW transmit requests are ignored unless you switch AGW may transmit on, when they join the same queue and need the same grant and arming. The settings form holds 16 fields, so a few options (the FX.25 and IL2P switches, the AGW port) are set only in the config file. The 2400 and 4800 baud modes are the 9600 design scaled, since no standard for them was found, and the 300 baud tone pair is a setting because the sources disagree.\n\nNETWORK: it opens ONE LISTENING TCP port, 127.0.0.1:8100 by default, for programs on this PC to connect to (up to four); if you switch the AGW socket on (off by default) it opens a second, 127.0.0.1:8000, in the same way. It makes no outbound connection, fetches nothing, reports nothing and writes no file. Setting a bind address other than 127.0.0.1 puts the port on your network, where anything that can reach it can queue a frame for transmission; the plugin warns when you do, and FoxSDR still decides whether anything is keyed.\n\nIT TRANSMITS, BUT NEVER ON ITS OWN AUTHORITY. The plugin supplies audio and says when it wants the transmitter. FoxSDR keys it only if you have granted this plugin transmit (off by default, offered on its plate after it first asks), you have armed the transmitter on the TRANSMIT page (a timed window, every session), and the page is live. It never chooses frequency, power or mode: set the TRANSMIT page to DATA (flat). A frame that cannot go out is dropped after 30 seconds with the reason shown - not granted, not armed, channel busy, or the host did not key - on its panel, in the Decoder output and in the host log.\n\nIt listens before it talks: p-persistent CSMA as the KISS document describes it, with TXDELAY, P, SlotTime, TXTAIL and FullDuplex taken from the program's own KISS commands. The channel counts as busy while the squelch is open, the signal is above a threshold you set, or a packet was heard within the slot time. A keying never exceeds 40 seconds, inside the host's 60 second cap. ACKMODE frames are accepted and acknowledged; NORMAL is the mode that was tested.\n\nIts window shows the server and its clients, frames received and sent, whether the channel is clear or busy and why, the KISS parameters, the host's grant and arming state, and the last frames; every frame is also printed in the Decoder output. Two presets (144.800 MHz Europe, 144.390 MHz North America, the APRS channels) put the receiver in flat NFM; a Winlink gateway is on its own frequency, which you tune.\n\nNeeds a FoxSDR that offers transmit audio to plugins (host API level 2). On an older FoxSDR it still receives and serves KISS but cannot transmit, and says so. Receiving and the KISS server work on FoxSDR 0.99.43 or later; transmitting needs FoxSDR 0.99.74 or later (the TRANSMIT page's grant and ARM keys). NEVER TRIED ON THE AIR: it has been tested against a simulated host, a scripted KISS client and a stand-in AGW client, and its 1200 baud receiver on one off-air recording of a TNC test disc, where it decodes the same 397 good frames in the first ten minutes as 0.1.0 did. The 300, 2400, 4800 and 9600 baud, HAPN, FX.25 and IL2P receivers have been tried only on signals generated by the same author as the receivers, so they agree with each other and with the specifications' worked examples, not with another TNC. Winlink Express and AGW programs have not been run against it. 9600 baud also needs the host's NFM audio to be wide enough, which is not known here. Written clean room from the KISS and AX.25 documents; no Dire Wolf or other GPL code. Not affiliated with ARSFI or Winlink.",
       "category": "maps-tools",
       "experimental": true,
-      "whatsNew": "0.2.2: The plugin's table now has a Keys row that says where RESTART SERVER and DROP TX QUEUE are (on its key plate under Fitted modules); nothing else changed. 0.2.1: FX.25 reception now tries the four combinations of Reed-Solomon root and shortening and also reads frames sent without an opening flag or bit stuffing, so the worked example of the libmodem project decodes. Which form real transmitters use is not known; transmitting is unchanged and nothing was tried on the air.",
-      "published": "2026-11-18",
+      "whatsNew": "0.2.3: Pass all frames, KISS all channels, AGW socket and Link monitor are Off or On drop-downs, and Bit-fix is a drop-down, instead of numbers typed from a code. Nothing else changed; AGW may transmit is as it was. 0.2.2: The plugin's table now has a Keys row that says where RESTART SERVER and DROP TX QUEUE are (on its key plate under Fitted modules); nothing else changed. 0.2.1: FX.25 reception now tries the four combinations of Reed-Solomon root and shortening and also reads frames sent without an opening flag or bit stuffing, so the worked example of the libmodem project decodes. Which form real transmitters use is not known; transmitting is unchanged and nothing was tried on the air.",
+      "published": "2026-12-01",
       "screenshots": [],
       "legalNotice": "This plugin can make your radio TRANSMIT. A licensed amateur is required to transmit on amateur frequencies, and the operator must arm the transmitter on FoxSDR's TRANSMIT page for every session; nothing is radiated until you do. You alone are responsible for what your station emits: your licence, the frequency and band plan, your callsign and station identification, the deviation and bandwidth of the signal, the rules for third-party traffic and for the Winlink or packet network you connect to, and not interfering with other stations. The plugin's channel check is a courtesy, not a guarantee that a channel is free. Transmit only where, and as, your licence permits.\n\nIt is distributed separately from the application, and is not included in it, so that installing it is your informed decision. It is not affiliated with, endorsed by or sponsored by ARSFI or the Winlink Global Radio Email system.",
       "minSupportedVersion": "0.1.0",
@@ -1776,10 +1776,10 @@
         {
           "os": "windows",
           "arch": "x64",
-          "file": "packet-tnc-0.2.2-abi3-win-x64.dll",
-          "url": "https://raw.githubusercontent.com/wonderingStars/foxsdr-plugins/master/plugins/packet-tnc-0.2.2-abi3-win-x64.dll",
-          "sha256": "d58f680cc6630361a7d3ca6f97af7595404abde56fdedf46af528aa15bf4b647",
-          "sizeBytes": 340992
+          "file": "packet-tnc-0.2.3-abi3-win-x64.dll",
+          "url": "https://raw.githubusercontent.com/wonderingStars/foxsdr-plugins/master/plugins/packet-tnc-0.2.3-abi3-win-x64.dll",
+          "sha256": "3ce356809854b185a4bbc7f1acb91716b927bebcbcafd52267032cb9b850ce0a",
+          "sizeBytes": 344576
         }
       ]
     },
@@ -2043,7 +2043,7 @@
     {
       "id": "gsm-broadcast",
       "name": "GSM Broadcast",
-      "version": "0.2.0",
+      "version": "0.2.1",
       "author": "FoxSDR project",
       "licence": "Free to use, source not published",
       "abiVersion": 3,
@@ -2055,7 +2055,7 @@
       "description": "WHAT YOU NEED\nA radio source delivering exactly 1,083,333 samples a second, tuned within about 20 kHz of the main carrier of a GSM cell, and several seconds on it. The two presets are example frequencies only: you must find a real carrier. Nothing about any subscriber is read. Tested on generated signals only.\n\nWHAT YOU WILL SEE\nA \"GSM cells\" page and text lines with the base station identity code, frame number, cell identity, location area, network and country codes and the neighbour list. Until a cell is read, the page shows no cell identity.\n\nHOW TO START\nChoose a preset such as \"GSM broadcast  940.0 MHz (900 band, example)\", adjusted to a real carrier, with the source running at 1,083,333 samples a second, and press START. \"Look up cells on the map\" is off; it needs an OpenCellID CSV file that you downloaded yourself.\n\nDETAILS\n\nEarlier summary: Reads the broadcast channels of a GSM cell: the base station identity code, frame number, cell identity, location area, network and country codes and the neighbour list.\n\nEvery GSM cell announces itself on a fixed channel in time slot 0 of its main carrier. This finds the frequency correction burst, reads the synchronisation burst (base station identity code and frame number) and then the broadcast control channel: system information 3 (cell identity, mobile country code, mobile network code, location area code), 4 (location area), 1 (the cell's channel list) and 2 (the neighbour list), when they use the common bit-map format.\n\nIt does not read the other common-control channels or any traffic, parses no subscriber identity of any kind, contains no decryption or key code, never transmits and stores nothing. Broadcast message types it does not decode are reported by number only.\n\nIt needs I/Q at exactly 1 083 333 samples a second (four per symbol), tuned to within about 20 kHz of a GSM carrier that carries the broadcast channels, and several seconds on it (each message type comes round about once every two seconds). In the test it locks down to about 3 dB signal to noise in 200 kHz and decodes the broadcast messages from about 5 dB, with carrier offsets to 20 kHz and sample-clock errors to 200 ppm. Those figures are for test signals generated here from the 3GPP specifications; nothing has been received off air, and the bit order of the 25 synchronisation bits and of the frequency lists rests on a reading of the specification that no real transmission has confirmed.\n\nCELLS ON THE MAP (0.2.0). Off until you tick Look up cells on the map and name an unpacked OpenCellID CSV file that you have downloaded yourself (OpenCellID asks for your own access token to download it). A cell whose identity is decoded is looked up in that file on your PC; nothing is sent. The marker shows where OpenCellID's data puts the cell, and a GSM cells panel says when it is not in your file or the file cannot be used. Ticking the box also makes FoxSDR offer a button that opens opencellid.org; the page opens only if you press it. Cell tower data from OpenCellID, licensed under CC BY-SA 4.0: https://opencellid.org and https://creativecommons.org/licenses/by-sa/4.0/ . Tested with an invented file in the published column layout; no real OpenCellID download has been read.",
       "category": "broadcast",
       "experimental": true,
-      "whatsNew": "0.2.0: Cells heard can be shown on the map from an OpenCellID file you download. The search stays on your PC. 0.1.0: New. GSM frequency correction, synchronisation and broadcast control channel (system information 1-4) from 1.0833 MS/s I/Q.",
+      "whatsNew": "0.2.1: The empty GSM cells page now says what the plugin needs: a source at 1083333 samples a second. 0.2.0: Cells heard can be shown on the map from an OpenCellID file you download. The search stays on your PC. 0.1.0: New. GSM frequency correction, synchronisation and broadcast control channel (system information 1-4) from 1.0833 MS/s I/Q.",
       "published": "2026-12-01",
       "screenshots": [],
       "minSupportedVersion": "0.1.0",
@@ -2064,9 +2064,9 @@
         {
           "os": "windows",
           "arch": "x64",
-          "file": "gsm-broadcast-0.2.0-abi3-win-x64.dll",
-          "url": "https://raw.githubusercontent.com/wonderingStars/foxsdr-plugins/master/plugins/gsm-broadcast-0.2.0-abi3-win-x64.dll",
-          "sha256": "f70eef005b8e9ae5d655b476150d47b00b96935168c354d4343678634dc30714",
+          "file": "gsm-broadcast-0.2.1-abi3-win-x64.dll",
+          "url": "https://raw.githubusercontent.com/wonderingStars/foxsdr-plugins/master/plugins/gsm-broadcast-0.2.1-abi3-win-x64.dll",
+          "sha256": "b79b5a41ec981942bd465bde594b72aff7b2858e4133712e06a410e5602b9cc8",
           "sizeBytes": 265728
         }
       ]
@@ -2406,17 +2406,17 @@
     {
       "id": "fox-hunt",
       "name": "Fox Hunt Homing Aid",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "author": "FoxSDR project",
       "licence": "Free to use, source not published",
       "abiVersion": 3,
       "capabilities": [],
       "summary": "Turn signal strength into a rising pitch or faster beeps to help you find a hidden transmitter.",
-      "description": "WHAT YOU NEED\nNothing special: any supported radio tuned to the hidden transmitter's channel, and a way to turn the aerial or move about. It shows strength only, not direction. The \"Atten +\" and \"Atten -\" keys also need the \"radio settings\" permission on the plugin's row.\n\nWHAT YOU WILL SEE\nA window with a level bar and a held-peak marker, the reading and the tone in use. You hear a tone mixed into the audio: the stronger the signal, the higher the pitch or the faster the beeping.\n\nHOW TO START\nIt has no preset. Tune the transmitter's channel and press START on its row. \"Tone: 1 pitch 2 beep 3 both\" chooses the sound (1, pitch, is the default); tick \"Tone only (mute the program)\" to silence the radio.\n\nDETAILS\n\nEarlier summary: Turns the received signal level into a rising pitch or faster beeps, with a peak-hold bar, to help you find a hidden transmitter.\n\nA homing aid for transmitter hunts. It reads the signal level of the channel you have tuned and turns it into a tone you can hear while you move or turn the aerial: the stronger the signal, the higher the pitch, the faster the beeping, or both. A window shows the level as a bar with a held-peak marker, the reading, the scale and the tone in use.\n\nThe tone is mixed into the audio you are already hearing, after the receiver's own squelch and AGC and before volume and mute, so your volume and mute controls act on it. A setting makes it play the tone only and mute the programme. You choose the scale (bottom and top level), the curve, the lowest and highest pitch, the slowest and fastest beep rate, the tone volume, how quickly the reading rises and falls, and how long the peak is held before it falls back (or latch it until you press Reset peak).\n\nAttenuator offset: type the number of dB of attenuation you have added in front of the receiver and it is added to every reading. Atten + and Atten - keys instead lower or raise the receiver's own gain stage in steps you set, and the reading is corrected for the gain taken off; this needs the 'radio settings' permission on the plugin's row, and without it the window says the request was refused. Stages that are set in steps rather than in dB are never touched.\n\nWHAT IT WILL NOT DO / LIMITS. It does not find a direction - it only tells you how strong the signal is. Levels are dB relative to the receiver's full scale, not calibrated dBm. It writes no file, sends nothing over the network and prints nothing. It has been tested on generated level sequences and against a stand-in host only: it has not been used on a real hunt, and it has not been checked that the receiver's level really falls dB for dB when the gain is lowered, or that the tone keeps sounding while the squelch is closed. The window can only show text and a character bar. The Atten and Reset keys are read only while the window is open.",
+      "description": "WHAT YOU NEED\nNothing special: any supported radio tuned to the hidden transmitter's channel, and a way to turn the aerial or move about. It shows strength only, not direction. The \"Atten +\" and \"Atten -\" keys also need the \"radio settings\" permission on the plugin's row.\n\nWHAT YOU WILL SEE\nA window with a level bar and a held-peak marker, the reading and the tone in use. You hear a tone mixed into the audio: the stronger the signal, the higher the pitch or the faster the beeping.\n\nHOW TO START\nIt has no preset. Tune the transmitter's channel and press START on its row. \"Tone\" (a drop-down: Pitch, Beeps or Pitch and beeps; Pitch is the default) chooses the sound; tick \"Tone only (mute the program)\" to silence the radio.\n\nDETAILS\n\nEarlier summary: Turns the received signal level into a rising pitch or faster beeps, with a peak-hold bar, to help you find a hidden transmitter.\n\nA homing aid for transmitter hunts. It reads the signal level of the channel you have tuned and turns it into a tone you can hear while you move or turn the aerial: the stronger the signal, the higher the pitch, the faster the beeping, or both. A window shows the level as a bar with a held-peak marker, the reading, the scale and the tone in use.\n\nThe tone is mixed into the audio you are already hearing, after the receiver's own squelch and AGC and before volume and mute, so your volume and mute controls act on it. A setting makes it play the tone only and mute the programme. You choose the scale (bottom and top level), the curve, the lowest and highest pitch, the slowest and fastest beep rate, the tone volume, how quickly the reading rises and falls, and how long the peak is held before it falls back (or latch it until you press Reset peak).\n\nAttenuator offset: type the number of dB of attenuation you have added in front of the receiver and it is added to every reading. Atten + and Atten - keys instead lower or raise the receiver's own gain stage in steps you set, and the reading is corrected for the gain taken off; this needs the 'radio settings' permission on the plugin's row, and without it the window says the request was refused. Stages that are set in steps rather than in dB are never touched.\n\nWHAT IT WILL NOT DO / LIMITS. It does not find a direction - it only tells you how strong the signal is. Levels are dB relative to the receiver's full scale, not calibrated dBm. It writes no file, sends nothing over the network and prints nothing. It has been tested on generated level sequences and against a stand-in host only: it has not been used on a real hunt, and it has not been checked that the receiver's level really falls dB for dB when the gain is lowered, or that the tone keeps sounding while the squelch is closed. The window can only show text and a character bar. The Atten and Reset keys are read only while the window is open.",
       "category": "maps-tools",
       "experimental": true,
-      "whatsNew": "0.1.0: first release. Tested on generated level sequences and a stand-in host only, not on a real hunt.",
-      "published": "2026-11-12",
+      "whatsNew": "0.1.1: Tone is now a drop-down: Pitch, Beeps or Pitch and beeps, instead of a number. 0.1.0: first release. Tested on generated level sequences and a stand-in host only, not on a real hunt.",
+      "published": "2026-12-01",
       "screenshots": [],
       "minSupportedVersion": "0.1.0",
       "homepage": "https://github.com/wonderingStars/foxsdr-plugins",
@@ -2424,17 +2424,17 @@
         {
           "os": "windows",
           "arch": "x64",
-          "file": "fox-hunt-0.1.0-abi3-win-x64.dll",
-          "url": "https://raw.githubusercontent.com/wonderingStars/foxsdr-plugins/master/plugins/fox-hunt-0.1.0-abi3-win-x64.dll",
-          "sha256": "5647a515fd589e45505dc023639a866d08323e52ad76041213a087f19dfc8d98",
-          "sizeBytes": 198656
+          "file": "fox-hunt-0.1.1-abi3-win-x64.dll",
+          "url": "https://raw.githubusercontent.com/wonderingStars/foxsdr-plugins/master/plugins/fox-hunt-0.1.1-abi3-win-x64.dll",
+          "sha256": "0aa5e8cda048baae29db96a4e7dcc266081377fff20a2110993af08e669c0e30",
+          "sizeBytes": 203776
         }
       ]
     },
     {
       "id": "meteor-ping",
       "name": "Meteor Scatter Ping Counter",
-      "version": "0.1.1",
+      "version": "0.1.2",
       "author": "FoxSDR project",
       "licence": "Free to use, source not published",
       "abiVersion": 3,
@@ -2442,11 +2442,11 @@
         "CASCADE_CAP_IQ_DECODER"
       ],
       "summary": "Count meteor echoes of a steady VHF carrier such as 143.050 MHz, per hour, and optionally save the counts.",
-      "description": "WHAT YOU NEED\nA radio and aerial that cover the distant carrier you watch (143.050 MHz by default; type another in \"Carrier (MHz)\"). It works at any sample rate; 250 kS/s is preferred. No preset, so tune by hand. Tested on generated signals only: counts on a real aerial are untried.\n\nWHAT YOU WILL SEE\nA \"Meteor pings\" panel: its state, pings this hour, last hour and today, the last ping, a 24-hour table in UTC and the latest pings, with a marker on the spectrum at the carrier. It first learns the background noise for about 8 seconds.\n\nHOW TO START\nIt has no preset. Tune near the carrier and press START on its row. \"Save files (off until ticked)\" is off; tick it to write CSV and RMOB-style files into \"Save folder\" (Documents/SDR-recordings by default).\n\nDETAILS\n\nEarlier summary: Counts meteor echoes on a steady VHF carrier, such as 143.050 MHz, per hour, and can save the counts to files.\n\nMeteor-scatter observing: a distant transmitter's steady carrier is normally too far away to hear, and each meteor trail briefly reflects it towards you as a short burst. This plugin watches a narrow window around the carrier (143.050 MHz by default; you set the frequency), notes every echo as a ping, and counts them per hour.\n\nFor each ping it records the start time, the duration, the Doppler offset, the peak signal-to-noise ratio and level, and a class: head (a large Doppler offset, 300 Hz or more), long (2 seconds or more) or trail (the rest). Those classes and their limits are this plugin's own working rule, not a published standard, and you can change the limits. The window shows the state, this hour, last hour and today's counts, the last ping, a 24-hour table in UTC and the most recent pings, and a marker is put on the spectrum at the carrier. It learns the background noise for about 8 seconds on start, and says so if the carrier is outside the band you are receiving. It works on raw I/Q at any sample rate; 250 kS/s is the preferred rate, and a very wide rate costs a lot of processor time.\n\nSaving files is OFF until you tick Save files. Then it appends, in a folder you choose (by default Documents/SDR-recordings), a daily CSV of pings, a monthly CSV of hours with the head, trail and long split and the seconds actually watched, and an RMOB-style monthly .dat file (appended) with one row per finished hour watched for at least 50 minutes, and an RMOB .txt table that is rewritten whole and merged with earlier runs. Reset counts and Export now keys are on its plate. The files hold only times, counts and levels, nothing about you. It never deletes anything and nothing is uploaded.\n\nWHAT IT WILL NOT DO / LIMITS. It has been tested on generated signals only; no recording of a real carrier or real meteor echoes was available, so the count on a real aerial is untried. In tests with white noise it gave no false pings in 12 hours, and it found nearly all pings 17 dB or more above the noise but about 8 in 10 at 12 dB and fewer below that; real interference is not white noise, so expect more false counts. The RMOB-style file follows the one third-party description of the format that could be found and has not been checked against RMOB itself, which publishes no format; RMOB upload is not built, so you send the file yourself. The default threshold (12 dB over the noise) and minimum ping length (64 ms) favour few false counts over sensitivity.",
+      "description": "WHAT YOU NEED\nA radio and aerial that cover the distant carrier you watch (143.050 MHz by default; type another in \"Carrier (MHz)\"). It works at any sample rate; 250 kS/s is preferred. One preset tunes the GRAVES carrier, 143.050 MHz (France); otherwise tune by hand. Tested on generated signals only: counts on a real aerial are untried.\n\nWHAT YOU WILL SEE\nA \"Meteor pings\" panel: its state, pings this hour, last hour and today, the last ping, a 24-hour table in UTC and the latest pings, with a marker on the spectrum at the carrier. It first learns the background noise for about 8 seconds.\n\nHOW TO START\nPress the preset \"Meteor pings, GRAVES France 143.050 MHz\", or tune near your carrier, and press START on its row. \"Save files (off until ticked)\" is off; tick it to write CSV and RMOB-style files into \"Save folder\" (Documents/SDR-recordings by default).\n\nDETAILS\n\nEarlier summary: Counts meteor echoes on a steady VHF carrier, such as 143.050 MHz, per hour, and can save the counts to files.\n\nMeteor-scatter observing: a distant transmitter's steady carrier is normally too far away to hear, and each meteor trail briefly reflects it towards you as a short burst. This plugin watches a narrow window around the carrier (143.050 MHz by default; you set the frequency), notes every echo as a ping, and counts them per hour.\n\nFor each ping it records the start time, the duration, the Doppler offset, the peak signal-to-noise ratio and level, and a class: head (a large Doppler offset, 300 Hz or more), long (2 seconds or more) or trail (the rest). Those classes and their limits are this plugin's own working rule, not a published standard, and you can change the limits. The window shows the state, this hour, last hour and today's counts, the last ping, a 24-hour table in UTC and the most recent pings, and a marker is put on the spectrum at the carrier. It learns the background noise for about 8 seconds on start, and says so if the carrier is outside the band you are receiving. It works on raw I/Q at any sample rate; 250 kS/s is the preferred rate, and a very wide rate costs a lot of processor time.\n\nSaving files is OFF until you tick Save files. Then it appends, in a folder you choose (by default Documents/SDR-recordings), a daily CSV of pings, a monthly CSV of hours with the head, trail and long split and the seconds actually watched, and an RMOB-style monthly .dat file (appended) with one row per finished hour watched for at least 50 minutes, and an RMOB .txt table that is rewritten whole and merged with earlier runs. Reset counts and Export now keys are on its plate. The files hold only times, counts and levels, nothing about you. It never deletes anything and nothing is uploaded.\n\nWHAT IT WILL NOT DO / LIMITS. It has been tested on generated signals only; no recording of a real carrier or real meteor echoes was available, so the count on a real aerial is untried. In tests with white noise it gave no false pings in 12 hours, and it found nearly all pings 17 dB or more above the noise but about 8 in 10 at 12 dB and fewer below that; real interference is not white noise, so expect more false counts. The RMOB-style file follows the one third-party description of the format that could be found and has not been checked against RMOB itself, which publishes no format; RMOB upload is not built, so you send the file yourself. The default threshold (12 dB over the noise) and minimum ping length (64 ms) favour few false counts over sensitivity.",
       "category": "maps-tools",
       "experimental": true,
-      "whatsNew": "0.1.1: Also writes the RMOB-style monthly text table (MMYYYYrmob.txt), merged across runs. It needs one real RMOB file to confirm the layout; tested on generated signals only, not on real meteor echoes.",
-      "published": "2026-11-12",
+      "whatsNew": "0.1.2: A preset for the GRAVES carrier, 143.050 MHz (France). 0.1.1: Also writes the RMOB-style monthly text table (MMYYYYrmob.txt), merged across runs. It needs one real RMOB file to confirm the layout; tested on generated signals only, not on real meteor echoes.",
+      "published": "2026-12-01",
       "screenshots": [],
       "minSupportedVersion": "0.1.0",
       "homepage": "https://github.com/wonderingStars/foxsdr-plugins",
@@ -2454,10 +2454,10 @@
         {
           "os": "windows",
           "arch": "x64",
-          "file": "meteor-ping-0.1.1-abi3-win-x64.dll",
-          "url": "https://raw.githubusercontent.com/wonderingStars/foxsdr-plugins/master/plugins/meteor-ping-0.1.1-abi3-win-x64.dll",
-          "sha256": "f788d1176531e0e9180d60c504c92e1ca655c382d94bb6f183aac90e4cad1d8d",
-          "sizeBytes": 386048
+          "file": "meteor-ping-0.1.2-abi3-win-x64.dll",
+          "url": "https://raw.githubusercontent.com/wonderingStars/foxsdr-plugins/master/plugins/meteor-ping-0.1.2-abi3-win-x64.dll",
+          "sha256": "9b841d8446de5c8f4facb4cf2148d820d6973e0089052b59956125c390a918c2",
+          "sizeBytes": 387072
         }
       ]
     },
@@ -3636,7 +3636,7 @@
     {
       "id": "operator-log",
       "name": "Operator log",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "author": "FoxSDR project",
       "licence": "Free to use, source not published",
       "abiVersion": 3,
@@ -3645,8 +3645,8 @@
       "description": "WHAT YOU NEED\nAt least one of the ADS-B, AIS, ACARS, VDL2 or HFDL decoders fitted and running: it has no radio input of its own and only reads what they produce. It runs while its panel is open, or all the time if you tick \"Keep running\". Log files stop at 100 MB by default and the oldest are deleted.\n\nWHAT YOU WILL SEE\nA panel that says whether the log is on. When on, CSV log files appear in Documents/SDR-recordings/operator-log, or in the folder you type. \"Export the log\" writes one CSV, a GPX track file and a KML file.\n\nHOW TO START\nIt has no preset. Press START on its row, then tick \"Keep an operator log\": it is off and records nothing, and earlier traffic is not brought in, until you do. \"Send NMEA 0183\" (AIS to a chart plotter) is also off.\n\nDETAILS\n\nEarlier summary: Keeps a size-limited log of AIS, ADS-B, ACARS, VDL2 and HFDL traffic, exports CSV, KML and GPX, and can pass AIS to a chart plotter as NMEA 0183.\n\nKeeps what the ADS-B, AIS, ACARS, VDL2 and HFDL decoders hear. It reads the lines FoxSDR passes between plugins, so the decoders you want logged must be fitted and running. It runs while its panel is running; tick Keep running to have it without opening the panel. Receive only.\n\nFoxSDR is not a certified navigation, collision-avoidance or distress-alerting system. Use it only beside the vessel's or aircraft's approved equipment, never instead of it.\n\nTHE LOG. Off until you switch on Keep an operator log; what was heard before that is not brought in. It is written as CSV files in Documents/SDR-recordings/operator-log, or in a folder you type, under one size limit for all the log files (100 MB unless you change it, 1 to 2000): the oldest are deleted to stay under it, and only files with the log's own names are ever deleted. Export the log writes the whole log as one CSV file, a GPX 1.1 file with a track for each station and a KML file with each station's last position and track. Exports are not counted in the limit and never write over a file.\n\nSENDING OVER A NETWORK OR A SERIAL PORT. Off until you switch on Send NMEA 0183. Then AIS received by radio is passed on as the !AIVDM sentences the AIS decoder made, over UDP to 127.0.0.1:10110 unless you type another numeric address, or to a serial port you name (4800 baud unless you type another speed). If the address is not this computer, others on that network can read the positions it carries, and the plugin says so. Aircraft positions are sent as TLL sentences only if you also tick that. No host names are looked up.\n\nPRIVACY. The log and the NMEA output are both off by default. Everything stays on this computer unless you type another NMEA destination or send to a serial port. The plugin sends no usage data, files no reports, posts no events and writes no settings, and it marks its panel private, so FoxSDR leaves it out of the web page and the copied diagnostics. The log holds positions and names of ships and aircraft and the text of messages: look after the files. With your MMSI in the AIS decoder and Show my own ship unticked, your own ship is in no log, export or NMEA sentence; that needs AIS 1.2.0.\n\nLIMITS. FoxSDR keeps 191 bytes of a line, so a long ACARS, VDL2 or HFDL message is cut, and the record says so. FoxSDR holds the newest 1024 lines and the log reads them ten times a second; what a larger burst pushes out is lost without notice. No lines are read while an export is being written. It needs a FoxSDR that passes decoder lines between plugins; an older one is told so in the panel. Not tried with a chart plotter or chart program, with serial hardware on Windows, or with a real radio; the VDL2 and HFDL lines were tried from those decoders' line formats, not by running them.",
       "category": "maps-tools",
       "experimental": false,
-      "whatsNew": "0.1.0: first release.",
-      "published": "2026-11-30",
+      "whatsNew": "0.1.1: While the log is off, the panel now says which switch turns it on and which decoders feed it. 0.1.0: first release.",
+      "published": "2026-12-01",
       "screenshots": [],
       "minSupportedVersion": "0.1.0",
       "homepage": "https://github.com/wonderingStars/foxsdr-plugins",
@@ -3654,10 +3654,10 @@
         {
           "os": "windows",
           "arch": "x64",
-          "file": "operator-log-0.1.0-abi3-win-x64.dll",
-          "url": "https://raw.githubusercontent.com/wonderingStars/foxsdr-plugins/master/plugins/operator-log-0.1.0-abi3-win-x64.dll",
-          "sha256": "a8f429a43a7ee839a0310211e212f6ecb00423803796be313f62d0b7430ac58d",
-          "sizeBytes": 548352
+          "file": "operator-log-0.1.1-abi3-win-x64.dll",
+          "url": "https://raw.githubusercontent.com/wonderingStars/foxsdr-plugins/master/plugins/operator-log-0.1.1-abi3-win-x64.dll",
+          "sha256": "1c542993417b8d815e0adb5dfd3acffa75a253f2280e8c2fa5f396b40f2745c2",
+          "sizeBytes": 548864
         }
       ]
     },
