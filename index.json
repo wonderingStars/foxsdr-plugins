@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generated": "2026-12-01T21:56:12Z",
+  "generated": "2026-12-01T22:35:34Z",
   "note": "Plugin catalogue for FoxSDR. The application fetches ONLY this file until you explicitly install something. Every download is verified against the sha256 recorded here before it is placed in the plugins directory.",
   "plugins": [
     {
@@ -430,7 +430,7 @@
     {
       "id": "timesig-decoder",
       "name": "Time Signals",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "author": "FoxSDR project",
       "licence": "Free to use, source not published",
       "abiVersion": 3,
@@ -441,8 +441,8 @@
       "description": "WHAT YOU NEED\nA radio that can tune very low frequencies, 39 to 77 kHz, and a long-wave aerial. Set the AGC to Off or Slow. A reading takes a minute. No frame has been decoded off the air: it was tried on generated signals and a 45-second recording.\n\nWHAT YOU WILL SEE\nText lines with the decoded minute and hour, then the whole frame: local time with its zone, UTC and the station's warning flags. A frame whose check fails is named and refused, never shown as the time.\n\nHOW TO START\nPress the preset for your region: 'DCF77 77.5 kHz USB (Germany)', 'MSF 60 kHz USB (UK)', 'WWVB 60 kHz USB (USA)', 'JJY 40 kHz USB (Japan)' or 'JJY 60 kHz USB (Japan)'. Set the AGC to Off or Slow.\n\nDETAILS\n\nEarlier summary: Reads the time and date from the long-wave time stations DCF77, MSF, WWVB and JJY, with the parity result and the flags each one carries.\n\nFour national time stations send the time as a pulse every second: the carrier is lowered (DCF77 at 77.5 kHz, MSF and WWVB at 60 kHz) or raised (JJY at 40 and 60 kHz) for a tenth to eight tenths of a second, and the length of the pulse is a bit. A minute of bits is the time, the date and a few flags. This listens for all four at once. It finds the second from the pulses, the minute from each code's own marker, and prints the minute and the hour once their parity bits are in, then the whole frame at the next minute marker: local time with its zone, the same in UTC, and what the station carries besides - DCF77's change-of-time and leap-second warnings, MSF's DUT1 and summer-time warning, WWVB's DUT1, leap-year and leap-second bits, JJY's leap-second and service bits - with how many seconds it has been locked.\n\nA frame whose parity fails, whose time or date is impossible (a 30th of February, a weekday that is not that date's) or whose fixed bits are wrong is named and refused, never printed as the time. WWVB's legacy code has no parity bits, so there the other checks are all there are. It needs the carrier's on-off keying to reach it as audio, so the presets are USB with the dial 1 kHz below the carrier (the AM mode of this application removes the carrier's DC level and would lose the keying; set the AGC to Off or Slow). A frame takes a minute; in the tests it decoded every frame down to 6 dB carrier-to-noise in a 4 kHz audio band. A 45-second recording of DCF77 made through a public receiver gave the hour with its parity; a full minute has not been recorded, and no frame has been decoded off the air.",
       "category": "broadcast",
       "experimental": true,
-      "whatsNew": "0.1.0: New. DCF77, MSF, WWVB and JJY time codes from the demodulated carrier, with parity and flags.",
-      "published": "2026-11-11",
+      "whatsNew": "0.1.1: The start line says the stations are long wave (40 to 77.5 kHz) and that the radio must be able to tune that low. 0.1.0: New. DCF77, MSF, WWVB and JJY time codes from the demodulated carrier, with parity and flags.",
+      "published": "2026-12-01",
       "screenshots": [],
       "minSupportedVersion": "0.1.0",
       "homepage": "https://github.com/wonderingStars/foxsdr-plugins",
@@ -450,9 +450,9 @@
         {
           "os": "windows",
           "arch": "x64",
-          "file": "timesig-decoder-0.1.0-abi3-win-x64.dll",
-          "url": "https://raw.githubusercontent.com/wonderingStars/foxsdr-plugins/master/plugins/timesig-decoder-0.1.0-abi3-win-x64.dll",
-          "sha256": "c1eb74b1a2ab2fa7cb630338183b20c503f7831d1a2df558df74f5b5fc06c8e9",
+          "file": "timesig-decoder-0.1.1-abi3-win-x64.dll",
+          "url": "https://raw.githubusercontent.com/wonderingStars/foxsdr-plugins/master/plugins/timesig-decoder-0.1.1-abi3-win-x64.dll",
+          "sha256": "248c4ca0b12dd95f9bea4a5019cd91ebb0dc5808824c657ea5ba3c4b5d5b5720",
           "sizeBytes": 178688
         }
       ]
@@ -550,7 +550,7 @@
     {
       "id": "rf-measurements",
       "name": "RF Measurements",
-      "version": "0.1.3",
+      "version": "0.1.4",
       "author": "FoxSDR project",
       "licence": "Free to use, source not published",
       "abiVersion": 3,
@@ -561,8 +561,8 @@
       "description": "WHAT YOU NEED\nFor noise figure: a noise source with a known ENR, typed into 'Noise source ENR (dB)' (no default). For the hydrogen line: an antenna for 1420 MHz and a long integration. Proven on generated signals only: treat the numbers as unproven. It is off until you tick 'Measure'.\n\nWHAT YOU WILL SEE\nNoise figure: Y, noise factor and figure, gain and an uncertainty. Hydrogen line: the fitted line's centre, width and velocity, which can be written to a CSV file. Results are on the plugin's page.\n\nHOW TO START\nThere is no preset or START. Tick 'Measure' in the plugin's settings, then press the buttons on the plugin's module page (Plugins, then its row): 'NF: take HOT', 'NF: take COLD', 'H line: set reference', 'H line: export CSV' and others.\n\nDETAILS\n\nEarlier summary: Two measurements with your receiver: the noise figure of an amplifier or of the receiver itself by the Y-factor method, and the 21 cm hydrogen line with a fitted line velocity. Off until you switch it on.\n\nNoise figure: connect a noise source with a known ENR (you type it, there is no default), store a HOT and a COLD reading in a band you choose, and optionally a second calibration step with the source straight into the receiver, which removes the receiver's own noise. It shows Y, the noise factor and figure, the gain and a one-sigma uncertainty from the radiometer equation. The gain is only the ratio of the two steps: the radio's I/Q scale is arbitrary, so absolute level does not cancel.\n\nHydrogen line: a long integration with a stored reference (off the source, or the receiver tuned away), channel averaging, a baseline fit that leaves the line out and a Gaussian fit that gives centre frequency, width and amplitude with their errors, and the velocity on the radio definition (positive receding) from the rest frequency 1420.405751768 MHz. The result can be written to a CSV file at a path you set. Correction to the local standard of rest and absolute temperature are NOT done.\n\nNo network. Proven on generated I/Q only: it has not been tried on a real aerial, a real noise source or the accuracy of the radios themselves (ADC linearity, AGC, image rejection), so treat the numbers as unproven.",
       "category": "maps-tools",
       "experimental": true,
-      "whatsNew": "0.1.3: The panel says where the NF: take HOT and NF: take COLD keys are (on the plugin's page under Fitted modules). 0.1.2: Fixes the Y shown beside the receiver noise figure (it printed 10.000 whatever the readings). 0.1.1: Adds the equivalent noise bandwidth of the analysis window to the panel, and a quasi-peak detector model with the CISPR band constants (not certified, no panel mode). Generated I/Q only.",
-      "published": "2026-11-18",
+      "whatsNew": "0.1.4: The hydrogen-line hint names the real key, H line: set reference, and says where it is. 0.1.3: The panel says where the NF: take HOT and NF: take COLD keys are (on the plugin's page under Fitted modules). 0.1.2: Fixes the Y shown beside the receiver noise figure (it printed 10.000 whatever the readings). 0.1.1: Adds the equivalent noise bandwidth of the analysis window to the panel, and a quasi-peak detector model with the CISPR band constants (not certified, no panel mode). Generated I/Q only.",
+      "published": "2026-12-01",
       "screenshots": [],
       "minSupportedVersion": "0.1.0",
       "homepage": "https://github.com/wonderingStars/foxsdr-plugins",
@@ -570,10 +570,10 @@
         {
           "os": "windows",
           "arch": "x64",
-          "file": "rf-measurements-0.1.3-abi3-win-x64.dll",
-          "url": "https://raw.githubusercontent.com/wonderingStars/foxsdr-plugins/master/plugins/rf-measurements-0.1.3-abi3-win-x64.dll",
-          "sha256": "fe62703e268edf215e36413a94dda9acf21952c5d0c7fb8a584ab2c06db9537d",
-          "sizeBytes": 321024
+          "file": "rf-measurements-0.1.4-abi3-win-x64.dll",
+          "url": "https://raw.githubusercontent.com/wonderingStars/foxsdr-plugins/master/plugins/rf-measurements-0.1.4-abi3-win-x64.dll",
+          "sha256": "0a814001839c60bd80175ab1bc609a132f6028018038da6655ba0afc9e67c001",
+          "sizeBytes": 321536
         }
       ]
     },
@@ -792,7 +792,7 @@
     {
       "id": "uat-978",
       "name": "UAT 978 MHz",
-      "version": "0.3.0",
+      "version": "0.3.1",
       "author": "FoxSDR project",
       "licence": "Free to use, source not published",
       "abiVersion": 3,
@@ -801,11 +801,11 @@
         "CASCADE_CAP_TRACK_SOURCE"
       ],
       "summary": "See US general-aviation aircraft on 978 MHz drawn on the map with trails, from their UAT broadcasts.",
-      "description": "WHAT YOU NEED\nA radio that reaches 978 MHz at 2.083 MS/s or more. UAT is used in the United States, so you need to be there. Receive only. Tested on generated bursts only; no marker has been seen drawn in the FoxSDR window.\n\nWHAT YOU WILL SEE\nAircraft markers with trails on the plugin's map page, which opens only from its row. Counts and short text lines go to the Decoder output page; text lines never show aircraft identities.\n\nHOW TO START\nThere is no preset, page or settings. Tune 978 MHz yourself, set the radio's sample rate to 2.083 MS/s or more, press START, then open the plugin's row to see the map.\n\nDETAILS\n\nEarlier summary: Reads the aircraft messages and ground uplink frames on the 978 MHz UAT channel from raw I/Q: message types, rebroadcast counts, the ground station's position and uplink headers, and draws the aircraft it hears on the map with trails. Its text lines and panels show no aircraft identities or positions. Receive only.\n\nUAT is the 978 MHz data link used by some general-aviation aircraft in the United States. This plugin finds the bursts, corrects them with the Reed-Solomon code and reports ADS-B messages (basic and long) and ground uplink frames. It needs I/Q at 2.083 million samples a second or more around 978 MHz. From 0.2.0 it also reads the payload layers: the ADS-B message types, the address qualifiers (including TIS-B and ADS-R rebroadcasts and the uplink site that sent them), the position of the uplink ground station, and the uplink frames' headers and the product headers inside them, shown as counts and short text lines. Its text lines and panels never print an aircraft address, call sign or position (the map does, see 0.3.0 below), and it does not decode the weather and radar products carried in the uplink.\n\nTested on generated bursts only. Receive only, no network.\n\nNEW IN 0.3.0. The aircraft it hears are drawn on FoxSDR's map, one marker for each aircraft with a trail, and are dropped 60 seconds after the last message. An address that is not an ICAO address (a TIS-B or ADS-R number of another kind) is marked as such and never shares an ICAO identity. These aircraft are not merged with the ones the ADS-B plugin draws: each plugin has its own map page. Tested on generated bursts and reports only; no marker has been seen drawn in the FoxSDR window.",
+      "description": "WHAT YOU NEED\nA radio that reaches 978 MHz at 2.083 MS/s or more. UAT is used in the United States, so you need to be there. Receive only. Tested on generated bursts only; no marker has been seen drawn in the FoxSDR window.\n\nWHAT YOU WILL SEE\nAircraft markers with trails on the plugin's map page, which the preset opens. Counts and short text lines go to the Decoder output page; text lines never show aircraft identities.\n\nHOW TO START\nPress the preset 'UAT aircraft  978 MHz' (it tunes 978 MHz at 2.4 MS/s). There is no settings form. To tune it yourself, use 978 MHz at 2.083 MS/s or more and press START.\n\nDETAILS\n\nEarlier summary: Reads the aircraft messages and ground uplink frames on the 978 MHz UAT channel from raw I/Q: message types, rebroadcast counts, the ground station's position and uplink headers, and draws the aircraft it hears on the map with trails. Its text lines and panels show no aircraft identities or positions. Receive only.\n\nUAT is the 978 MHz data link used by some general-aviation aircraft in the United States. This plugin finds the bursts, corrects them with the Reed-Solomon code and reports ADS-B messages (basic and long) and ground uplink frames. It needs I/Q at 2.083 million samples a second or more around 978 MHz. From 0.2.0 it also reads the payload layers: the ADS-B message types, the address qualifiers (including TIS-B and ADS-R rebroadcasts and the uplink site that sent them), the position of the uplink ground station, and the uplink frames' headers and the product headers inside them, shown as counts and short text lines. Its text lines and panels never print an aircraft address, call sign or position (the map does, see 0.3.0 below), and it does not decode the weather and radar products carried in the uplink.\n\nTested on generated bursts only. Receive only, no network.\n\nNEW IN 0.3.0. The aircraft it hears are drawn on FoxSDR's map, one marker for each aircraft with a trail, and are dropped 60 seconds after the last message. An address that is not an ICAO address (a TIS-B or ADS-R number of another kind) is marked as such and never shares an ICAO identity. These aircraft are not merged with the ones the ADS-B plugin draws: each plugin has its own map page. Tested on generated bursts and reports only; no marker has been seen drawn in the FoxSDR window.",
       "category": "aircraft",
       "experimental": true,
-      "whatsNew": "0.3.0: Aircraft heard on 978 MHz now appear on the map, with trails. They are not merged with the ADS-B plugin's aircraft. Generated signals only. 0.2.0: Now reads what is inside the bursts: ADS-B message types, TIS-B and ADS-R rebroadcast counts, the uplink ground station's position and the uplink frame and product headers. No aircraft address, call sign or position is shown, and the weather products inside the uplink are not decoded. Generated signals only.",
-      "published": "2026-11-30",
+      "whatsNew": "0.3.1: Adds a UAT aircraft 978 MHz preset (raw I/Q, 2.4 MS/s). 0.3.0: Aircraft heard on 978 MHz now appear on the map, with trails. They are not merged with the ADS-B plugin's aircraft. Generated signals only. 0.2.0: Now reads what is inside the bursts: ADS-B message types, TIS-B and ADS-R rebroadcast counts, the uplink ground station's position and the uplink frame and product headers. No aircraft address, call sign or position is shown, and the weather products inside the uplink are not decoded. Generated signals only.",
+      "published": "2026-12-01",
       "screenshots": [],
       "minSupportedVersion": "0.1.0",
       "homepage": "https://github.com/wonderingStars/foxsdr-plugins",
@@ -813,9 +813,9 @@
         {
           "os": "windows",
           "arch": "x64",
-          "file": "uat-978-0.3.0-abi3-win-x64.dll",
-          "url": "https://raw.githubusercontent.com/wonderingStars/foxsdr-plugins/master/plugins/uat-978-0.3.0-abi3-win-x64.dll",
-          "sha256": "08d4ef946863987f311782186be8a45f4bd5fc520192603b60fd6e7a7b371e17",
+          "file": "uat-978-0.3.1-abi3-win-x64.dll",
+          "url": "https://raw.githubusercontent.com/wonderingStars/foxsdr-plugins/master/plugins/uat-978-0.3.1-abi3-win-x64.dll",
+          "sha256": "6d434a3ba15b3555861d3da277970f0e70f1bc5dc7176d952f197e44a253f861",
           "sizeBytes": 218624
         }
       ]
@@ -1691,7 +1691,7 @@
     {
       "id": "propagation-tools",
       "name": "Propagation Tools",
-      "version": "0.3.0",
+      "version": "0.3.1",
       "author": "FoxSDR project",
       "licence": "Free to use, source not published",
       "abiVersion": 3,
@@ -1703,8 +1703,8 @@
       "description": "WHAT YOU NEED\nInternet access for the solar and Kp figures (switch it off with 'Fetch solar data'). Your locator, or leave it empty to use the receiver's position. Only the five beacon presets tune the radio: 14.100 to 28.200 MHz, CW.\n\nWHAT YOU WILL SEE\nA picture with five pages (world map with day and night and a band heat map, beacon schedule, meteor calendar, solar numbers, 24-hour band table to a target place) beside a table. Turn pages with NEXT PAGE on the plugin's module page (Plugins, then its row).\n\nHOW TO START\nPress the preset 'NCDXF beacons 20 M 14.100 MHz CW' (four more: 17, 15, 12 and 10 M). Two optional feeds are off: tick 'D-region absorption (DRAP)' or 'Heard at my square (PSKR)' in settings (the second sends your 4-character grid square).\n\nDETAILS\n\nEarlier summary: Band conditions and solar indices, the NCDXF beacon schedule with tune presets, a meteor-shower calendar, and a world map with the grey line and a heat map of the bands likely to be open - by the built-in VOACAP.\n\nHF propagation in one picture and one table. The picture has five pages (NEXT PAGE key): a world map with the day and night sides, the grey line, the Sun, your locator, the 18 beacons of the NCDXF/IARU International Beacon Project and a heat map showing, for every 5-degree cell, the highest band of 80/40/30/20/17/15/12/10 m that looks usable from your locator, with a strip of solar flux, A and K indices, the last day of Kp, N0NBH's day and night band words, the beacons on air and the meteor shower of the day; the beacon schedule with bearing and distance from you and the seconds until each beacon next transmits; the meteor calendar with the radiant's altitude and azimuth from your locator; the solar numbers with a week of Kp and NOAA's three-day forecast; and a 24-hour by 8-band table for the path to a target locator. Five presets tune the receiver to the beacon frequencies (14.100, 18.110, 21.150, 24.930 and 28.200 MHz) in CW.\n\nWHAT MADE THE FIGURES. Every picture and panel names its engine. VOACAP, the prediction program of the US Voice of America and NTIA's Institute for Telecommunication Sciences (ITS), is the engine of choice, and it is BUILT IN: ITS's own Fortran program, translated to C and carried inside this plugin with ITS's data, nothing to install and no program started. It shows VOACAP's reliabilities, MUF and signal figures for your power, antenna and noise - monthly MEDIAN predictions, not today's conditions - and the map shows the most reliable band in each 5-degree cell. On ITS's own test circuits it agrees with ITS's program to the printed digit in most cells (a few long circuits differ; the plugin's README gives the counts), but it has never been compared with the air. If the built-in engine cannot run, or you ask for an antenna file only an installed VOACAP understands, the plugin can run a copy YOU have installed (ITS HFWIN32, free from its.ntia.gov) as a separate program. Without either the figures are EMPIRICAL: a rule of thumb (secant law and a hand-made F2 climatology, written out in the plugin's README) that is an INDICATION, not a prediction, never checked against measurements, and says so on every picture.\n\nNETWORK. The plugin makes four requests (and up to two more if you switch on the optional feeds described below), only while one of its windows is open, never faster than each source asks, and backs off after a failure: https://www.hamqsl.com/solarxml.php (N0NBH, at most once an hour), and from services.swpc.noaa.gov (NOAA's Space Weather Prediction Center) the Kp history (every 30 minutes), the 10.7 cm flux and the 3-day forecast (every 3 hours). Each server learns your IP address and a user agent, 'FoxSDR-PropagationTools/0.1.0', and nothing else - except that the optional PSK Reporter feed below sends your 4-character grid square. Your full locator and your receiver's position are never sent anywhere. The last answer of each is kept on this machine (%LOCALAPPDATA%\\foxsdr\\propagation\\cache; Linux: $XDG_DATA_HOME/foxsdr/propagation/cache) and shown with its age when you are offline. There is a setting to switch all fetching off. The plugin never contacts voacap.com.\n\nTWO OPTIONAL FEEDS (0.2.0), both off until you turn them on in the settings, and both also need the network setting on. DRAP fetches NOAA's D-Region Absorption Prediction table every 15 minutes and adds a panel block: the highest frequency absorbed by 1 dB at your locator and worldwide, with the product's own time. An overlay setting tints the map red where that frequency is 5 MHz or more. PSK Reporter spots asks pskreporter.info every 10 minutes for the reports heard by receivers in your 4-character grid square in the last 30 minutes (FT8, FT4, WSPR and other modes arrive this way) and shows, for each HF band, how many paths, how many sender squares, the longest and the median distance, with a dot on the map at each sender square. This is a measured opening beside the model's predicted one. The spot reader keeps only the two locators, frequency, mode, SNR and time of each report: callsigns are never read into a variable, stored, shown or logged. The live answers of both services have never been fetched; the parsers were written from their published descriptions and tested against a stand-in server.\n\nThe built-in engine writes ITS's data (84 files, under 1 MB) into %LOCALAPPDATA%\\foxsdr\\propagation\\itshfbc (Linux: the same folder under $XDG_DATA_HOME/foxsdr) the first time it is used, and scratch files there that it deletes after each run; nothing else is written and nothing is sent. If you point the plugin at an installed VOACAP it writes an input file into that install's run folder, starts voacapw.exe (a 32-bit ITS program; on Linux voacapl) as a separate process, reads its output and deletes both files. It checks the file's header before starting it and refuses anything that is not a program for your system.\n\nVOACAP: Institute for Telecommunication Sciences, NTIA, U.S. Department of Commerce, translated to C by the FoxSDR project with netlib's f2c and libf2c (AT&T, Lucent, Bellcore); their notices are in the plugin's README and the NTIA terms are in the legal notice. Solar data by N0NBH (hamqsl.com); Kp, flux and forecast from NOAA SWPC (public domain); coastline from Natural Earth (public domain); beacon schedule from ncdxf.org; meteor showers from the IMO's 2027 calendar. Needs FoxSDR 0.99.43 or later; the path field for an installed VOACAP needs 0.99.74 or later (the built-in engine needs nothing).\n\nNEW IN 0.3.0. FoxSDR's map page for this plugin shows the 18 NCDXF/IARU beacon sites and the day/night line. A beacon the schedule says is transmitting now is labelled ON AIR with its band (that comes from the clock, nothing is heard). The map needs only the time: it reads no setting and fetches nothing, and your own position is not on it. Seen drawn in FoxSDR 0.99.117.",
       "category": "maps-tools",
       "experimental": true,
-      "whatsNew": "0.3.0: The NCDXF/IARU beacon sites, with those on air named, and the day/night line are now on FoxSDR's map. 0.2.0: Two optional feeds, both off by default: NOAA's D-region absorption (DRAP) table as a panel block with an optional red tint on the map, and a measured-openings feed from PSK Reporter for your 4-character grid square. With the defaults it behaves as 0.1.1; neither feed has been tried against the live service.",
-      "published": "2026-11-30",
+      "whatsNew": "0.3.1: Hints use the words on the settings form; the Picture page row says where NEXT PAGE is. 0.3.0: The NCDXF/IARU beacon sites, with those on air named, and the day/night line are now on FoxSDR's map. 0.2.0: Two optional feeds, both off by default: NOAA's D-region absorption (DRAP) table as a panel block with an optional red tint on the map, and a measured-openings feed from PSK Reporter for your 4-character grid square. With the defaults it behaves as 0.1.1; neither feed has been tried against the live service.",
+      "published": "2026-12-01",
       "screenshots": [],
       "legalNotice": "This plugin contains the VOACAP HF propagation software of the Institute for Telecommunication Sciences (ITS), NTIA, U.S. Department of Commerce, translated from Fortran to C by the FoxSDR project. NTIA's terms for copies and derivative works, word for word: \"Disclaimer: The downloads made available through links on this page contain software developed by NTIA. NTIA does not make any warranty of any kind, express, implied or statutory, including, without limitation, the implied warranty of merchantability, fitness for a particular purpose, non-infringement and data accuracy. NTIA does not warrant or make any representations regarding the use of the software or the results thereof, including but not limited to the correctness, accuracy, reliability or usefulness of the software or the results. You can use, copy, modify, and redistribute the NTIA-developed software upon your acceptance of these terms and conditions and upon your express agreement to provide appropriate acknowledgments of NTIA's ownership of and development of the software by keeping this exact text present in any copied or derivative works.\" The translation and its edits are the FoxSDR project's and carry no endorsement or warranty from NTIA/ITS or the U.S. Government. ITS's statement that its software is not subject to copyright protection is a statement about the United States. VOACAP's figures are monthly median predictions, not today's conditions. The full ITS and libf2c notices are in the plugin's README.",
       "minSupportedVersion": "0.1.0",
@@ -1713,9 +1713,9 @@
         {
           "os": "windows",
           "arch": "x64",
-          "file": "propagation-tools-0.3.0-abi3-win-x64.dll",
-          "url": "https://raw.githubusercontent.com/wonderingStars/foxsdr-plugins/master/plugins/propagation-tools-0.3.0-abi3-win-x64.dll",
-          "sha256": "48bcb2196f1cc32d9442f97eab6e494372b84dd5df61194761708688d5e18a0a",
+          "file": "propagation-tools-0.3.1-abi3-win-x64.dll",
+          "url": "https://raw.githubusercontent.com/wonderingStars/foxsdr-plugins/master/plugins/propagation-tools-0.3.1-abi3-win-x64.dll",
+          "sha256": "5b615a7763727b883444ee97d924260f4318a5155b8c98bba5516699e985971e",
           "sizeBytes": 2035200
         }
       ]
@@ -1723,7 +1723,7 @@
     {
       "id": "radiosonde-decoder",
       "name": "Radiosondes",
-      "version": "0.3.4",
+      "version": "0.3.5",
       "author": "FoxSDR project",
       "licence": "Free to use, source not published",
       "abiVersion": 3,
@@ -1732,11 +1732,11 @@
         "CASCADE_CAP_TRACK_SOURCE"
       ],
       "summary": "Follow weather balloons' radio probes on 400-406 MHz: their serial number, position, height and climb rate.",
-      "description": "WHAT YOU NEED\nA radio that covers 400-406 MHz (2.4 MS/s suggested; from about 20 kS/s works). A balloon must be in the air and within range of your aerial. Experimental: it has never decoded a real flight, so it may show nothing.\n\nWHAT YOU WILL SEE\nA table with each balloon's serial number, height, climb rate and wind, and its trail on the map. Until a balloon is heard the page only says 'Nothing to show.'\n\nHOW TO START\nPress the preset for the part of the band you want: 'Radiosondes 400-402 MHz', 'Radiosondes 402-404 MHz' or 'Radiosondes 404-406 MHz'.\n\nDETAILS\n\nEarlier summary: Follows weather-balloon sondes on 400-406 MHz (Vaisala RS41 and, since 0.3.0, DFM, M10, M20, Meisei and iMet-4): serial, position, height and climb rate.\n\nDecodes the Vaisala RS41 radiosonde, the weather balloon's transmitter, on 400-406 MHz. Given raw I/Q from a Radio (2.4 MS/s suggested; any rate from about 20 kS/s works), it searches the capture for carriers itself, because a sonde's frequency is set at the launch site and nobody tells you, and follows them as they drift. For each sonde it reports the serial number, position, height, climb rate and wind, and draws its trail on the map as a balloon silhouette. Up to four sondes are followed at once, anywhere in the capture. Three presets cover the band: 400-402, 402-404 and 404-406 MHz. On the patch page, wire it to a Radio to search the whole capture, or to a Channel for the one sonde in it, and its map output into a Map.\n\nEXPERIMENTAL - PUBLISHED WITHOUT EVER HAVING SEEN A REAL FLIGHT. The frame format was written from a published protocol description (bazjo/RS41_Decoding's, plus Vaisala's own datasheet; no decoder's source was read) and is checked by the plugin's own test against frames the test builds itself. Two choices the description leaves open have not been confirmed on frames from a real flight: which CRC-16 variant covers each block, and how the 48 parity bytes and the data are split between the two Reed-Solomon codewords. The test's frames share those choices, so it cannot catch a wrong one. If either is wrong the plugin will report no sondes at all, so it may decode nothing until someone checks it against a real RS41. A real off-air RS41 recording (75 kS/s, 32 seconds) has since been tried: it gave no frames at all, 28 Reed-Solomon failures after a sync, the same result before and after 0.2.0 and with the cause not investigated, so the decoder has still never decoded a real flight.\n\nWHAT 0.2.0 ADDS, all on generated signals only. An RS41 carrying the ozone interface sends a line of text with its readings; the plugin shows pump temperature, cell current, battery, pump current and external voltage as raw readings (the ozone partial pressure is not computed). A Radiosondes table lists each balloon's serial, altitude, highest altitude, climb rate, wind, ozone cell current and frame count. A CSV log with one file per flight is written only if the environment variable FOXSDR_SONDE_LOG is set, and a UDP feed of each frame (the plugin's own JSON layout, or gpsd-style position datagrams) only if FOXSDR_SONDE_UDP is set to a port or an IPv4 address and port; with neither set nothing is written or sent. Serial numbers are cleaned of anything but letters, digits, '-' and '_' before they reach a file name or a datagram. In 0.2.0 Graw DFM sondes were found in the same search and their frames counted without a position; since 0.3.0 their position, speed, climb and temperature are read.\n\nWHAT 0.3.0 ADDS, all on generated signals only apart from the DFM scaling (checked against telemetry printed in a thesis). Meteomodem M10 and M20, Meisei iMS-100 and RS-11G (position, speed, climb and, once its calibration fragments are in, temperature and humidity) and InterMet iMet-4 sondes are found in the same search and reported in the same table, trail and files; a real Meteomodem M10 recording was tried and its frames are of a type (0xAF) this version cannot read, so those makes are checked on generated signals only, and no recording of the others was available; and their offsets and calibration constants come from another program's reading.\n\nWhat it does not do: no calibrated temperature, humidity or pressure for the RS41 (its calibration maths has no usable published description; the temperatures shown for other makes are not calibrated values), no ozone partial pressure, no landing prediction, no graphs (the per-balloon data is kept but the host has nothing to draw it with), no Lockheed LMS6 or other make of sonde not named above, no Horus or OziMux feed layouts, and no e-mail alerts or uploads to tracking sites. Whether a real ozone sonde puts its text where the plugin looks for it is not known.\n\nIt was asked for through the app's feature-request box on 2026-10-02, for weather-balloon tracking.",
+      "description": "WHAT YOU NEED\nA radio that covers 400-406 MHz (2.4 MS/s suggested; from about 20 kS/s works). A balloon must be in the air and within range of your aerial. Experimental: it has never decoded a real flight, so it may show nothing.\n\nWHAT YOU WILL SEE\nA table with each balloon's serial number, height, climb rate and wind, and its trail on the map. Until a balloon is heard the table says that none has been heard and names the band, 400-406 MHz.\n\nHOW TO START\nPress the preset for the part of the band you want: 'Radiosondes 400-402 MHz', 'Radiosondes 402-404 MHz' or 'Radiosondes 404-406 MHz'.\n\nDETAILS\n\nEarlier summary: Follows weather-balloon sondes on 400-406 MHz (Vaisala RS41 and, since 0.3.0, DFM, M10, M20, Meisei and iMet-4): serial, position, height and climb rate.\n\nDecodes the Vaisala RS41 radiosonde, the weather balloon's transmitter, on 400-406 MHz. Given raw I/Q from a Radio (2.4 MS/s suggested; any rate from about 20 kS/s works), it searches the capture for carriers itself, because a sonde's frequency is set at the launch site and nobody tells you, and follows them as they drift. For each sonde it reports the serial number, position, height, climb rate and wind, and draws its trail on the map as a balloon silhouette. Up to four sondes are followed at once, anywhere in the capture. Three presets cover the band: 400-402, 402-404 and 404-406 MHz. On the patch page, wire it to a Radio to search the whole capture, or to a Channel for the one sonde in it, and its map output into a Map.\n\nEXPERIMENTAL - PUBLISHED WITHOUT EVER HAVING SEEN A REAL FLIGHT. The frame format was written from a published protocol description (bazjo/RS41_Decoding's, plus Vaisala's own datasheet; no decoder's source was read) and is checked by the plugin's own test against frames the test builds itself. Two choices the description leaves open have not been confirmed on frames from a real flight: which CRC-16 variant covers each block, and how the 48 parity bytes and the data are split between the two Reed-Solomon codewords. The test's frames share those choices, so it cannot catch a wrong one. If either is wrong the plugin will report no sondes at all, so it may decode nothing until someone checks it against a real RS41. A real off-air RS41 recording (75 kS/s, 32 seconds) has since been tried: it gave no frames at all, 28 Reed-Solomon failures after a sync, the same result before and after 0.2.0 and with the cause not investigated, so the decoder has still never decoded a real flight.\n\nWHAT 0.2.0 ADDS, all on generated signals only. An RS41 carrying the ozone interface sends a line of text with its readings; the plugin shows pump temperature, cell current, battery, pump current and external voltage as raw readings (the ozone partial pressure is not computed). A Radiosondes table lists each balloon's serial, altitude, highest altitude, climb rate, wind, ozone cell current and frame count. A CSV log with one file per flight is written only if the environment variable FOXSDR_SONDE_LOG is set, and a UDP feed of each frame (the plugin's own JSON layout, or gpsd-style position datagrams) only if FOXSDR_SONDE_UDP is set to a port or an IPv4 address and port; with neither set nothing is written or sent. Serial numbers are cleaned of anything but letters, digits, '-' and '_' before they reach a file name or a datagram. In 0.2.0 Graw DFM sondes were found in the same search and their frames counted without a position; since 0.3.0 their position, speed, climb and temperature are read.\n\nWHAT 0.3.0 ADDS, all on generated signals only apart from the DFM scaling (checked against telemetry printed in a thesis). Meteomodem M10 and M20, Meisei iMS-100 and RS-11G (position, speed, climb and, once its calibration fragments are in, temperature and humidity) and InterMet iMet-4 sondes are found in the same search and reported in the same table, trail and files; a real Meteomodem M10 recording was tried and its frames are of a type (0xAF) this version cannot read, so those makes are checked on generated signals only, and no recording of the others was available; and their offsets and calibration constants come from another program's reading.\n\nWhat it does not do: no calibrated temperature, humidity or pressure for the RS41 (its calibration maths has no usable published description; the temperatures shown for other makes are not calibrated values), no ozone partial pressure, no landing prediction, no graphs (the per-balloon data is kept but the host has nothing to draw it with), no Lockheed LMS6 or other make of sonde not named above, no Horus or OziMux feed layouts, and no e-mail alerts or uploads to tracking sites. Whether a real ozone sonde puts its text where the plugin looks for it is not known.\n\nIt was asked for through the app's feature-request box on 2026-10-02, for weather-balloon tracking.",
       "category": "satellites-weather",
       "experimental": true,
-      "whatsNew": "0.3.4: Says plainly when a strong DC component with a wide skirt (an RTL-SDR's) may be hiding a sonde tuned within a few kilohertz of the centre of the capture, and what to do (tune it 10 kHz or more off the centre); a skirt as strong as the sonde in its own band cannot be decoded through. 0.3.3: Hears a sonde that sits within 6 kHz of the centre of a wide capture, which it used to skip (three real recordings gave nothing before and give frames now). 0.3.2: Corrects the error-correction of a regular RS41 frame. The code was laid out wrongly for the short regular frame (right for the long one), so no real regular frame ever corrected, although all its data checked out; they now do (every whole frame of a real recording), and the calibration data they carry is used again. 0.3.1: Takes an RS41 frame whose error-correction bytes are damaged when all its data blocks check out (a lossy recording gave nothing before), and says when it hears a Meteomodem sonde of a type it cannot read instead of staying silent. 0.3.0: Reads more makes of sonde: Graw DFM (position, speed, climb and temperature), Meteomodem M10 and M20, Meisei iMS-100 and RS-11G, and InterMet iMet-4. All tried on generated signals only, apart from the DFM scaling, which was checked against telemetry printed in a thesis; a real Meteomodem M10 recording was tried and its frames are of a type this version cannot read, so these makes are checked on generated signals only.",
-      "published": "2026-11-16",
+      "whatsNew": "0.3.5: Before the first balloon is heard the table says it is waiting on 400-406 MHz, instead of Nothing to show. 0.3.4: Says plainly when a strong DC component with a wide skirt (an RTL-SDR's) may be hiding a sonde tuned within a few kilohertz of the centre of the capture, and what to do (tune it 10 kHz or more off the centre); a skirt as strong as the sonde in its own band cannot be decoded through. 0.3.3: Hears a sonde that sits within 6 kHz of the centre of a wide capture, which it used to skip (three real recordings gave nothing before and give frames now). 0.3.2: Corrects the error-correction of a regular RS41 frame. The code was laid out wrongly for the short regular frame (right for the long one), so no real regular frame ever corrected, although all its data checked out; they now do (every whole frame of a real recording), and the calibration data they carry is used again. 0.3.1: Takes an RS41 frame whose error-correction bytes are damaged when all its data blocks check out (a lossy recording gave nothing before), and says when it hears a Meteomodem sonde of a type it cannot read instead of staying silent. 0.3.0: Reads more makes of sonde: Graw DFM (position, speed, climb and temperature), Meteomodem M10 and M20, Meisei iMS-100 and RS-11G, and InterMet iMet-4. All tried on generated signals only, apart from the DFM scaling, which was checked against telemetry printed in a thesis; a real Meteomodem M10 recording was tried and its frames are of a type this version cannot read, so these makes are checked on generated signals only.",
+      "published": "2026-12-01",
       "screenshots": [],
       "minSupportedVersion": "0.1.0",
       "homepage": "https://github.com/wonderingStars/foxsdr-plugins",
@@ -1744,9 +1744,9 @@
         {
           "os": "windows",
           "arch": "x64",
-          "file": "radiosonde-decoder-0.3.4-abi3-win-x64.dll",
-          "url": "https://raw.githubusercontent.com/wonderingStars/foxsdr-plugins/master/plugins/radiosonde-decoder-0.3.4-abi3-win-x64.dll",
-          "sha256": "2e617791915431fa30af57fc0956f78c1ccdc4c4b0033063737bdbd0cc61c525",
+          "file": "radiosonde-decoder-0.3.5-abi3-win-x64.dll",
+          "url": "https://raw.githubusercontent.com/wonderingStars/foxsdr-plugins/master/plugins/radiosonde-decoder-0.3.5-abi3-win-x64.dll",
+          "sha256": "bceb795df4f2c2c4551767b8cae5f49a0871a741f5aabada7025810724893d50",
           "sizeBytes": 340480
         }
       ]
@@ -1890,7 +1890,7 @@
     {
       "id": "station-labels",
       "name": "Station Labels (EiBi)",
-      "version": "0.5.0",
+      "version": "0.5.1",
       "author": "FoxSDR project",
       "licence": "Free to use, source not published",
       "abiVersion": 3,
@@ -1902,8 +1902,8 @@
       "description": "WHAT YOU NEED\nThe EiBi schedule, which is not included: press 'Update schedule' to download it (one request to eibispace.de, only when you press it), or download the CSV file yourself and name it in 'My schedule file'. Labels appear for the shortwave frequencies your radio is showing.\n\nWHAT YOU WILL SEE\nSmall labels on the waterfall (station name and language), shown only while the schedule says that station is on. With your own 'Transmitter sites file' the stations also appear on the map.\n\nHOW TO START\nThere is no preset or START. Open the plugin's row (Plugins, then Station Labels) and press 'Update schedule'; nothing is labelled until a schedule is loaded.\n\nDETAILS\n\nEarlier summary: Names the shortwave broadcaster that is on the air now on the frequencies in view, from the EiBi schedule.\n\nPuts a small label on the waterfall for each shortwave broadcaster that the EiBi schedule says is on the air now, on the frequencies the receiver is showing: station name and language, for example \"Radio Example E\". It uses the schedule's own times (UTC), days of the week, midnight-crossing broadcasts and season dates, so a station is labelled only while it is scheduled to be there.\n\nThe schedule is not part of this plugin. Press UPDATE SCHEDULE in its window to download the current season's file from eibispace.de (one request, only when you press the key), or download the CSV database (sked-b26.csv or similar) yourself and name it in MY SCHEDULE FILE, in which case the plugin never touches the network. The window says where the schedule came from and when it was downloaded. If a download fails, the schedule you already have stays in use and the window says why.\n\nYour own table (0.2.0): name a delimited file in the settings and it is read instead of the EiBi schedule when its header line names recognisable columns (frequency in kHz, MHz or Hz, start and stop or one time, days, station, language, target, site, power, country). The plugin never downloads or ships such a file, the window credits it as your file, and its owners terms are yours to check.\n\nOn the map (0.4.0): the schedule names each transmitter by a site code and gives no coordinates, and no table of them is shipped. Name a text file of your own in Transmitter sites file (one line per site: code,latitude,longitude) and each station on the air now whose site is in it appears on the map as a station point labelled with its name and frequencies; the others are counted in the window and left off. With no file nothing is added to the map.\n\nFind by time (0.5.0): type a frequency (9760 kHz or 9.76 MHz; empty means the tuned one) and a time in UTC (18:00, Tue 18:00, 2026-11-20 18:00, now, or any) in the Find settings and the window lists what the loaded schedule has on that frequency at that time, with its hours and days, nearest frequency first. It reads only the schedule already loaded; nothing is fetched.\n\nLimits of this version: FoxSDR lets a plugin draw 64 markers, so when more stations are on the air in view than that, the 64 nearest the tuned frequency are drawn; labels can overlap on a busy band; and the plugin cannot see how far the waterfall is zoomed, so it labels the whole receiver span. A listing is a schedule, not a log: the only sure identification is the one you hear on the radio.\n\nSchedule data by Eike Bierwirth (EiBi), eibispace.de, used under the terms on that site. Needs FoxSDR 0.99.77 or later for the pressable keys (the settings form needs 0.99.43).",
       "category": "broadcast",
       "experimental": true,
-      "whatsNew": "0.5.0: Find by time: what the loaded schedule lists on a frequency at a time you choose (UTC, or any time), from the schedule already loaded; three settings added (7 in all). 0.4.0: stations on the map, from a transmitter-site table of your own (code,latitude,longitude): none is shipped, and with no file nothing changes. Generated schedules and site tables only. 0.3.0: on FoxSDR 0.99.109 and later a station marker from the EiBi schedule carries EiBi's credit line; an older FoxSDR shows the markers as before. 0.2.0: besides the EiBi schedule it can read a delimited table you name (a file with a header line of column names); nothing is downloaded or bundled for it.",
-      "published": "2026-11-16",
+      "whatsNew": "0.5.1: With no schedule loaded, Update schedule is the first row on the page. 0.5.0: Find by time: what the loaded schedule lists on a frequency at a time you choose (UTC, or any time), from the schedule already loaded; three settings added (7 in all). 0.4.0: stations on the map, from a transmitter-site table of your own (code,latitude,longitude): none is shipped, and with no file nothing changes. Generated schedules and site tables only. 0.3.0: on FoxSDR 0.99.109 and later a station marker from the EiBi schedule carries EiBi's credit line; an older FoxSDR shows the markers as before. 0.2.0: besides the EiBi schedule it can read a delimited table you name (a file with a header line of column names); nothing is downloaded or bundled for it.",
+      "published": "2026-12-01",
       "screenshots": [],
       "minSupportedVersion": "0.1.0",
       "homepage": "https://github.com/wonderingStars/foxsdr-plugins",
@@ -1911,10 +1911,10 @@
         {
           "os": "windows",
           "arch": "x64",
-          "file": "station-labels-0.5.0-abi3-win-x64.dll",
-          "url": "https://raw.githubusercontent.com/wonderingStars/foxsdr-plugins/master/plugins/station-labels-0.5.0-abi3-win-x64.dll",
-          "sha256": "6cfcfee3894264b8008821e0336af73b34db15807dd0e6dbd5b8e89bc27f3ece",
-          "sizeBytes": 532480
+          "file": "station-labels-0.5.1-abi3-win-x64.dll",
+          "url": "https://raw.githubusercontent.com/wonderingStars/foxsdr-plugins/master/plugins/station-labels-0.5.1-abi3-win-x64.dll",
+          "sha256": "0773d58453ea6144d0b07e228e2f7ce30306ef42a4d388bbb91ac7bae47897a3",
+          "sizeBytes": 533504
         }
       ]
     },
@@ -2464,7 +2464,7 @@
     {
       "id": "touchstone-viewer",
       "name": "Touchstone Viewer",
-      "version": "0.2.0",
+      "version": "0.2.1",
       "author": "FoxSDR project",
       "licence": "Free to use, source not published",
       "abiVersion": 3,
@@ -2472,11 +2472,11 @@
         "CASCADE_CAP_IMAGE_DECODER"
       ],
       "summary": "Open an antenna-analyser sweep file (.s1p or .s2p) and see SWR, impedance and a Smith chart.",
-      "description": "WHAT YOU NEED\nA Touchstone file (.s1p or .s2p) exported from your antenna analyser or network analyser. It uses no radio and no network, and does not talk to the instrument itself. No real instrument file was available for testing.\n\nWHAT YOU WILL SEE\nA plot you choose: SWR, return loss, magnitude, phase, impedance or a Smith chart, with up to six markers listed with their SWR, return loss and impedance. The plot re-reads the file when it changes.\n\nHOW TO START\nThere is no preset or START. In the plugin's settings choose 'Touchstone file (.s1p/.s2p)'. Change plot with 'Next plot', 'Previous plot', 'Next trace (S11 S21 S12 S22)' and 'Reload the file' on the plugin's module page, or type a name in 'Plot' (swr rl mag phase z smith).\n\nDETAILS\n\nEarlier summary: Opens an antenna analyser or VNA sweep file (.s1p or .s2p) and plots SWR, return loss, impedance and a Smith chart.\n\nReads a Touchstone file - the .s1p and .s2p files that a network analyser or an antenna analyser exports - and draws it as a picture: SWR, return loss, magnitude, phase, impedance (resistance and reactance) and a Smith chart. You type the file's path or browse for it, and the plot re-reads the file when it changes on disk.\n\nUp to six markers can be typed as frequencies (for example 145.5M, 433M, 1.2G); each is listed in the window with its SWR, return loss and impedance, and for a two-port file the S21 gain and phase. Keys step through the plots and through the four traces (S11, S21, S12, S22) and reload the file. A reference impedance setting re-references the display. The window also shows the lowest and highest SWR and the best return loss across the sweep.\n\nIt understands Touchstone versions 1.0, 1.1, 2.0 and 2.1: frequency units Hz to GHz, S, Y, Z, H and G parameters, and the RI, MA and DB number formats. It uses no radio and no network, and writes no file.\n\nWHAT IT WILL NOT DO / LIMITS. It does not talk to a NanoVNA or any other instrument - export the file (since 0.2.0 a NanoVNA shell capture saved to a file can be read too) and open that. Files with three or more ports or mixed-mode data, more than 200,000 points or over 32 MiB are refused with a sentence saying why, as are H and G files with a reference other than 1 ohm. Noise data in a file is ignored. It has been checked against the specification's own worked examples and calculated networks, and against many damaged files, but no real instrument file was available. It has not been checked that FoxSDR shows the picture when no radio is running; the panel and keys do not depend on that.",
+      "description": "WHAT YOU NEED\nA Touchstone file (.s1p or .s2p) exported from your antenna analyser or network analyser. It uses no radio and no network, and does not talk to the instrument itself. No real instrument file was available for testing.\n\nWHAT YOU WILL SEE\nA plot you choose: SWR, return loss, magnitude, phase, impedance or a Smith chart, with up to six markers listed with their SWR, return loss and impedance. The plot re-reads the file when it changes.\n\nHOW TO START\nThere is no preset or START. In the plugin's settings choose 'Touchstone file (.s1p/.s2p)'. Change plot with 'Next plot', 'Previous plot', 'Next trace (S11 S21 S12 S22)' and 'Reload the file' on the plugin's module page, or choose it from the 'Plot' list (SWR, Return loss, Magnitude, Phase, Impedance, Smith chart).\n\nDETAILS\n\nEarlier summary: Opens an antenna analyser or VNA sweep file (.s1p or .s2p) and plots SWR, return loss, impedance and a Smith chart.\n\nReads a Touchstone file - the .s1p and .s2p files that a network analyser or an antenna analyser exports - and draws it as a picture: SWR, return loss, magnitude, phase, impedance (resistance and reactance) and a Smith chart. You type the file's path or browse for it, and the plot re-reads the file when it changes on disk.\n\nUp to six markers can be typed as frequencies (for example 145.5M, 433M, 1.2G); each is listed in the window with its SWR, return loss and impedance, and for a two-port file the S21 gain and phase. Keys step through the plots and through the four traces (S11, S21, S12, S22) and reload the file. A reference impedance setting re-references the display. The window also shows the lowest and highest SWR and the best return loss across the sweep.\n\nIt understands Touchstone versions 1.0, 1.1, 2.0 and 2.1: frequency units Hz to GHz, S, Y, Z, H and G parameters, and the RI, MA and DB number formats. It uses no radio and no network, and writes no file.\n\nWHAT IT WILL NOT DO / LIMITS. It does not talk to a NanoVNA or any other instrument - export the file (since 0.2.0 a NanoVNA shell capture saved to a file can be read too) and open that. Files with three or more ports or mixed-mode data, more than 200,000 points or over 32 MiB are refused with a sentence saying why, as are H and G files with a reference other than 1 ohm. Noise data in a file is ignored. It has been checked against the specification's own worked examples and calculated networks, and against many damaged files, but no real instrument file was available. It has not been checked that FoxSDR shows the picture when no radio is running; the panel and keys do not depend on that.",
       "category": "maps-tools",
       "experimental": true,
-      "whatsNew": "0.2.0: Reads a NanoVNA shell capture saved to a file and draws it like any other sweep. There is no serial connection to an instrument, and no real NanoVNA was tried.",
-      "published": "2026-11-12",
+      "whatsNew": "0.2.1: Plot and Trace are drop-down lists; saved settings read as before. 0.2.0: Reads a NanoVNA shell capture saved to a file and draws it like any other sweep. There is no serial connection to an instrument, and no real NanoVNA was tried.",
+      "published": "2026-12-01",
       "screenshots": [],
       "minSupportedVersion": "0.1.0",
       "homepage": "https://github.com/wonderingStars/foxsdr-plugins",
@@ -2484,10 +2484,10 @@
         {
           "os": "windows",
           "arch": "x64",
-          "file": "touchstone-viewer-0.2.0-abi3-win-x64.dll",
-          "url": "https://raw.githubusercontent.com/wonderingStars/foxsdr-plugins/master/plugins/touchstone-viewer-0.2.0-abi3-win-x64.dll",
-          "sha256": "9649117a5634b56f1930d16783fa3d7575c180f8dffa3785c8391642b240761a",
-          "sizeBytes": 449024
+          "file": "touchstone-viewer-0.2.1-abi3-win-x64.dll",
+          "url": "https://raw.githubusercontent.com/wonderingStars/foxsdr-plugins/master/plugins/touchstone-viewer-0.2.1-abi3-win-x64.dll",
+          "sha256": "8a57b2fda3ee02c5e395f592c3b5fee0fb1c76ff9a5cb3e83fc17d6b6a13fb27",
+          "sizeBytes": 451584
         }
       ]
     },
@@ -2551,7 +2551,7 @@
     {
       "id": "screen-recorder",
       "name": "Window Recorder",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "author": "FoxSDR project",
       "licence": "Free to use, source not published",
       "abiVersion": 3,
@@ -2560,8 +2560,8 @@
       "description": "WHAT YOU NEED\nWindows only. Tick 'Recording allowed' and choose a folder first, or Start is refused. It records only FoxSDR's main window and no sound. It has been tried on stand-in windows only, so the real window may come out black or partly drawn. mp4 needs Windows' built-in encoder.\n\nWHAT YOU WILL SEE\nWhile it records, the window shows RECORDING with the time. Files named with the date and time appear in your folder. It stops by itself after 60 seconds or 500 MB unless you change the limits.\n\nHOW TO START\nThere is no preset or START. In the plugin's settings tick 'Recording allowed' and fill in 'Save into folder', then press 'Start recording' on the plugin's module page (Plugins, then its row). 'Stop recording' ends it.\n\nDETAILS\n\nEarlier summary: Records FoxSDR's own main window to a video or picture files, only when you tick the box, name a folder and press Start.\n\nRecords the FoxSDR main window - only that window - to a file, so you can keep a short video of a decode or a pass. It finds the window because it runs inside the same program, and takes its pictures from that window alone: another window lying on top is not in the picture, and a window belonging to another program is refused. It does not read the rest of the screen, the desktop, the keyboard or the clipboard, and it has no network code.\n\nIT IS OFF BY DEFAULT. A recording starts only when you have ticked Recording allowed, named a folder, and pressed Start; each missing step is refused and the reason logged. While it runs, the window shows RECORDING with the time, and the host log says so. A Stop key ends it; it also stops by itself at a time limit (60 seconds by default, up to 3600), a size limit (500 MB by default, up to 1900 MB), when the window closes or when the disk fills, and the finished file is complete. Files are named with the date and time, go only into the folder you named, and an existing file is never overwritten.\n\nFormats: avi (uncompressed, large), png (a folder of pictures) and mp4 (H.264 through the encoder built into Windows, where it is present). Pictures per second default to 10. A minimised window gives skipped pictures, counted; a window resized mid-recording is cropped or padded in black to the first size.\n\nWHAT IT WILL NOT DO / LIMITS. It records no sound. It has been tried on stand-in windows only: it has not been run against the real FoxSDR window, which may come out black or partly drawn with this capture method. Writing to a full disk was tested with an injected failure, not a real full disk, and mp4 on a Windows without the media components is untested. Windows only.",
       "category": "maps-tools",
       "experimental": true,
-      "whatsNew": "0.1.0: first release. Off until you allow it, tick the box and start it; tested on stand-in windows, not on the real FoxSDR window.",
-      "published": "2026-11-12",
+      "whatsNew": "0.1.1: The page lists the settings still needed before recording, and Format is a drop-down list. 0.1.0: first release. Off until you allow it, tick the box and start it; tested on stand-in windows, not on the real FoxSDR window.",
+      "published": "2026-12-01",
       "screenshots": [],
       "minSupportedVersion": "0.1.0",
       "homepage": "https://github.com/wonderingStars/foxsdr-plugins",
@@ -2569,10 +2569,10 @@
         {
           "os": "windows",
           "arch": "x64",
-          "file": "screen-recorder-0.1.0-abi3-win-x64.dll",
-          "url": "https://raw.githubusercontent.com/wonderingStars/foxsdr-plugins/master/plugins/screen-recorder-0.1.0-abi3-win-x64.dll",
-          "sha256": "a815b50e5c1ba8fd8d41051afe9bf7010dc7182a861a627c676380986dff59f2",
-          "sizeBytes": 242176
+          "file": "screen-recorder-0.1.1-abi3-win-x64.dll",
+          "url": "https://raw.githubusercontent.com/wonderingStars/foxsdr-plugins/master/plugins/screen-recorder-0.1.1-abi3-win-x64.dll",
+          "sha256": "6ccc312a53f735ba01ef573559533bb1ee88e615f595c6c3ef75a1ac2cd14757",
+          "sizeBytes": 245760
         }
       ]
     },
@@ -2838,7 +2838,7 @@
     {
       "id": "sid-monitor",
       "name": "SID Monitor",
-      "version": "0.1.1",
+      "version": "0.1.2",
       "author": "FoxSDR project",
       "licence": "Free to use, source not published",
       "abiVersion": 3,
@@ -2849,8 +2849,8 @@
       "description": "WHAT YOU NEED\nA radio that can hear very low frequencies (a very-low-frequency receiver, an up-converter or direct sampling). You type the stations yourself: up to eight, each as kHz and a name. Experimental: it has never been run on a real very-low-frequency signal.\n\nWHAT YOU WILL SEE\nA window with each station's level, signal-to-noise ratio and change, flagging a step of 3 dB or more. Levels are uncalibrated: a step means something, the number does not. A CSV file per day is off until you switch it on.\n\nHOW TO START\nThere is no preset or START. In the plugin's settings tick 'Monitor on' and fill in 'Carriers (kHz, a name each)', for example '24.0 Alpha, 19.8 Bravo'.\n\nDETAILS\n\nEarlier summary: Logs the level of a few very-low-frequency carriers you name, to show sudden ionospheric disturbances as steps. Off until you switch it on.\n\nA sudden ionospheric disturbance (a solar flare, for example) changes how well a very-low-frequency transmitter is received over a long path: its carrier steps up or down for minutes or hours. This plugin watches up to eight carriers that YOU name (frequency in kHz and a name of your own, for example \"24.0 Alpha, 19.8 Bravo\"), measures each one's level and the noise beside it every log interval (10 s by default), shows the level, the signal-to-noise ratio and the change in a window, and flags a carrier that has moved by the threshold (3 dB by default) against the median of the previous minutes (10 by default) for two intervals running. It can write one CSV file a day (time in UTC, name, frequency, level, noise, signal-to-noise, state) under Documents/SDR-recordings/SID, and can post a change to FoxSDR's own event feed, where the Event Outputs plugin can pick it up. The CSV file and the event feed are both off until you switch them on; nothing is ever sent to an outside service by this plugin.\n\nNo table of transmitters is shipped: you type the carriers. The receiver has to be able to hear them (a very-low-frequency receiver, an up-converter or direct sampling) and the carrier must lie inside the delivered band; one that does not is shown as out of band. Levels are UNCALIBRATED dBFS of your receiver chain: a step means something, the absolute number does not. The measurement bandwidth (100 Hz by default) must be wider than your receiver's frequency error, or the carrier falls out of the bin; an up-converter with a known oscillator error can be corrected in Receiver frequency error. The noise figure is exact only when the carrier is not much stronger than about 50 dB above the noise in the bandwidth.\n\nExperimental: proved on generated signals only (a carrier with noise, a frequency offset and a sample-rate error; steps; a strong neighbour); it has never been run on a real very-low-frequency signal. With eight carriers it uses about 0.5% of one processor core at 192 kS/s and about 6.5% at 2.4 MS/s on the development machine, in proportion to the sample rate.",
       "category": "maps-tools",
       "experimental": true,
-      "whatsNew": "0.1.1: the status text now reads experimental: proved on generated signals only (no other change). 0.1.0: New. Level of up to eight very-low-frequency carriers you name, a change flag, an optional CSV log and an optional event-feed post. Experimental: proved on generated signals only.",
-      "published": "2026-11-16",
+      "whatsNew": "0.1.2: The page says the radio must be able to tune very low frequencies. 0.1.1: the status text now reads experimental: proved on generated signals only (no other change). 0.1.0: New. Level of up to eight very-low-frequency carriers you name, a change flag, an optional CSV log and an optional event-feed post. Experimental: proved on generated signals only.",
+      "published": "2026-12-01",
       "screenshots": [],
       "minSupportedVersion": "0.1.0",
       "homepage": "https://github.com/wonderingStars/foxsdr-plugins",
@@ -2858,9 +2858,9 @@
         {
           "os": "windows",
           "arch": "x64",
-          "file": "sid-monitor-0.1.1-abi3-win-x64.dll",
-          "url": "https://raw.githubusercontent.com/wonderingStars/foxsdr-plugins/master/plugins/sid-monitor-0.1.1-abi3-win-x64.dll",
-          "sha256": "53baea4fd3d2ea634a6bf924640518060233d1d0fe7734ede697b20aff3fdac8",
+          "file": "sid-monitor-0.1.2-abi3-win-x64.dll",
+          "url": "https://raw.githubusercontent.com/wonderingStars/foxsdr-plugins/master/plugins/sid-monitor-0.1.2-abi3-win-x64.dll",
+          "sha256": "8f3d64ca4443df128394ab55e1ef8069cb349251f4efcc3e59cc1695024ba25b",
           "sizeBytes": 371200
         }
       ]
@@ -3576,7 +3576,7 @@
     {
       "id": "python-script",
       "name": "Python Script",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "author": "FoxSDR project",
       "licence": "Free to use, source not published",
       "abiVersion": 3,
@@ -3587,8 +3587,8 @@
       "description": "WHAT YOU NEED\nPython 3.10 or newer, 64-bit, installed by you (FoxSDR ships none; on Windows install it from python.org, then press Check again in the plugin's panel). A Python file you write. Only run scripts you trust: it runs with the same rights as FoxSDR.\n\nWHAT YOU WILL SEE\nThe text your script returns or prints, on the plugin's own page, with any error and its line.\n\nHOW TO START\nThere is no preset or START. Put the Python Script node on the PATCH page, then in the plugin's settings choose 'Script file (.py)'. Your file must define on_block(samples, info).\n\nDETAILS\n\nEarlier summary: Runs your own Python script on I/Q in a patch node and shows its text. Needs Python 3.10 or newer, installed by you. A script runs with FoxSDR's rights, and a crash in a native extension closes FoxSDR.\n\nA patch node that runs YOUR OWN Python script on the signal and shows the text it returns or prints. Put the node in the patch page, choose your .py file in the plugin's settings, and each block of the signal is handed to your function on_block(samples, info). Anything it returns (that is not None) or prints appears as text. This module takes I/Q at the sample rate of the radio or channel that feeds it. Its twin, Python Script (audio), takes demodulated audio.\n\nWHAT YOU NEED. Python 3.10 or newer, 64-bit, installed by you: FoxSDR ships none and downloads none. On Windows install it from python.org, then press Check again in the plugin's panel. NumPy is optional: with it your script gets a NumPy array, without it a memoryview of floats. The plugin looks where python.org's installer registers itself and in the usual folders, never along the PATH; the setting Python folder names another one.\n\nA SLOW SCRIPT NEVER SLOWS THE RADIO: four blocks can wait, further blocks are dropped and counted (info[\"dropped\"]). A script that raises an error stops only its own node; the error and its line are shown, and Reload script starts it again. There is one script for all the nodes of a module (the plugin interface does not say which node is calling). Receive only: the plugin opens no network connection and starts no program.\n\nREAD THIS BEFORE YOU USE IT. Your script runs INSIDE FoxSDR, with the same rights as FoxSDR itself, and can do anything you can do: run only scripts you trust. A Python error is caught, but a crash inside a native extension (or ctypes) closes FoxSDR, and a script stuck in a long native call cannot be stopped; FoxSDR carries on and leaves it behind. os._exit and os.abort are blocked. If PYTHONHOME is set, Python is not started.\n\nWHAT HAS BEEN TRIED. Python 3.14.7 on Windows only, with generated signals, in FoxSDR 0.99.117. Not tried: other Python versions (3.10 to 3.13), a virtual environment, the Microsoft Store Python, Linux, runs of hours, sample rates above 2.4 MS/s, or the old window. The settings form was not clicked in the program. While other programs were using the PC heavily, the program sometimes logged that its control thread had stalled for a few seconds with this plugin loaded; the cause was not proven, and none appeared on a quiet PC.",
       "category": "maps-tools",
       "experimental": true,
-      "whatsNew": "0.1.0: first release. Runs your own Python script on I/Q in a patch node and shows the text it returns or prints.",
-      "published": "2026-11-30",
+      "whatsNew": "0.1.1: With no node running, the page says which node to put in the patch page and where to choose the script. 0.1.0: first release. Runs your own Python script on I/Q in a patch node and shows the text it returns or prints.",
+      "published": "2026-12-01",
       "screenshots": [],
       "minSupportedVersion": "0.1.0",
       "homepage": "https://github.com/wonderingStars/foxsdr-plugins",
@@ -3596,17 +3596,17 @@
         {
           "os": "windows",
           "arch": "x64",
-          "file": "python-script-0.1.0-abi3-win-x64.dll",
-          "url": "https://raw.githubusercontent.com/wonderingStars/foxsdr-plugins/master/plugins/python-script-0.1.0-abi3-win-x64.dll",
-          "sha256": "74edced8830ce98305c49c0858b09d4aece85630836db97fa894b9f7407c459f",
-          "sizeBytes": 300544
+          "file": "python-script-0.1.1-abi3-win-x64.dll",
+          "url": "https://raw.githubusercontent.com/wonderingStars/foxsdr-plugins/master/plugins/python-script-0.1.1-abi3-win-x64.dll",
+          "sha256": "5ada33ac5b5ed86112973d1ca3ca63acd2af33dc400f7799ddd03fc9be84e16a",
+          "sizeBytes": 301056
         }
       ]
     },
     {
       "id": "python-script-audio",
       "name": "Python Script (audio)",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "author": "FoxSDR project",
       "licence": "Free to use, source not published",
       "abiVersion": 3,
@@ -3617,8 +3617,8 @@
       "description": "WHAT YOU NEED\nPython 3.10 or newer, 64-bit, installed by you (FoxSDR ships none; on Windows install it from python.org, then press Check again in the plugin's panel). A Python file you write. Only run scripts you trust: it runs with the same rights as FoxSDR.\n\nWHAT YOU WILL SEE\nThe text your script returns or prints, on the plugin's own page, with any error and its line.\n\nHOW TO START\nThere is no preset or START. Put the Python Script (audio) node on the PATCH page with an audio source feeding it, then in the plugin's settings choose 'Script file (.py)'. Your file must define on_block(samples, info).\n\nDETAILS\n\nEarlier summary: Runs your own Python script on demodulated audio in a patch node and shows its text. Needs Python 3.10 or newer, installed by you. A script runs with FoxSDR's rights, and a crash in a native extension closes FoxSDR.\n\nA patch node that runs YOUR OWN Python script on the signal and shows the text it returns or prints. Put the node in the patch page, choose your .py file in the plugin's settings, and each block of the signal is handed to your function on_block(samples, info). Anything it returns (that is not None) or prints appears as text. This module takes demodulated audio. Its twin, Python Script, takes I/Q. They are two modules because a patch node takes one kind of input.\n\nWHAT YOU NEED. Python 3.10 or newer, 64-bit, installed by you: FoxSDR ships none and downloads none. On Windows install it from python.org, then press Check again in the plugin's panel. NumPy is optional: with it your script gets a NumPy array, without it a memoryview of floats. The plugin looks where python.org's installer registers itself and in the usual folders, never along the PATH; the setting Python folder names another one.\n\nA SLOW SCRIPT NEVER SLOWS THE RADIO: four blocks can wait, further blocks are dropped and counted (info[\"dropped\"]). A script that raises an error stops only its own node; the error and its line are shown, and Reload script starts it again. There is one script for all the nodes of a module (the plugin interface does not say which node is calling). Receive only: the plugin opens no network connection and starts no program.\n\nREAD THIS BEFORE YOU USE IT. Your script runs INSIDE FoxSDR, with the same rights as FoxSDR itself, and can do anything you can do: run only scripts you trust. A Python error is caught, but a crash inside a native extension (or ctypes) closes FoxSDR, and a script stuck in a long native call cannot be stopped; FoxSDR carries on and leaves it behind. os._exit and os.abort are blocked. If PYTHONHOME is set, Python is not started.\n\nWHAT HAS BEEN TRIED. Python 3.14.7 on Windows only, with generated signals, in FoxSDR 0.99.117. Not tried: other Python versions (3.10 to 3.13), a virtual environment, the Microsoft Store Python, Linux, runs of hours, sample rates above 2.4 MS/s, or the old window. The settings form was not clicked in the program. While other programs were using the PC heavily, the program sometimes logged that its control thread had stalled for a few seconds with this plugin loaded; the cause was not proven, and none appeared on a quiet PC.",
       "category": "maps-tools",
       "experimental": true,
-      "whatsNew": "0.1.0: first release. Runs your own Python script on demodulated audio in a patch node and shows the text it returns or prints.",
-      "published": "2026-11-30",
+      "whatsNew": "0.1.1: With no node running, the page says which node to put in the patch page and where to choose the script. 0.1.0: first release. Runs your own Python script on demodulated audio in a patch node and shows the text it returns or prints.",
+      "published": "2026-12-01",
       "screenshots": [],
       "minSupportedVersion": "0.1.0",
       "homepage": "https://github.com/wonderingStars/foxsdr-plugins",
@@ -3626,10 +3626,10 @@
         {
           "os": "windows",
           "arch": "x64",
-          "file": "python-script-audio-0.1.0-abi3-win-x64.dll",
-          "url": "https://raw.githubusercontent.com/wonderingStars/foxsdr-plugins/master/plugins/python-script-audio-0.1.0-abi3-win-x64.dll",
-          "sha256": "093e070db39c18b4f42de4b6c83b60fa9a05ddd9ed1ee501e680b3fa32875353",
-          "sizeBytes": 300544
+          "file": "python-script-audio-0.1.1-abi3-win-x64.dll",
+          "url": "https://raw.githubusercontent.com/wonderingStars/foxsdr-plugins/master/plugins/python-script-audio-0.1.1-abi3-win-x64.dll",
+          "sha256": "4dac27a6efe94791b5c269ba00091d21a9a6ef3ed8f5a8277e836af9fa5b6b37",
+          "sizeBytes": 301056
         }
       ]
     },
@@ -3664,7 +3664,7 @@
     {
       "id": "radio-astronomy",
       "name": "Radio Astronomy",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "author": "FoxSDR project",
       "licence": "Free to use, source not published",
       "abiVersion": 3,
@@ -3675,8 +3675,8 @@
       "description": "WHAT YOU NEED\nA radio that reaches 1420 MHz at 2.4 MS/s, and an antenna for 1420 MHz with in practice an amplifier and filter. Switch the radio's automatic gain off for the power meter. For a corrected velocity, type where the antenna points (azimuth, elevation) or use a rotator.\n\nWHAT YOU WILL SEE\nThree parts: the hydrogen-line spectrum on a velocity axis, one power point per integration time, and a sky map with stars and your antenna's beam. Heights are not calibrated: a fraction of your receiver's noise, not a temperature.\n\nHOW TO START\nPress the preset 'Hydrogen line (centre 1420.6 MHz)'. To correct the velocity, fill in 'Azimuth (deg, north is 0)' and 'Elevation (deg)' in settings.\n\nDETAILS\n\nEarlier summary: A hydrogen-line spectrometer, a total-power radiometer and a sky map showing where your antenna points. Receive only.\n\nOne window with three parts. The hydrogen-line spectrometer (1420.405751 MHz) averages the spectrum, fits a baseline to the channels outside the line window (or divides by a reference you take on quiet sky first) and shows the line on a velocity axis corrected to the Local Standard of Rest from the time, your position and where the antenna points; without those it says the velocity is not corrected. The total-power radiometer shows one point per integration time in dB full scale and can write a CSV log to a file you choose. The sky map shows stars to magnitude 5.5, the galactic plane, and the antenna's position and beam, from an azimuth and elevation you type or from a rotctld you run (it only reads the position; it never moves the rotator). Press the preset to centre the radio at 1420.6 MHz at 2.4 MS/s. You need an antenna, and in practice an amplifier and filter, for 1420 MHz; switch the radio's automatic gain off for the radiometer.\n\nYour latitude and longitude are never shown, logged or sent. The antenna's sky coordinates can give them away, so the log leaves the pointing out unless you switch that on, and the plugin's picture and text are not shown on FoxSDR's web page.\n\nNothing is calibrated: the line's height is a fraction of your receiver's noise, not a temperature. Experimental: proved on generated signals only; it has never been run on a real hydrogen line, antenna or rotator.\n\nSTAR DATA. Stars: HYG database by David Nash (https://codeberg.org/astronexus/hyg), CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). Changed: only stars to magnitude 5.5, a few columns, rounded and sorted. That adapted table stays under CC BY-SA 4.0; the rest of the plugin is MIT. The full notice is in the plugin catalogue's README.",
       "category": "maps-tools",
       "experimental": true,
-      "whatsNew": "0.1.0: New. Hydrogen-line spectrometer, total-power radiometer and sky map. Experimental: proved on generated signals only.",
-      "published": "2026-11-30",
+      "whatsNew": "0.1.1: Before a signal arrives the page says an antenna, amplifier and filter are needed and the radio's AGC must be off. 0.1.0: New. Hydrogen-line spectrometer, total-power radiometer and sky map. Experimental: proved on generated signals only.",
+      "published": "2026-12-01",
       "screenshots": [],
       "minSupportedVersion": "0.1.0",
       "homepage": "https://github.com/wonderingStars/foxsdr-plugins",
@@ -3684,9 +3684,9 @@
         {
           "os": "windows",
           "arch": "x64",
-          "file": "radio-astronomy-0.1.0-abi3-win-x64.dll",
-          "url": "https://raw.githubusercontent.com/wonderingStars/foxsdr-plugins/master/plugins/radio-astronomy-0.1.0-abi3-win-x64.dll",
-          "sha256": "16f19116aa317883599ed550e8eafc9dcadc1247d9277c6f586b3150e41c5f45",
+          "file": "radio-astronomy-0.1.1-abi3-win-x64.dll",
+          "url": "https://raw.githubusercontent.com/wonderingStars/foxsdr-plugins/master/plugins/radio-astronomy-0.1.1-abi3-win-x64.dll",
+          "sha256": "5cfe81b4a328bc051e274a2083f15317e5fa7e4d520fab8ea55125f2e22d363f",
           "sizeBytes": 495616
         }
       ]
