@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generated": "2026-12-01T22:54:26Z",
+  "generated": "2026-12-02T02:59:45Z",
   "note": "Plugin catalogue for FoxSDR. The application fetches ONLY this file until you explicitly install something. Every download is verified against the sha256 recorded here before it is placed in the plugins directory.",
   "plugins": [
     {
@@ -50,7 +50,26 @@
       "experimental": false,
       "whatsNew": "1.3.2: Changing one setting while the decoder ran put every other setting back to its default, so saving and recording could switch off. A change now takes effect at once and leaves the rest alone. 1.3.1: Finds the next picture after one that was cut off. A picture that began with a header was never ended when the signal stopped, so the decoder stayed in it and read the next header as picture lines: a recording played again, or a second station, gave nothing. After about six seconds with no sync pulse the picture is kept as it is and the decoder listens for a new header. Tried on generated signals. 1.3.0: Starts a picture whose header the old reader could not follow. A faded recording had a leader tone that swung by up to 220 Hz, so the start bit was never found although the VIS bits were clear; the decoder now also reads the header from its spectrum (the start tone, then the eight bits and their parity) and decodes the picture. A header it cannot read clearly, or whose parity or mode is wrong, still starts nothing. Tried on generated signals and on one real recording (a lower-sideband Scottie 1: no picture before, the whole picture now); the other real recordings decode as before. 1.2.2: Hears a picture sent on the other sideband. A transmission received on the wrong sideband arrives with every tone reflected, and the header was read as nothing; the decoder now recognises a reflected header (a steady tone followed by a start tone 700 Hz ABOVE it), turns every tone back, and says so. Tried on generated signals; a real recording of one has its header recognised but its noise stops the picture. 1.2.1: KG-STV in its 4-level mode now follows a signal that is off frequency by up to about 200 Hz (it decoded nothing 30 Hz off). 1.2.0: Adds the KG-STV mode (320 x 240 pictures and short texts, receive only, generated signals only): type KG-STV in Force mode to listen for it. Its pictures use the same gallery and the same PNG saving, which stay off until you tick them. Your SSTV settings are unchanged. 1.1.0: Adds the seven PD modes and Robot 36 and 72 (Robot is off until you switch it on), follows a receiver tuned up to about 150 Hz off, and can save finished pictures as PNG, decode a WAV file and record each picture's audio. Everything new is off by default. The PD modes were tried on generated signals only.",
       "published": "2026-11-30",
-      "screenshots": [],
+      "screenshots": [
+        {
+          "file": "screenshots/sstv-decoder/1.png",
+          "url": "https://raw.githubusercontent.com/wonderingStars/foxsdr-plugins/master/screenshots/sstv-decoder/1.png",
+          "sha256": "6395c44fd9a2adfc12a2daa26807cf9b292532d0857c3879c96b5f5efb336886",
+          "sizeBytes": 227379,
+          "width": 1040,
+          "height": 650,
+          "caption": "The picture page while a generated SSTV Martin M1 test card is being received: colour bars drawn, the rest still to come."
+        },
+        {
+          "file": "screenshots/sstv-decoder/2.png",
+          "url": "https://raw.githubusercontent.com/wonderingStars/foxsdr-plugins/master/screenshots/sstv-decoder/2.png",
+          "sha256": "24762da65bfcc8f2ac75f2643bf07a2d7ee1b0dd18b44ee5adb32ecedf7dc33e",
+          "sizeBytes": 319777,
+          "width": 1040,
+          "height": 650,
+          "caption": "The decoder output: Martin M1, 320x256, listening for the next header and receiving."
+        }
+      ],
       "minSupportedVersion": "1.0.0",
       "homepage": "https://github.com/wonderingStars/foxsdr-plugins",
       "platforms": [
@@ -80,7 +99,26 @@
       "experimental": false,
       "whatsNew": "1.2.0: Save the finished chart as a PNG. The Save finished chart (PNG) box in the settings is off by default; when ticked every chart is written to a new file, with the slant and left edge you had set already applied.",
       "published": "2026-11-12",
-      "screenshots": [],
+      "screenshots": [
+        {
+          "file": "screenshots/wefax-decoder/1.png",
+          "url": "https://raw.githubusercontent.com/wonderingStars/foxsdr-plugins/master/screenshots/wefax-decoder/1.png",
+          "sha256": "bda3c6f7f8c3bab82bb160022c73948a158aa6dee989d585ebcb65a1b54d1331",
+          "sizeBytes": 264353,
+          "width": 1040,
+          "height": 650,
+          "caption": "The fax recorder page decoding a generated weather-fax signal: tuning offset, paper slot and the start and stop events."
+        },
+        {
+          "file": "screenshots/wefax-decoder/2.png",
+          "url": "https://raw.githubusercontent.com/wonderingStars/foxsdr-plugins/master/screenshots/wefax-decoder/2.png",
+          "sha256": "45de078796b1eca13d6b65ae26c08990c0d7e4957d2d4546f9a0f086f43a5c40",
+          "sizeBytes": 340814,
+          "width": 1040,
+          "height": 650,
+          "caption": "The decoder output: start tone, phasing and 'chart complete' lines for a generated fax."
+        }
+      ],
       "minSupportedVersion": "1.0.0",
       "homepage": "https://github.com/wonderingStars/foxsdr-plugins",
       "platforms": [
@@ -111,7 +149,17 @@
       "experimental": false,
       "whatsNew": "1.4.0: The panel now shows the decoded Morse text at the top (and says what it waits for), so the preset's panel is no longer silent. 1.3.0: The CW Skimmer is now part of this plugin: tick \"Skimmer (off: One signal)\" in its settings, or press the View key on its panel, to see every CW signal in the radio's wide I/Q at once, with its speed, signal strength and callsign, optional waterfall marks and an optional spot server on this computer (off until you switch it on). The default view, One signal, and all its settings are unchanged from 1.2.0. 1.2.0: Shows the speed it is reading and the signal-to-noise ratio of the note on its panel, picks callsigns and message types out of the text, and can lock the speed or limit it to a range. Prosigns such as BK and AR can be printed by name; the decoded text is unchanged unless you switch that on.",
       "published": "2026-12-01",
-      "screenshots": [],
+      "screenshots": [
+        {
+          "file": "screenshots/cw-decoder/1.png",
+          "url": "https://raw.githubusercontent.com/wonderingStars/foxsdr-plugins/master/screenshots/cw-decoder/1.png",
+          "sha256": "61e4cdadee989cbab77728401c26f609b75ee1d771fb65a5d7a7c971baff803b",
+          "sizeBytes": 258820,
+          "width": 1040,
+          "height": 650,
+          "caption": "The decoder output: the generated Morse text, CQ and DE, with speeds of 15 and 22 words a minute."
+        }
+      ],
       "minSupportedVersion": "1.0.0",
       "homepage": "https://github.com/wonderingStars/foxsdr-plugins",
       "platforms": [
@@ -141,7 +189,26 @@
       "experimental": false,
       "whatsNew": "1.3.0: FIND TONES locates the tone pair for you, so a signal that is not at the old fixed pitch now decodes, and AFC (off by default) can follow drift. It adds 1, 1.5 and 2 stop bits, 7- and 8-bit ASCII and any shift from 50 to 1000 Hz. A slicer fix removes the stray character that used to start a message, and in tests on generated signals the error rate was never worse than 1.2.0's.",
       "published": "2026-11-12",
-      "screenshots": [],
+      "screenshots": [
+        {
+          "file": "screenshots/rtty-decoder/1.png",
+          "url": "https://raw.githubusercontent.com/wonderingStars/foxsdr-plugins/master/screenshots/rtty-decoder/1.png",
+          "sha256": "3c56283b1535c975a745e3b5e06f556c8dd7c118e22fb2e6fcbfd03ac1996a53",
+          "sizeBytes": 262195,
+          "width": 1040,
+          "height": 650,
+          "caption": "The RTTY settings page: baud rate, shift, polarity, stop and data bits and the tones to tune to, with a generated signal fed in."
+        },
+        {
+          "file": "screenshots/rtty-decoder/2.png",
+          "url": "https://raw.githubusercontent.com/wonderingStars/foxsdr-plugins/master/screenshots/rtty-decoder/2.png",
+          "sha256": "75bdae411de065e58db82e9fc308d546880f5ef1311ba3233c7a6c98135a67e2",
+          "sizeBytes": 259612,
+          "width": 1040,
+          "height": 650,
+          "caption": "The decoder output: a generated teleprinter line decoded again and again."
+        }
+      ],
       "minSupportedVersion": "1.0.0",
       "homepage": "https://github.com/wonderingStars/foxsdr-plugins",
       "platforms": [
@@ -201,7 +268,17 @@
       "experimental": false,
       "whatsNew": "1.2.0: A new setting, Announce after quiet (0.3 to 3 s, default 1): how long the channel must stay quiet after a page before it is announced. The same time decides whether a tone that follows belongs to a chain (Morse, a modem) and not to a page. Shorter announces sooner and lets more chains through; longer refuses more; the default is the old behaviour. 1.1.1: No more invented calls: Morse, FSK, modem, picture and fax tones, a melody or a chain of tones are no longer announced as a page; a page is two steady tones standing alone, announced about a second after the second tone, and a recording still starts where the page ended. 1.1.0: Define your own tone sets with tolerance, minimum durations, group name and an alert, show or hide action, require a pre-alert tone, reject repeat pages, and optionally record the dispatch audio. With the new fields empty the output is unchanged.",
       "published": "2026-11-16",
-      "screenshots": [],
+      "screenshots": [
+        {
+          "file": "screenshots/twotone-decoder/1.png",
+          "url": "https://raw.githubusercontent.com/wonderingStars/foxsdr-plugins/master/screenshots/twotone-decoder/1.png",
+          "sha256": "1306d4bdced9991e0a467ac4ab5b8c5b4147f82ceb1fed0e12317fedea453c15",
+          "sizeBytes": 239936,
+          "width": 1040,
+          "height": 650,
+          "caption": "The Tone alert page after a generated two-tone call: both tones in hertz, the format and the matched result."
+        }
+      ],
       "minSupportedVersion": "1.0.0",
       "homepage": "https://github.com/wonderingStars/foxsdr-plugins",
       "platforms": [
@@ -231,7 +308,17 @@
       "experimental": false,
       "whatsNew": "1.1.1: Starting no longer freezes FoxSDR while your registration list is read. 1.1.0: Can name the aircraft behind a code from a list you supply, counts repeat calls of one code within 120 seconds, and shows the frequency the receiver is tuned to. Calls that fail the standard are never named or counted.",
       "published": "2026-11-24",
-      "screenshots": [],
+      "screenshots": [
+        {
+          "file": "screenshots/selcal-decoder/1.png",
+          "url": "https://raw.githubusercontent.com/wonderingStars/foxsdr-plugins/master/screenshots/selcal-decoder/1.png",
+          "sha256": "0f532b0d11539bd03b8e46e8c3408ee98650a33698d8a79202ae76caf8c37d45",
+          "sizeBytes": 306066,
+          "width": 1040,
+          "height": 650,
+          "caption": "The decoder output: SELCAL code AB-CD decoded from a generated signal, with the repeats."
+        }
+      ],
       "minSupportedVersion": "1.0.0",
       "homepage": "https://github.com/wonderingStars/foxsdr-plugins",
       "platforms": [
@@ -292,7 +379,17 @@
       "experimental": true,
       "whatsNew": "1.0.0: New. Reads DTMF keys from demodulated audio with the Q.24 frequency, twist and duration checks.",
       "published": "2026-11-11",
-      "screenshots": [],
+      "screenshots": [
+        {
+          "file": "screenshots/dtmf-decoder/1.png",
+          "url": "https://raw.githubusercontent.com/wonderingStars/foxsdr-plugins/master/screenshots/dtmf-decoder/1.png",
+          "sha256": "847088f437b04defee414a41d9a971ae00d9e09760c917f07e15c9fbc1f57d00",
+          "sizeBytes": 242371,
+          "width": 1040,
+          "height": 650,
+          "caption": "The decoder output: each DTMF key of a generated signal with its time, and the digits strung together."
+        }
+      ],
       "minSupportedVersion": "1.0.0",
       "homepage": "https://github.com/wonderingStars/foxsdr-plugins",
       "platforms": [
@@ -322,7 +419,17 @@
       "experimental": true,
       "whatsNew": "0.1.2: Mode is now a drop-down: Localiser (LOC) or Glide path (GS). 0.1.1: The LOC or GS mode now takes effect while the meter runs. Before, a saved GS went back to LOC when the meter started. 0.1.0: New. Tone depths, DDM with its sign and the 1020 Hz ident of a localiser, from AM audio.",
       "published": "2026-12-01",
-      "screenshots": [],
+      "screenshots": [
+        {
+          "file": "screenshots/ils-meter/1.png",
+          "url": "https://raw.githubusercontent.com/wonderingStars/foxsdr-plugins/master/screenshots/ils-meter/1.png",
+          "sha256": "4c6cc98b2b894815449c114cd307cc4a14dff0761469a50150a5b02b21708ebd",
+          "sizeBytes": 415998,
+          "width": 1040,
+          "height": 650,
+          "caption": "The decoder output: a generated localiser signal, 90 Hz tone stronger, 'left of course, fly RIGHT', and the ident."
+        }
+      ],
       "minSupportedVersion": "0.1.0",
       "homepage": "https://github.com/wonderingStars/foxsdr-plugins",
       "platforms": [
@@ -352,7 +459,17 @@
       "experimental": true,
       "whatsNew": "0.1.2: Pattern is now a drop-down: PN9 or PN15. 0.1.1: Saved settings are now used, and changes (counter reset included) take effect while it runs. Before, they went back to PN9, 9600 baud and 256 bits. 0.1.0: New. PN9 and PN15 bit and packet error counting for two-level FSK audio.",
       "published": "2026-12-01",
-      "screenshots": [],
+      "screenshots": [
+        {
+          "file": "screenshots/per-tester/1.png",
+          "url": "https://raw.githubusercontent.com/wonderingStars/foxsdr-plugins/master/screenshots/per-tester/1.png",
+          "sha256": "95a6be5906129870a8ad4add1af4d9849fac76d1814dfd51ec2f4753f3bff6f6",
+          "sizeBytes": 511843,
+          "width": 1040,
+          "height": 650,
+          "caption": "The decoder output: bit-error and packet-error counts and rates climbing for a generated 9600 baud test sequence."
+        }
+      ],
       "minSupportedVersion": "0.1.0",
       "homepage": "https://github.com/wonderingStars/foxsdr-plugins",
       "platforms": [
@@ -383,7 +500,17 @@
       "experimental": true,
       "whatsNew": "0.2.0: Positions are now hidden until you switch them on. A sender's GPS position, height, speed, bearing and accuracy radius are shown only if you tick 'Show where people are (GPS)'; 0.1.1 showed them with no way to turn that off. Ticked, senders also appear on the map. 0.1.1: A stream now ends on the end marker only when two windows in a row match it, and a new transmission whose link setup was missed is started afresh when the frame counter goes backwards, instead of being merged with the one before. Generated signals only; no voice.",
       "published": "2026-11-30",
-      "screenshots": [],
+      "screenshots": [
+        {
+          "file": "screenshots/m17-decoder/1.png",
+          "url": "https://raw.githubusercontent.com/wonderingStars/foxsdr-plugins/master/screenshots/m17-decoder/1.png",
+          "sha256": "bd398df5d2d95382f1abf8454809010d5302df80c30036ba05b33ba35bf87263",
+          "sizeBytes": 469253,
+          "width": 1040,
+          "height": 650,
+          "caption": "The decoder output: generated M17 streams and link setups, with frame counts and bit-error estimates."
+        }
+      ],
       "minSupportedVersion": "0.1.0",
       "homepage": "https://github.com/wonderingStars/foxsdr-plugins",
       "platforms": [
@@ -473,7 +600,17 @@
       "experimental": true,
       "whatsNew": "0.2.1: The tone set is now a drop-down of set names instead of a number from 1 to 8; a saved number still selects the same set. 0.2.0: Adds the EEA, EIA, ZVEI-1, ZVEI-2, ZVEI-3, DZVEI and PZVEI tone sets, chosen with a Tone set setting (1 to 8, 1 is CCIR). Some letters are left out where sources disagree, and it has been tried on generated signals only.",
       "published": "2026-12-01",
-      "screenshots": [],
+      "screenshots": [
+        {
+          "file": "screenshots/ccir-selcall/1.png",
+          "url": "https://raw.githubusercontent.com/wonderingStars/foxsdr-plugins/master/screenshots/ccir-selcall/1.png",
+          "sha256": "3c10b577b1d3682ad31e8fa31e2bb67c674d6af8d0152270c320fe83a5350790",
+          "sizeBytes": 376470,
+          "width": 1040,
+          "height": 650,
+          "caption": "The decoder output: generated CCIR selcall tone sequences decoded as calls, confirmations and additional information."
+        }
+      ],
       "minSupportedVersion": "0.1.0",
       "homepage": "https://github.com/wonderingStars/foxsdr-plugins",
       "platforms": [
@@ -503,7 +640,26 @@
       "experimental": true,
       "whatsNew": "0.1.1: Four presets from the Feld Hell Club's frequency list: 14.063 MHz (20 m calling), 21.063, 24.924 and 28.063 MHz, upper sideband. 0.1.0: New. Feld-Hell picture strip from the audio, carrier found automatically.",
       "published": "2026-12-01",
-      "screenshots": [],
+      "screenshots": [
+        {
+          "file": "screenshots/feld-hell/1.png",
+          "url": "https://raw.githubusercontent.com/wonderingStars/foxsdr-plugins/master/screenshots/feld-hell/1.png",
+          "sha256": "427c5d05748d3bf50fba456453975cb9a28c2929db84b0d190d4811bda77cfdf",
+          "sizeBytes": 244198,
+          "width": 1040,
+          "height": 650,
+          "caption": "The picture page while a generated Hellschreiber signal is being received: the letters FOX SDR repeated across the line."
+        },
+        {
+          "file": "screenshots/feld-hell/2.png",
+          "url": "https://raw.githubusercontent.com/wonderingStars/foxsdr-plugins/master/screenshots/feld-hell/2.png",
+          "sha256": "f2128b49d5376d090dd8076dbab15d92acad92f55b9322cbf1276adb3ea435f4",
+          "sizeBytes": 235223,
+          "width": 1040,
+          "height": 650,
+          "caption": "The decoder output: listening for a keyed carrier, then the carrier found at 1000 Hz."
+        }
+      ],
       "minSupportedVersion": "0.1.0",
       "homepage": "https://github.com/wonderingStars/foxsdr-plugins",
       "platforms": [
@@ -563,7 +719,17 @@
       "experimental": true,
       "whatsNew": "0.1.4: The hydrogen-line hint names the real key, H line: set reference, and says where it is. 0.1.3: The panel says where the NF: take HOT and NF: take COLD keys are (on the plugin's page under Fitted modules). 0.1.2: Fixes the Y shown beside the receiver noise figure (it printed 10.000 whatever the readings). 0.1.1: Adds the equivalent noise bandwidth of the analysis window to the panel, and a quasi-peak detector model with the CISPR band constants (not certified, no panel mode). Generated I/Q only.",
       "published": "2026-12-01",
-      "screenshots": [],
+      "screenshots": [
+        {
+          "file": "screenshots/rf-measurements/1.png",
+          "url": "https://raw.githubusercontent.com/wonderingStars/foxsdr-plugins/master/screenshots/rf-measurements/1.png",
+          "sha256": "60ffd83d673e1958999d411668696c2953f35e71c3bf287cf0ba7771819c1dbc",
+          "sizeBytes": 251808,
+          "width": 1040,
+          "height": 650,
+          "caption": "The page of a generated noise-figure test: the measurement running, with its span, source and the keys to press."
+        }
+      ],
       "minSupportedVersion": "0.1.0",
       "homepage": "https://github.com/wonderingStars/foxsdr-plugins",
       "platforms": [
@@ -593,7 +759,17 @@
       "experimental": true,
       "whatsNew": "0.1.1: Privacy fix: Hide radio IDs now hides them. In 0.1.0 the box did nothing at all: unit numbers stayed in the decoder text whether it was ticked while running or before FoxSDR started. 0.1.0: New. MPT 1327 control-channel signalling from FM audio. Generated signals only.",
       "published": "2026-11-30",
-      "screenshots": [],
+      "screenshots": [
+        {
+          "file": "screenshots/mpt1327-monitor/1.png",
+          "url": "https://raw.githubusercontent.com/wonderingStars/foxsdr-plugins/master/screenshots/mpt1327-monitor/1.png",
+          "sha256": "80fa9466149c13cc15f1b1052420ecf66d18060a2e893216d320831dea6d828c",
+          "sizeBytes": 509178,
+          "width": 1040,
+          "height": 650,
+          "caption": "The decoder output: generated MPT 1327 control-channel messages, system code 11213, with calls and moves."
+        }
+      ],
       "minSupportedVersion": "0.1.0",
       "homepage": "https://github.com/wonderingStars/foxsdr-plugins",
       "platforms": [
@@ -623,7 +799,26 @@
       "experimental": true,
       "whatsNew": "0.1.0: New. NOAA HRPT frame synchronisation and five-channel AVHRR pictures from raw I/Q. Generated frames only.",
       "published": "2026-11-11",
-      "screenshots": [],
+      "screenshots": [
+        {
+          "file": "screenshots/hrpt-decoder/1.png",
+          "url": "https://raw.githubusercontent.com/wonderingStars/foxsdr-plugins/master/screenshots/hrpt-decoder/1.png",
+          "sha256": "d20e00585bed583a34505b61dd6a60fe74832e61365ff125e56048f1290977e6",
+          "sizeBytes": 255965,
+          "width": 1040,
+          "height": 650,
+          "caption": "The picture page while a generated HRPT test pattern is being received."
+        },
+        {
+          "file": "screenshots/hrpt-decoder/2.png",
+          "url": "https://raw.githubusercontent.com/wonderingStars/foxsdr-plugins/master/screenshots/hrpt-decoder/2.png",
+          "sha256": "387b24b3b5fae691fca28228901b0063494a63b264d0afd91b9f4103def56063",
+          "sizeBytes": 258071,
+          "width": 1040,
+          "height": 650,
+          "caption": "The decoder output: carrier and frame sync found, then 120, 240 and 360 lines counted."
+        }
+      ],
       "minSupportedVersion": "0.1.0",
       "homepage": "https://github.com/wonderingStars/foxsdr-plugins",
       "platforms": [
@@ -654,7 +849,17 @@
       "experimental": true,
       "whatsNew": "0.4.1: The panel names the switch for Meshtastic places and says what a missing whitening sequence means. 0.4.0: Meshtastic positions sent unencrypted or with the public default key can be shown on the map (off until you tick it; real frames still need your whitening bytes). Fixed: at spreading factor 7 some network words were misread, including Meshtastic's. 0.3.1: Back in the catalogue. 0.2.0: Recognises Meshtastic frames by their sync word and shows the 16-byte routing header (destination, sender, packet id, flags, channel hash, relay), with node numbers hidden by default. Still needs your own whitening bytes, so it has not run on a real frame; generated signals only.",
       "published": "2026-12-01",
-      "screenshots": [],
+      "screenshots": [
+        {
+          "file": "screenshots/lora-monitor/1.png",
+          "url": "https://raw.githubusercontent.com/wonderingStars/foxsdr-plugins/master/screenshots/lora-monitor/1.png",
+          "sha256": "744f5532e067557c5bf5f6f50e13e13dde2047608070f3368fe47ac713491daa",
+          "sizeBytes": 230919,
+          "width": 1040,
+          "height": 650,
+          "caption": "The LoRa page listening to a generated signal: the receive-only notice, spreading-factor scan, bandwidth and the privacy settings (device addresses hidden, Meshtastic places off)."
+        }
+      ],
       "minSupportedVersion": "0.1.0",
       "homepage": "https://github.com/wonderingStars/foxsdr-plugins",
       "platforms": [
@@ -715,7 +920,26 @@
       "experimental": true,
       "whatsNew": "0.4.2: The page now shows the full path of dvb.cfg, where the satellite settings are, until services are listed. 0.4.1: Starting the decoder no longer freezes FoxSDR on some PCs (it used to start a system command to make its settings folder). The decoder now starts in the background and shows 'starting' until it is ready. 0.4.0: Decodes DVB-T hierarchical transmission (alpha 1, 2 and 4): the high-priority stream by default, the low-priority stream with \"hierarchy lp\" in dvb.cfg. Proven on generated signals only; no real hierarchical DVB-T signal has been tried. 0.3.0: Adds DVB-S2 normal frames (all 28 MODCODs, pilots on or off), chosen with \"system dvbs2\" in dvb.cfg. Short frames, multiple input streams and DVB-S2X are counted but not decoded. Proven on generated signals only; no real DVB-S2 signal has been tried.",
       "published": "2026-12-01",
-      "screenshots": [],
+      "screenshots": [
+        {
+          "file": "screenshots/dvb-receiver/1.png",
+          "url": "https://raw.githubusercontent.com/wonderingStars/foxsdr-plugins/master/screenshots/dvb-receiver/1.png",
+          "sha256": "4c7a6bfacf92fbf50bbeea20f9029e7ed5c99d12decc881b76e60d70982d017f",
+          "sizeBytes": 240338,
+          "width": 1040,
+          "height": 650,
+          "caption": "The DVB receiver page locked on a generated DVB-T signal: mode, modulation, carrier offset and packet counts."
+        },
+        {
+          "file": "screenshots/dvb-receiver/2.png",
+          "url": "https://raw.githubusercontent.com/wonderingStars/foxsdr-plugins/master/screenshots/dvb-receiver/2.png",
+          "sha256": "9b855b8cba58978e39d2d3d15ec15c514d82c97d9659b1053b172b7495f1b2db",
+          "sizeBytes": 299554,
+          "width": 1040,
+          "height": 650,
+          "caption": "The decoder output: DVB-T 2K, QPSK 3/4, transport stream locked and the services found."
+        }
+      ],
       "minSupportedVersion": "0.1.0",
       "homepage": "https://github.com/wonderingStars/foxsdr-plugins",
       "platforms": [
@@ -775,7 +999,17 @@
       "experimental": true,
       "whatsNew": "0.1.0: New. Loran-C pulse-group detection with chain and station delays. Generated signals only.",
       "published": "2026-11-11",
-      "screenshots": [],
+      "screenshots": [
+        {
+          "file": "screenshots/loran-c/1.png",
+          "url": "https://raw.githubusercontent.com/wonderingStars/foxsdr-plugins/master/screenshots/loran-c/1.png",
+          "sha256": "03686af921b6acdd60ecc918f1cafa699ab1f21b353979513b09a9d80770b6c3",
+          "sizeBytes": 529686,
+          "width": 1040,
+          "height": 650,
+          "caption": "The decoder output: group repetition interval and chain 9960 pulse groups counted from a generated signal."
+        }
+      ],
       "minSupportedVersion": "0.1.0",
       "homepage": "https://github.com/wonderingStars/foxsdr-plugins",
       "platforms": [
@@ -939,7 +1173,17 @@
       "experimental": false,
       "whatsNew": "2.0.0: Reports the RMS level of the demodulated audio; the reference plugin for the plugin ABI and the catalogue install path.",
       "published": "2026-08-16",
-      "screenshots": [],
+      "screenshots": [
+        {
+          "file": "screenshots/example-decoder/1.png",
+          "url": "https://raw.githubusercontent.com/wonderingStars/foxsdr-plugins/master/screenshots/example-decoder/1.png",
+          "sha256": "07540e15cc70570ae1606956d07b5720cdd46e30a41d82d336e383206ad08583",
+          "sizeBytes": 315610,
+          "width": 1040,
+          "height": 650,
+          "caption": "The example decoder printing the root-mean-square level of a generated tone every 8000 samples."
+        }
+      ],
       "minSupportedVersion": "2.0.0",
       "homepage": "https://github.com/wonderingStars/foxsdr-plugins",
       "platforms": [
