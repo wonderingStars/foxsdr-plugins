@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generated": "2026-12-02T02:59:45Z",
+  "generated": "2026-12-02T03:55:19Z",
   "note": "Plugin catalogue for FoxSDR. The application fetches ONLY this file until you explicitly install something. Every download is verified against the sha256 recorded here before it is placed in the plugins directory.",
   "plugins": [
     {
@@ -889,7 +889,26 @@
       "experimental": true,
       "whatsNew": "0.5.0: On FoxSDR 0.99.109 and later the Protocol setting is a drop-down list (Automatic by tuned band, EnOcean, Zigbee, nRF24, Z-Wave) instead of a text box; the setting is unchanged and an older FoxSDR still shows the text box. 0.4.1: nRF24 no longer lists phantom links when one device repeats the same frame hundreds of times (a one-byte check passing by chance on a wrong reading of the same frame was heard twice and became a link). 0.4.0: EnOcean Monitor, IEEE 802.15.4 (Zigbee), nRF24L01 Framing and Z-Wave Monitor are now one plugin with a Protocol setting (enocean, zigbee, nrf24 or zwave; blank follows the tuned band) and one frame table; each keeps its own presets and settings. Tested on generated signals only.",
       "published": "2026-11-13",
-      "screenshots": [],
+      "screenshots": [
+        {
+          "file": "screenshots/short-range-frames/1.png",
+          "url": "https://raw.githubusercontent.com/wonderingStars/foxsdr-plugins/master/screenshots/short-range-frames/1.png",
+          "sha256": "623a7a12b7fb88c43348932a1dd5e0e1caffc1f59f4e82b8b0dfcd246b0847c5",
+          "sizeBytes": 274205,
+          "width": 1040,
+          "height": 650,
+          "caption": "The page of the short-range frame monitor on a generated EnOcean signal: receive-only frame headers, telegram and burst counts."
+        },
+        {
+          "file": "screenshots/short-range-frames/2.png",
+          "url": "https://raw.githubusercontent.com/wonderingStars/foxsdr-plugins/master/screenshots/short-range-frames/2.png",
+          "sha256": "abdaee799d5ef5485f0afd11643afc787d72817724af331a634bd743ad626e71",
+          "sizeBytes": 589774,
+          "width": 1040,
+          "height": 650,
+          "caption": "The decoder output: generated EnOcean telegrams with sender, status and checksum shown."
+        }
+      ],
       "legalNotice": "The EnOcean telegram-type names, function-group names and equipment-profile titles (213 titles) come from two MIT-licensed projects: enocean-js/eep-spec (Copyright (c) 2017 node-enocean) and kipe/enocean (Copyright (c) 2014-2016 Kimmo Huoman), MIT licence. Only identifier and title pairs were taken; no code. The full notice, with both licence texts, is enocean/THIRD-PARTY-NOTICES.md in the plugin source.",
       "minSupportedVersion": "0.1.0",
       "homepage": "https://github.com/wonderingStars/foxsdr-plugins",
@@ -969,7 +988,17 @@
       "experimental": true,
       "whatsNew": "0.1.1: Says at start-up that it needs 8 MS/s or more and that you tune the television vision carrier yourself. 0.1.0: New. PAL B/G and NTSC M luminance pictures from raw I/Q. Generated signals only.",
       "published": "2026-12-01",
-      "screenshots": [],
+      "screenshots": [
+        {
+          "file": "screenshots/analogue-tv/1.png",
+          "url": "https://raw.githubusercontent.com/wonderingStars/foxsdr-plugins/master/screenshots/analogue-tv/1.png",
+          "sha256": "82d5801be85b68ecb90485224a8ca2e1669af10d4293800208e7b8a6b3066ae6",
+          "sizeBytes": 398563,
+          "width": 1040,
+          "height": 650,
+          "caption": "The picture page building a generated PAL test card, luminance only, with frame and size shown."
+        }
+      ],
       "minSupportedVersion": "0.1.0",
       "homepage": "https://github.com/wonderingStars/foxsdr-plugins",
       "platforms": [
@@ -1391,7 +1420,17 @@
       "experimental": false,
       "whatsNew": "1.2.0: Check my transponder: type your own MMSI and the panel shows when it was last heard, its interval, position and static data, and warns when something is wrong. Your number, name and position stay off the map, lines and NMEA unless you tick Show my own ship. Fixes settings (the UDP input among them) not taking effect or being cleared. Receive only. Not a certified system: use beside approved equipment. Tried with generated signals only. 1.1.1: At a sample rate below 192 kS/s (so that neither AIS channel is in the band) it now says what it needs and what it got, instead of only that the channels are out of the passband. Decoding is unchanged; only message types 1 and 5 have been checked against a real recording.",
       "published": "2026-11-30",
-      "screenshots": [],
+      "screenshots": [
+        {
+          "file": "screenshots/ais-decoder/1.png",
+          "url": "https://raw.githubusercontent.com/wonderingStars/foxsdr-plugins/master/screenshots/ais-decoder/1.png",
+          "sha256": "9a69e570936d6fe59ca862a3aaf95a82f636e05193958586244104524744965b",
+          "sizeBytes": 191556,
+          "width": 1040,
+          "height": 650,
+          "caption": "The ship table after a generated AIS position report: one class A vessel with its MMSI, country, speed over ground and age."
+        }
+      ],
       "minSupportedVersion": "1.0.0",
       "homepage": "https://github.com/wonderingStars/foxsdr-plugins",
       "platforms": [
@@ -1422,7 +1461,17 @@
       "experimental": false,
       "whatsNew": "1.2.2: The page is now called APRS (not APRS-IS) and says it listens on 144.800 MHz in Europe or 144.390 MHz in North America. 1.2.1: The APRS-IS page now says first that radio decoding is separate and needs no internet, and that OFF means only the optional internet link. 1.2.0: Mic-E positions, weather, objects, items, telemetry, bulletins and message acknowledgements are read into fields, and map symbols are named. Three demodulators now run at once, which decoded about 1.7% more good frames on a real recording; one-bit repair and digipeater paths for the map are available, both off.",
       "published": "2026-12-01",
-      "screenshots": [],
+      "screenshots": [
+        {
+          "file": "screenshots/aprs-decoder/1.png",
+          "url": "https://raw.githubusercontent.com/wonderingStars/foxsdr-plugins/master/screenshots/aprs-decoder/1.png",
+          "sha256": "cc84b04fe9c02511158c69835f5c92accf51489d4fdf770923b02418c8c551c3",
+          "sizeBytes": 314159,
+          "width": 1040,
+          "height": 650,
+          "caption": "The decoder output: generated APRS position and status packets decoded from AX.25."
+        }
+      ],
       "minSupportedVersion": "1.0.0",
       "homepage": "https://github.com/wonderingStars/foxsdr-plugins",
       "platforms": [
@@ -1453,7 +1502,17 @@
       "experimental": true,
       "whatsNew": "0.5.0: Alerts. An EGC message of Distress priority always raises an alert that repeats each minute until you type the word it printed into Acknowledge, whatever the text filter hides; there is no switch for that. A Safety or Urgency message raises one alert, once, only when it contains a word you listed in Alert on words. Not a certified system: use beside approved equipment. Still never decoded from a real transmission. 0.4.0: new setting Hide Aero aircraft IDs and text, on by default: the Aero lines no longer show an aircraft address, registration, message text or signalling-unit bytes unless you turn it off; the notice names both services it decodes. 0.3.0: Inmarsat Aero P channel (600 and 1200 bit/s) as a mode (setting Aero P bit rate); generated signals only. 0.2.0: Adds optional repeat suppression, a text filter, a lowest-priority setting, a message log file and EGC areas drawn on the map, plus a count of packets of other types. It has still never decoded a real transmission, and these features rest on the same unconfirmed frame layer.",
       "published": "2026-11-30",
-      "screenshots": [],
+      "screenshots": [
+        {
+          "file": "screenshots/stdc-decoder/1.png",
+          "url": "https://raw.githubusercontent.com/wonderingStars/foxsdr-plugins/master/screenshots/stdc-decoder/1.png",
+          "sha256": "5f4781dc5c035191532d9c0ecf5a7bec4b9e31bf19ed46cda40347c76026fd74",
+          "sizeBytes": 510756,
+          "width": 1040,
+          "height": 650,
+          "caption": "The decoder output: generated Inmarsat-C distress and weather messages, with the message text and its area."
+        }
+      ],
       "legalNotice": "This plugin decodes two services. Inmarsat-C carries SafetyNET maritime safety broadcasts, which are intended for general reception, but the same system also carries private ship-to-shore and shore-to-ship correspondence. Inmarsat Aero (a mode you switch on) carries messages between aircraft and the companies that operate them, which are not broadcasts for the public. In the United Kingdom it is an offence under section 48 of the Wireless Telegraphy Act 2006 to intercept a message you are not authorised to receive, or to disclose its contents, and comparable restrictions apply elsewhere. You are responsible for ensuring your use of this plugin is lawful where you are.\n\nSeparately, and just as importantly: this plugin is EXPERIMENTAL. Its decoding of the Inmarsat-C air interface rests on constants that have never been checked against a real transmission, and it will most likely decode nothing at all. Do not rely on it for any purpose, and in particular do not rely on it to receive safety or distress information.",
       "minSupportedVersion": "0.1.0",
       "homepage": "https://github.com/wonderingStars/foxsdr-plugins",
@@ -1518,7 +1577,17 @@
       "experimental": false,
       "whatsNew": "1.4.2: The tick row of the notice now comes first, with the notice directly under it, so it is never below the visible rows (in 1.4.1 it was the last of about 27). The table says in its first rows whether positions are OFF, the notice is waiting or they are ON, with how many pages carried a position and why the last one did not, and the decoder's first line says where the switch is. If a patch you saved before an update says it cannot run, select its decoder node and choose the plugin again. 1.4.1: The table now says, above the pages, whether positions are hidden, whether the notice is waiting (its tick box is under the notice: scroll down if it is not in view) or whether they are on, with how many pages carried a position and why the last one did not. The counts are no longer started again from zero each time a patch stops. If a patch you saved before an update says it cannot run, select its decoder node and choose the plugin again. 1.4.0: Pages that carry coordinates or a grid reference can be shown on the map, after you accept a notice. Off until then. This plugin's pages no longer go to FoxSDR's web page, remote sessions, copied diagnostics or other plugins. Exception on FoxSDR 0.99.117 and earlier: a copy of this decoder running inside a PATCH is not covered; see the description. 1.3.0: Put the table's columns in the order you like with the new Column order setting, and click a message to highlight it; the column names are now the first row of the table. Fixed: seven settings that were missing from the settings form are now there (watch list, block repeats, error correction, drop unlikely pages, character set, daily log file and log folder). Anything you had set by editing the configuration file shows in its box. Also fixed: a settings read the host cannot answer no longer resets a setting, today's log can be opened while the decoder is running, and a log folder with accented or non-Latin letters works.",
       "published": "2026-12-01",
-      "screenshots": [],
+      "screenshots": [
+        {
+          "file": "screenshots/pocsag-decoder/1.png",
+          "url": "https://raw.githubusercontent.com/wonderingStars/foxsdr-plugins/master/screenshots/pocsag-decoder/1.png",
+          "sha256": "17e5681232d1634470e37944bc53eb217eaf8a1fb178ae2bf0138ad64cdf9e01",
+          "sizeBytes": 301489,
+          "width": 1040,
+          "height": 650,
+          "caption": "The decoder output: generated POCSAG 1200 pages with address, function and text, and the note that map positions are off."
+        }
+      ],
       "legalNotice": "This plugin decodes third-party radio paging messages. In the United Kingdom it is an offence under section 48 of the Wireless Telegraphy Act 2006 to intercept a message you are not authorised to receive, or to disclose its contents. Comparable restrictions apply in many other jurisdictions, and some permit reception but prohibit disclosure or use. Paging traffic frequently carries personal data, including medical information.\n\nThis plugin is distributed separately from the application, and is not included in it, so that installing it is your informed decision. You are responsible for ensuring that your use of it is lawful where you are.",
       "minSupportedVersion": "1.0.0",
       "homepage": "https://github.com/wonderingStars/foxsdr-plugins",
@@ -1550,7 +1619,17 @@
       "experimental": false,
       "whatsNew": "1.2.2: The tick row of the notice now comes first, with the notice directly under it, so it is never below the visible rows (in 1.2.1 it was the last of about 27). The table says in its first rows whether positions are OFF, the notice is waiting or they are ON, with how many pages carried a position and why the last one did not, and the decoder's first line says where the switch is. If a patch you saved before an update says it cannot run, select its decoder node and choose the plugin again. 1.2.1: The table now says, above the pages, whether positions are hidden, whether the notice is waiting (its tick box is under the notice: scroll down if it is not in view) or whether they are on, with how many pages carried a position and why the last one did not. The counts are no longer started again from zero each time a patch stops. If a patch you saved before an update says it cannot run, select its decoder node and choose the plugin again. 1.2.0: Pages that carry coordinates or a grid reference can be shown on the map, after you accept a notice. Off until then. This plugin's pages no longer go to FoxSDR's web page, remote sessions, copied diagnostics or other plugins. Exception on FoxSDR 0.99.117 and earlier: a copy of this decoder running inside a PATCH is not covered; see the description. 1.1.0: Decodes FLEX at 3200 and 6400 bps (2-level and 4-level FSK, all four phases) as well as 1600 bps, and shows group calls, instructions and time and date frames. Adds optional JSON output, a CAPCODE filter and repeat blocking, all off by default. 6400 bps 4-level is confirmed on two real recordings; 3200 bps only on generated signals.",
       "published": "2026-12-01",
-      "screenshots": [],
+      "screenshots": [
+        {
+          "file": "screenshots/flex-decoder/1.png",
+          "url": "https://raw.githubusercontent.com/wonderingStars/foxsdr-plugins/master/screenshots/flex-decoder/1.png",
+          "sha256": "617b5c507f4d7310de01b36b701f2d1a013847de816b7e626ca5457f5b203593",
+          "sizeBytes": 301835,
+          "width": 1040,
+          "height": 650,
+          "caption": "The decoder output: generated FLEX 1600/2 pages with capcode and text, and the note that map positions are off."
+        }
+      ],
       "legalNotice": "This plugin decodes third-party radio paging messages. In the United Kingdom it is an offence under section 48 of the Wireless Telegraphy Act 2006 to intercept a message you are not authorised to receive, or to disclose its contents. Comparable restrictions apply in many other jurisdictions, and some permit reception but prohibit disclosure or use. Paging traffic frequently carries personal data, including medical information.\n\nThis plugin is distributed separately from the application, and is not included in it, so that installing it is your informed decision. You are responsible for ensuring that your use of it is lawful where you are.",
       "minSupportedVersion": "1.0.0",
       "homepage": "https://github.com/wonderingStars/foxsdr-plugins",
@@ -1581,7 +1660,26 @@
       "experimental": false,
       "whatsNew": "1.1.1: The empty panel now says a real alert is rare and that NOAA's weekly test is the way to check. 1.1.0: Filter alerts by area and event with an alert, show or hide action, name counties from your own file, add extra event codes, and get JSON output. A daily log and a recording of the spoken message are available and off by default.",
       "published": "2026-12-01",
-      "screenshots": [],
+      "screenshots": [
+        {
+          "file": "screenshots/eas-decoder/1.png",
+          "url": "https://raw.githubusercontent.com/wonderingStars/foxsdr-plugins/master/screenshots/eas-decoder/1.png",
+          "sha256": "d9199bfe6fc3722ca7687c0d777bfbec19776ff854f1da4091079fa3600073ae",
+          "sizeBytes": 232846,
+          "width": 1040,
+          "height": 650,
+          "caption": "The EAS page after a generated Required Weekly Test: the alert, its areas and the status counts."
+        },
+        {
+          "file": "screenshots/eas-decoder/2.png",
+          "url": "https://raw.githubusercontent.com/wonderingStars/foxsdr-plugins/master/screenshots/eas-decoder/2.png",
+          "sha256": "d18357adaf5a3b8d508fe66ebe5accfc8f630a1cea3e7a55e97f054db60f3530",
+          "sizeBytes": 322528,
+          "width": 1040,
+          "height": 650,
+          "caption": "The decoder output: a generated EAS Required Weekly Test decoded, with sender, areas, validity and the raw header."
+        }
+      ],
       "legalNotice": "THIS IS NOT AN ALERTING DEVICE. It decodes what it hears on the frequency it is tuned to. It has no county database and cannot tell you whether an alert applies where you are, it sounds no alarm, and a receiver tuned elsewhere, squelched shut, or simply not running is enough to miss an alert completely. Do not rely on it for safety information: use a certified NOAA Weather Radio receiver for warnings that matter.\n\nReceiving these broadcasts is lawful - they are public safety transmissions intended for general reception. Transmitting them is not. 47 CFR 11.45: \"No person may transmit or cause to transmit the EAS codes or Attention Signal, or a recording or simulation thereof, in any circumstance other than in an actual National, State or Local Area emergency or authorized test of the EAS.\" This plugin only receives. Do not put its output, or a recording of what it decoded, on the air.",
       "minSupportedVersion": "1.0.0",
       "homepage": "https://github.com/wonderingStars/foxsdr-plugins",
@@ -1655,7 +1753,17 @@
       "experimental": false,
       "whatsNew": "1.2.0: A DSC distress call now always raises an alert that repeats each minute and keeps the lamp lit until you acknowledge it with the word it printed; the safety-alert setting no longer governs it, and no setting turns it off. NAVTEX safety alerts are raised once per message. Not a certified system: use beside approved equipment. 1.1.2: A setting changed while the decoder runs now takes effect at once, and the schedule slots are refreshed every ten minutes. 1.1.1: Starting no longer freezes FoxSDR while the names files are read. 1.1.0: Adds optional NAVTEX station and subject filters, repeat suppression and an ALERT line for urgent NAVTEX and DSC distress calls, plus country names for DSC MMSIs. All of it is off until you switch it on. DSC has now also decoded five real VHF channel 70 recordings; NAVTEX is still generated-signal only.",
       "published": "2026-11-30",
-      "screenshots": [],
+      "screenshots": [
+        {
+          "file": "screenshots/navtex-dsc-decoder/1.png",
+          "url": "https://raw.githubusercontent.com/wonderingStars/foxsdr-plugins/master/screenshots/navtex-dsc-decoder/1.png",
+          "sha256": "3b237463c9da0805d3e2917e92c91af841370e34b299cc0192d02369125a0480",
+          "sizeBytes": 335632,
+          "width": 1040,
+          "height": 650,
+          "caption": "The decoder output: a generated NAVTEX navigational warning decoded, with the message number and error counts."
+        }
+      ],
       "legalNotice": "THIS IS NOT A GMDSS WATCH RECEIVER AND IS NOT PART OF THE GMDSS. Nothing in this plugin sounds an alarm. A receiver that is tuned elsewhere, switched off, or without a usable antenna misses a call completely, and a line on a screen is no substitute for the radio watch the SOLAS Convention requires a ship to keep.\n\nA DISTRESS ALERT DECODED HERE IS REAL. If it decodes a DSC distress alert, relay or acknowledgement, or a NAVTEX message with subject letter D, contact the coastguard or your national rescue co-ordination centre with the frequency, the time, the MMSI and the position. Do not assume somebody else has heard it, and do not wait to see whether it repeats. Never transmit a distress alert or any DSC call to test a receiver: a false alert puts real people to work.\n\nReceiving is lawful. TRANSMITTING ON THE DSC DISTRESS AND SAFETY FREQUENCIES, OR ON 518, 490 OR 4209.5 kHz, IS NOT: those channels are reserved internationally for distress and safety traffic, and transmitting on them without authority is an offence in most jurisdictions.\n\nMost DSC calls are addressed to a particular ship or coast station: individual and group calls, their acknowledgements and position replies. Distress, urgency, safety and all-ships calls and NAVTEX broadcasts are meant for everybody; the addressed ones are not. In the United Kingdom it is an offence under section 48 of the Wireless Telegraphy Act 2006 to intercept a message you are not authorised to receive, or to disclose its contents, and comparable restrictions apply in many other jurisdictions. This plugin is distributed separately from the application, and is not included in it, so that installing it is your informed decision. You are responsible for ensuring that your use of it is lawful where you are.",
       "minSupportedVersion": "1.0.0",
       "homepage": "https://github.com/wonderingStars/foxsdr-plugins",
@@ -1855,7 +1963,17 @@
       "experimental": true,
       "whatsNew": "0.9.4: With voice off, the DMR roster now says the switch is in the plugin settings at the top of the page. 0.9.3: Safety: DMR voice is decoded only when the call is known to be clear. An encrypted call is not decoded. A call whose start was not heard is held back until its flags are read, and plays only if they say it is clear; if they are never read, it does not play. The protect flag now counts as encrypted too, and each timeslot is judged on its own. Not tried with a real mbelib or a real DMR signal. 0.9.2: Privacy fix: a box ticked while the plugin runs now takes effect at once. Before, nothing changed until a restart, so Hide radio IDs ticked while running hid nothing, and ticking another box could switch it off. When DMR voice cannot play, the panel and the decoder text now say why it sounds like noise, that your own mbelib is needed, the file and folder, and where to get it. Colour codes read 1 (379 bursts). Not tried with a real mbelib or a real DMR signal. 0.9.1: P25 call lines from the link control (numbers hidden unless you ask), tried on three real P25 voice recordings; DMR talker aliases listed in the roster panel. 0.9.0: ProVoice (EDACS) voice, a fifth voice switch, off by default; the decoder had been in the program since 0.8.0 with nothing that called it. Generated signals only: the one ProVoice recording tried had no usable signal in it. 0.8.1: One spike in the demodulated audio (a start-up transient, a click) no longer stops every later symbol from being read. 0.8.0: Can play the voice of D-STAR, P25 Phase 1 and wide System Fusion, and of DMR half-rate voice through a library you add yourself. Four switches, all off by default; encrypted calls are muted, never decrypted. Generated signals only: nothing was listened to or tried on air.",
       "published": "2026-12-01",
-      "screenshots": [],
+      "screenshots": [
+        {
+          "file": "screenshots/dmr-monitor/1.png",
+          "url": "https://raw.githubusercontent.com/wonderingStars/foxsdr-plugins/master/screenshots/dmr-monitor/1.png",
+          "sha256": "9eae95a40c722ad68e5d3172aa98f36febf1bfd44db88bfbcf8248afcff30b22",
+          "sizeBytes": 546542,
+          "width": 1040,
+          "height": 650,
+          "caption": "The decoder output: generated DMR control-channel messages and talkgroup grants, with voice off."
+        }
+      ],
       "legalNotice": "This plugin decodes DMR signalling: talkgroups, radio IDs, colour codes and flags. Voice decoding is off until you switch it on, and nothing is decrypted - an encrypted call is reported as encrypted and its audio is muted. In the United Kingdom it is an offence under section 48 of the Wireless Telegraphy Act 2006 to intercept a message you are not authorised to receive, or to disclose it; using this plugin to receive transmissions that are not your own can be such an offence, and comparable restrictions apply in many other jurisdictions. Install it only if you accept that you alone are responsible for how you use it.",
       "minSupportedVersion": "0.1.1",
       "homepage": "https://github.com/wonderingStars/foxsdr-plugins",
@@ -1981,7 +2099,17 @@
       "experimental": true,
       "whatsNew": "0.3.5: Before the first balloon is heard the table says it is waiting on 400-406 MHz, instead of Nothing to show. 0.3.4: Says plainly when a strong DC component with a wide skirt (an RTL-SDR's) may be hiding a sonde tuned within a few kilohertz of the centre of the capture, and what to do (tune it 10 kHz or more off the centre); a skirt as strong as the sonde in its own band cannot be decoded through. 0.3.3: Hears a sonde that sits within 6 kHz of the centre of a wide capture, which it used to skip (three real recordings gave nothing before and give frames now). 0.3.2: Corrects the error-correction of a regular RS41 frame. The code was laid out wrongly for the short regular frame (right for the long one), so no real regular frame ever corrected, although all its data checked out; they now do (every whole frame of a real recording), and the calibration data they carry is used again. 0.3.1: Takes an RS41 frame whose error-correction bytes are damaged when all its data blocks check out (a lossy recording gave nothing before), and says when it hears a Meteomodem sonde of a type it cannot read instead of staying silent. 0.3.0: Reads more makes of sonde: Graw DFM (position, speed, climb and temperature), Meteomodem M10 and M20, Meisei iMS-100 and RS-11G, and InterMet iMet-4. All tried on generated signals only, apart from the DFM scaling, which was checked against telemetry printed in a thesis; a real Meteomodem M10 recording was tried and its frames are of a type this version cannot read, so these makes are checked on generated signals only.",
       "published": "2026-12-01",
-      "screenshots": [],
+      "screenshots": [
+        {
+          "file": "screenshots/radiosonde-decoder/1.png",
+          "url": "https://raw.githubusercontent.com/wonderingStars/foxsdr-plugins/master/screenshots/radiosonde-decoder/1.png",
+          "sha256": "19cb8c6ae5764f80f1b79f920cb1f694eff40ab1f23ee18c163557c42149aa45",
+          "sizeBytes": 208577,
+          "width": 1040,
+          "height": 650,
+          "caption": "The radiosonde table with two generated RS41 sondes: altitude, climb rate, wind and frame counts."
+        }
+      ],
       "minSupportedVersion": "0.1.0",
       "homepage": "https://github.com/wonderingStars/foxsdr-plugins",
       "platforms": [
@@ -2043,7 +2171,17 @@
       "experimental": true,
       "whatsNew": "0.2.1: When online fetching is switched off the message now says so in plain words. 0.2.0: The table now lists rise, transit and set times of the Sun, Moon and planets from your locator, and the next eclipses, Mercury and Venus transits, New and Full Moons, close conjunctions and oppositions. Worked out on your computer with no network; the rise and set block needs the locator setting.",
       "published": "2026-11-18",
-      "screenshots": [],
+      "screenshots": [
+        {
+          "file": "screenshots/solar-system-view/1.png",
+          "url": "https://raw.githubusercontent.com/wonderingStars/foxsdr-plugins/master/screenshots/solar-system-view/1.png",
+          "sha256": "a35be57f1a7e3a416a020bed4ef435bcad3fef6fcc648c5cc30db6d83fb9fd9d",
+          "sizeBytes": 287432,
+          "width": 1040,
+          "height": 650,
+          "caption": "The solar system picture page: the planets on their orbits with the readings column beside it, drawn from the plugin's built-in orbital elements."
+        }
+      ],
       "legalNotice": "This plugin contacts three servers on its own, over https, whenever a window of it is open and showing something that needs them: sdo.gsfc.nasa.gov (the SDO Sun pictures, at most one picture per channel every 15 minutes, only the channel on screen and the one before it), services.swpc.noaa.gov (solar wind every 5 minutes, Kp every 30, the LASCO picture every 15, the aurora grid every 10) and ccmc.gsfc.nasa.gov (NASA's DONKI CME list, once an hour). Each server sees your internet address and the plugin's name and version; the DONKI requests also carry two calendar dates. Nothing about you or your receiver is sent: the locator you may type into the settings stays on this computer. The SYSTEM page makes no request at all. Do not install it if you do not want those requests to leave your machine.",
       "minSupportedVersion": "0.1.0",
       "homepage": "https://github.com/wonderingStars/foxsdr-plugins",
