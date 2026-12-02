@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generated": "2026-12-02T05:55:51Z",
+  "generated": "2026-12-02T06:54:47Z",
   "note": "Plugin catalogue for FoxSDR. The application fetches ONLY this file until you explicitly install something. Every download is verified against the sha256 recorded here before it is placed in the plugins directory.",
   "plugins": [
     {
@@ -20,7 +20,26 @@
       "experimental": false,
       "whatsNew": "0.2.2: Starting Survey Engine no longer freezes FoxSDR on a slow disk: it starts in the background and shows \"starting\" until ready. Survey files are written safely, and a copy is kept if another program has the file open. The survey files now end with one extra line that starts with \"#\", and side files (.previous, .part, .kept) may appear beside the survey. 0.2.1: A band with an absurdly large stop frequency (for example 1e308) no longer refuses the whole survey on some processors (the heat map column count overflowed). 0.2.0: Adds settings for FFT size, window, crop, gain and ppm, several bands in one run, peak and min-hold traces, new-signal alerts against a saved baseline, duty-cycle figures, a limit-mask check and a clickable sweep heat map. The defaults behave like 0.1.x; the picture window, clicks and extra panel columns have not been tried in the full application.",
       "published": "2026-11-24",
-      "screenshots": [],
+      "screenshots": [
+        {
+          "file": "screenshots/survey-engine/1.png",
+          "url": "https://raw.githubusercontent.com/wonderingStars/foxsdr-plugins/master/screenshots/survey-engine/1.png",
+          "sha256": "7fab3ffdc39cd12a51c252f07d0b9c9f7d5cff5c1b44f82ffcdb006b0f334083",
+          "sizeBytes": 277674,
+          "width": 1040,
+          "height": 650,
+          "caption": "The survey table after several sweeps of a generated signal: ten carriers between 144.5 and 145.9 MHz with width, strength, how often each was seen and its band."
+        },
+        {
+          "file": "screenshots/survey-engine/2.png",
+          "url": "https://raw.githubusercontent.com/wonderingStars/foxsdr-plugins/master/screenshots/survey-engine/2.png",
+          "sha256": "84244bcedbf12647b69f68fd2d7b87d70d50b93cec5723c0e3b43dfb86faec88",
+          "sizeBytes": 325126,
+          "width": 1040,
+          "height": 650,
+          "caption": "The plugin's own log lines while it surveys a generated signal: carriers found and how many dwells each was seen in."
+        }
+      ],
       "minSupportedVersion": "0.1.0",
       "homepage": "https://github.com/wonderingStars/foxsdr-plugins",
       "platforms": [
@@ -158,6 +177,15 @@
           "width": 1040,
           "height": 650,
           "caption": "The decoder output: the generated Morse text, CQ and DE, with speeds of 15 and 22 words a minute."
+        },
+        {
+          "file": "screenshots/cw-decoder/2.png",
+          "url": "https://raw.githubusercontent.com/wonderingStars/foxsdr-plugins/master/screenshots/cw-decoder/2.png",
+          "sha256": "3efdd6bfc33f9e30911dbfe3a212a7ef1e134dbb882776678808015420b1c5f0",
+          "sizeBytes": 245558,
+          "width": 1040,
+          "height": 650,
+          "caption": "The Morse page with a generated CW signal: the decoded text, the speed in words a minute and the signal-to-noise reading, with the preset frequencies above."
         }
       ],
       "minSupportedVersion": "1.0.0",
@@ -570,7 +598,17 @@
       "experimental": true,
       "whatsNew": "0.1.1: The start line says the stations are long wave (40 to 77.5 kHz) and that the radio must be able to tune that low. 0.1.0: New. DCF77, MSF, WWVB and JJY time codes from the demodulated carrier, with parity and flags.",
       "published": "2026-12-01",
-      "screenshots": [],
+      "screenshots": [
+        {
+          "file": "screenshots/timesig-decoder/1.png",
+          "url": "https://raw.githubusercontent.com/wonderingStars/foxsdr-plugins/master/screenshots/timesig-decoder/1.png",
+          "sha256": "db6292c2ffc492ac9bcdd986ef3bc939ef88ff41864e30fede3f539cac58156d",
+          "sizeBytes": 270691,
+          "width": 1040,
+          "height": 650,
+          "caption": "The decoder output: a generated DCF77 time signal, locked, with minute, hour and the decoded date and time."
+        }
+      ],
       "minSupportedVersion": "0.1.0",
       "homepage": "https://github.com/wonderingStars/foxsdr-plugins",
       "platforms": [
@@ -689,7 +727,17 @@
       "experimental": true,
       "whatsNew": "0.1.2: Says at start-up that beacons are at 283.5-325 kHz, upper sideband, carrier within about 5 Hz, and that there is no preset. 0.1.1: A preamble pattern inside a real frame's own words (a Z-count of 3264 to 3295, a data word) no longer starts a second, false frame and no longer makes the next real frame disappear. 0.1.0: New. DGPS correction frames from MSK audio, message types 1, 3, 5, 6, 7, 9 and 16, with parity checking. Generated signals only.",
       "published": "2026-12-01",
-      "screenshots": [],
+      "screenshots": [
+        {
+          "file": "screenshots/dgps-decoder/1.png",
+          "url": "https://raw.githubusercontent.com/wonderingStars/foxsdr-plugins/master/screenshots/dgps-decoder/1.png",
+          "sha256": "53dd83c8b839d5119f45e3b90e8042974b42fbae32c49f2a1a111d97849ea33a",
+          "sizeBytes": 260830,
+          "width": 1040,
+          "height": 650,
+          "caption": "The decoder output (shown waiting): listening for 100 bit/s MSK beacons, with the beacon band and what must pass before anything is shown."
+        }
+      ],
       "minSupportedVersion": "0.1.0",
       "homepage": "https://github.com/wonderingStars/foxsdr-plugins",
       "platforms": [
@@ -2250,7 +2298,17 @@
       "experimental": true,
       "whatsNew": "0.2.1: The panel heading and its first line no longer carry a development word ('stage 1'): the heading is now just Radio Email. 0.2.0: Adds archive, reply, reply-all and forward keys, automatic sessions at UTC times of day, and a direct peer-to-peer session with another station over TCP (off by default). Still no radio link, and still not tried against the real Winlink servers or another Winlink program.",
       "published": "2026-11-18",
-      "screenshots": [],
+      "screenshots": [
+        {
+          "file": "screenshots/radio-email/1.png",
+          "url": "https://raw.githubusercontent.com/wonderingStars/foxsdr-plugins/master/screenshots/radio-email/1.png",
+          "sha256": "66319e2eadca3dabb0e690ce69c75153b3f207ef2cac79807b21aee1746c80d7",
+          "sizeBytes": 233519,
+          "width": 1040,
+          "height": 650,
+          "caption": "The Radio Email page (shown idle): no callsign or password set yet, gateway, session and empty mailbox."
+        }
+      ],
       "legalNotice": "This plugin connects to the Winlink radio e-mail network, which is run by the Amateur Radio Safety Foundation, Inc. (ARSFI). FoxSDR and this plugin are not affiliated with or endorsed by ARSFI or the Winlink team; \"Winlink Global Radio Email\" is ARSFI's registered trade mark.\n\nWinlink is for licensed radio operators and authorised agencies: its terms say a new account's licence is validated and a user who cannot prove one is locked out. You need an amateur radio licence (or the authorisation of the agency you work for) and your own Winlink account and password, and you are responsible for using it within the rules of your licence. Winlink's terms and conditions apply to everything you send and receive through it - read them at https://winlink.org/terms_conditions . In short: messages are NOT private (gateway operators, administrators and, in some cases, authorities can read them); they are kept for 21 days; an account unused for 400 days is deleted; business use over amateur radio, obscene content and executable attachments are not allowed.\n\nWhen you press CONNECT, or on the automatic schedule you set, this plugin sends your callsign and the messages you wrote to server.winlink.org over an unencrypted connection. You are responsible for what you send.\n\nThis plugin is distributed separately from the application, and is not included in it, so that installing it is your informed decision.",
       "minSupportedVersion": "0.1.0",
       "homepage": "https://github.com/wonderingStars/foxsdr-plugins",
@@ -2355,7 +2413,17 @@
       "experimental": true,
       "whatsNew": "0.5.0: Spot stations that come with a grid square can be shown on the map. Off until you switch it on. 0.4.2: On FoxSDR 0.99.109 and later each marker carries its source's own credit line (for example Data provided by HamQTH.com); an older FoxSDR shows the markers as before. 0.4.1: Reads the comment of a Reverse Beacon Network spot (for example \"CW 15dB\") and puts it in the marker. The line format comes from four captured spot lines, and none of the sources has been tried against the real service or program.",
       "published": "2026-11-30",
-      "screenshots": [],
+      "screenshots": [
+        {
+          "file": "screenshots/dx-spots/1.png",
+          "url": "https://raw.githubusercontent.com/wonderingStars/foxsdr-plugins/master/screenshots/dx-spots/1.png",
+          "sha256": "c3dfa4b41b544368d09b52d8a2aa2e2b44d2e9393203c9eec20db16ee395d22b",
+          "sizeBytes": 185435,
+          "width": 1040,
+          "height": 650,
+          "caption": "The DX spots page (shown off): nothing is fetched until it is switched on in the settings."
+        }
+      ],
       "minSupportedVersion": "0.1.0",
       "homepage": "https://github.com/wonderingStars/foxsdr-plugins",
       "platforms": [
@@ -2677,7 +2745,17 @@
       "experimental": true,
       "whatsNew": "0.2.0: The airports you name now appear on the map. 0.1.0: first release. Decoded METAR table for airports you name; off until switched on, and never tried against the real service.",
       "published": "2026-11-30",
-      "screenshots": [],
+      "screenshots": [
+        {
+          "file": "screenshots/metar/1.png",
+          "url": "https://raw.githubusercontent.com/wonderingStars/foxsdr-plugins/master/screenshots/metar/1.png",
+          "sha256": "4b7c0b1938bfce9778b682582c22d044762c814b774945b9189500a8116a6d8a",
+          "sizeBytes": 185337,
+          "width": 1040,
+          "height": 650,
+          "caption": "The METAR page (shown off): nothing is fetched until it is switched on and airport ids are typed in the settings."
+        }
+      ],
       "minSupportedVersion": "0.1.0",
       "homepage": "https://github.com/wonderingStars/foxsdr-plugins",
       "platforms": [
@@ -3080,7 +3158,17 @@
       "experimental": true,
       "whatsNew": "0.1.1: The page now says what it needs, and that uploads stop 30 seconds after the page is closed unless Keep running is ticked. 0.1.0: first release. Off by default and limited to this machine or an explicitly allowed private LAN over plain http; tested only against a stand-in server.",
       "published": "2026-12-01",
-      "screenshots": [],
+      "screenshots": [
+        {
+          "file": "screenshots/clip-uploader/1.png",
+          "url": "https://raw.githubusercontent.com/wonderingStars/foxsdr-plugins/master/screenshots/clip-uploader/1.png",
+          "sha256": "a66be6ecbefcd477b05158d6b1e24668bbb9614995081faed833c74a9e45ec54",
+          "sizeBytes": 234555,
+          "width": 1040,
+          "height": 650,
+          "caption": "The Clip uploader page (shown off): what it needs, how to start and its policy of plain http on this machine only."
+        }
+      ],
       "minSupportedVersion": "0.1.0",
       "homepage": "https://github.com/wonderingStars/foxsdr-plugins",
       "platforms": [
@@ -3108,7 +3196,17 @@
       "experimental": true,
       "whatsNew": "0.3.1: Building an effect chain no longer freezes FoxSDR while the effects load. 0.3.0: an effect's own saved state is kept with the chain and given back at the next load (up to 3000 bytes a stage; a damaged one is refused in plain words). 0.2.0: loads VST3 effects that you supply: scans a folder you name, sets effect parameters, bypasses and unloads them, and says in plain words when one cannot be used. Tested with small effects written for the test, never with a third-party effect. A crashing or hanging effect is bypassed; one that corrupts memory can still stop FoxSDR.",
       "published": "2026-11-24",
-      "screenshots": [],
+      "screenshots": [
+        {
+          "file": "screenshots/effect-chain/1.png",
+          "url": "https://raw.githubusercontent.com/wonderingStars/foxsdr-plugins/master/screenshots/effect-chain/1.png",
+          "sha256": "42c619ad437cfc5b7bc637fa662da07c026da1bdc4fcdb199ae26ac2095d1476",
+          "sizeBytes": 207643,
+          "width": 1040,
+          "height": 650,
+          "caption": "The Effect chain page (shown idle): no stages and no effects folder set, with the buttons to scan and reload."
+        }
+      ],
       "legalNotice": "VST is a registered trademark of Steinberg Media Technologies GmbH. This plugin is built with the Steinberg VST 3 SDK, which is under the MIT licence (copyright 2026 Steinberg Media Technologies GmbH); the licence text is in the plugin's notice file. The effects you load are other people's programs, run inside FoxSDR without a sandbox, and are not supplied, checked or supported by this project.",
       "minSupportedVersion": "0.1.0",
       "homepage": "https://github.com/wonderingStars/foxsdr-plugins",
@@ -3137,7 +3235,17 @@
       "experimental": true,
       "whatsNew": "0.1.1: The page lists the settings still needed before recording, and Format is a drop-down list. 0.1.0: first release. Off until you allow it, tick the box and start it; tested on stand-in windows, not on the real FoxSDR window.",
       "published": "2026-12-01",
-      "screenshots": [],
+      "screenshots": [
+        {
+          "file": "screenshots/screen-recorder/1.png",
+          "url": "https://raw.githubusercontent.com/wonderingStars/foxsdr-plugins/master/screenshots/screen-recorder/1.png",
+          "sha256": "5fc962e1c444416c7ce8e3f0856ede2c060e9ad05e0d85f3bc9d9672a12e06a9",
+          "sizeBytes": 201815,
+          "width": 1040,
+          "height": 650,
+          "caption": "The Window recorder page (shown idle): not recording, with how to allow recording and choose a folder."
+        }
+      ],
       "minSupportedVersion": "0.1.0",
       "homepage": "https://github.com/wonderingStars/foxsdr-plugins",
       "platforms": [
@@ -3207,7 +3315,17 @@
       "experimental": true,
       "whatsNew": "0.3.0: read-only. The settings that sent FoxSDR's frequency to Commander and N1MM+ (and the Commander decimal sign) are gone; the plugin only follows the rig. 0.2.0: first release. DXLab Commander, N1MM+ and FLRig back-ends, all off by default. Tested against stand-ins only.",
       "published": "2026-11-16",
-      "screenshots": [],
+      "screenshots": [
+        {
+          "file": "screenshots/rig-link/1.png",
+          "url": "https://raw.githubusercontent.com/wonderingStars/foxsdr-plugins/master/screenshots/rig-link/1.png",
+          "sha256": "5624d9dd18139b30540100ba762fa469ab5514297fc21ac535a4399e24b16ea8",
+          "sizeBytes": 198134,
+          "width": 1040,
+          "height": 650,
+          "caption": "The Rig link page (shown off): nothing is opened or sent until Commander, N1MM+ or FLRig is switched on."
+        }
+      ],
       "minSupportedVersion": "0.1.0",
       "homepage": "https://github.com/wonderingStars/foxsdr-plugins",
       "platforms": [
@@ -3278,7 +3396,17 @@
       "experimental": true,
       "whatsNew": "0.1.0: first release. Read-only monitor of a Tait radio's CCDI messages; tested on generated messages only.",
       "published": "2026-11-12",
-      "screenshots": [],
+      "screenshots": [
+        {
+          "file": "screenshots/tait-ccdi/1.png",
+          "url": "https://raw.githubusercontent.com/wonderingStars/foxsdr-plugins/master/screenshots/tait-ccdi/1.png",
+          "sha256": "3c076ef478dc5cb0a3f2648b615c29bee2f712d9d9e8f2179ed4c5bf57bbfaf7",
+          "sizeBytes": 230433,
+          "width": 1040,
+          "height": 650,
+          "caption": "The decoder output (shown idle): the Tait CCDI monitor is read only and waits for a log file or serial port to be set."
+        }
+      ],
       "minSupportedVersion": "0.1.0",
       "homepage": "https://github.com/wonderingStars/foxsdr-plugins",
       "platforms": [
@@ -3356,7 +3484,17 @@
       "experimental": true,
       "whatsNew": "0.1.1: The page now says what it needs, and that uploads stop 30 seconds after the page is closed unless Keep running is ticked. 0.1.0: first release. Uploads finished call recordings to a Rdio Scanner server you name; off by default; tested against a stand-in server only.",
       "published": "2026-12-01",
-      "screenshots": [],
+      "screenshots": [
+        {
+          "file": "screenshots/call-uploader/1.png",
+          "url": "https://raw.githubusercontent.com/wonderingStars/foxsdr-plugins/master/screenshots/call-uploader/1.png",
+          "sha256": "2b4c2d4d84736ef7938140bc51ce6f2532e20a0f8f01b8aac904261a7c919602",
+          "sizeBytes": 243224,
+          "width": 1040,
+          "height": 650,
+          "caption": "The Call uploader page (shown off): what it needs, how to start and its policy for a Rdio Scanner server."
+        }
+      ],
       "legalNotice": "When you switch it on, this plugin sends your call recordings, with their frequency, time, your key and the system names you type, to the server address you give it, over plain http with no encryption. It contacts nothing else, and nothing at all until you switch it on. Do not use it for recordings you are not allowed to pass on, and do not switch it on if you do not want that data to leave this computer.",
       "minSupportedVersion": "0.1.0",
       "homepage": "https://github.com/wonderingStars/foxsdr-plugins",
@@ -3445,7 +3583,17 @@
       "experimental": true,
       "whatsNew": "0.1.1: The uncertainty is no longer printed as if it were the accuracy. The fit precision, the scatter between readings and the radio-clock term are shown apart (a real carrier read about 1.5 Hz apart reading to reading against a printed 0.007 Hz); a new setting states the radio clock's tolerance in ppm and a total uncertainty then includes it. 0.1.0: New. Frequency of a steady carrier with its uncertainty, gate time, drift and a clock correction in ppm. Generated I/Q only.",
       "published": "2026-11-16",
-      "screenshots": [],
+      "screenshots": [
+        {
+          "file": "screenshots/freq-counter/1.png",
+          "url": "https://raw.githubusercontent.com/wonderingStars/foxsdr-plugins/master/screenshots/freq-counter/1.png",
+          "sha256": "03435070bfd11dc56ee76ffb5512573e202e5ff5707b962efcc9c42f5f10de92",
+          "sizeBytes": 199485,
+          "width": 1040,
+          "height": 650,
+          "caption": "The Frequency counter page (shown off): quantity and readings empty until the counter is switched on."
+        }
+      ],
       "minSupportedVersion": "0.1.0",
       "homepage": "https://github.com/wonderingStars/foxsdr-plugins",
       "platforms": [
@@ -3475,7 +3623,17 @@
       "experimental": true,
       "whatsNew": "0.1.2: The page says the radio must be able to tune very low frequencies. 0.1.1: the status text now reads experimental: proved on generated signals only (no other change). 0.1.0: New. Level of up to eight very-low-frequency carriers you name, a change flag, an optional CSV log and an optional event-feed post. Experimental: proved on generated signals only.",
       "published": "2026-12-01",
-      "screenshots": [],
+      "screenshots": [
+        {
+          "file": "screenshots/sid-monitor/1.png",
+          "url": "https://raw.githubusercontent.com/wonderingStars/foxsdr-plugins/master/screenshots/sid-monitor/1.png",
+          "sha256": "4a1d115f5c7a4ea42714b440edee03e6582c229efa879482d29bdfceaadaa53c",
+          "sizeBytes": 211077,
+          "width": 1040,
+          "height": 650,
+          "caption": "The SID monitor page (shown off): no carrier tracked until it is switched on, with what it needs."
+        }
+      ],
       "minSupportedVersion": "0.1.0",
       "homepage": "https://github.com/wonderingStars/foxsdr-plugins",
       "platforms": [
@@ -4213,7 +4371,17 @@
       "experimental": true,
       "whatsNew": "0.1.1: With no node running, the page says which node to put in the patch page and where to choose the script. 0.1.0: first release. Runs your own Python script on I/Q in a patch node and shows the text it returns or prints.",
       "published": "2026-12-01",
-      "screenshots": [],
+      "screenshots": [
+        {
+          "file": "screenshots/python-script/1.png",
+          "url": "https://raw.githubusercontent.com/wonderingStars/foxsdr-plugins/master/screenshots/python-script/1.png",
+          "sha256": "be6198da19b1168c1fd1d922d51284350834279d9b92948c7ddb8bc1a75fda05",
+          "sizeBytes": 216943,
+          "width": 1040,
+          "height": 650,
+          "caption": "The Python Script page (shown idle): Python found, no script chosen, with the note that a script runs with FoxSDR's rights."
+        }
+      ],
       "minSupportedVersion": "0.1.0",
       "homepage": "https://github.com/wonderingStars/foxsdr-plugins",
       "platforms": [
@@ -4243,7 +4411,17 @@
       "experimental": true,
       "whatsNew": "0.1.1: With no node running, the page says which node to put in the patch page and where to choose the script. 0.1.0: first release. Runs your own Python script on demodulated audio in a patch node and shows the text it returns or prints.",
       "published": "2026-12-01",
-      "screenshots": [],
+      "screenshots": [
+        {
+          "file": "screenshots/python-script-audio/1.png",
+          "url": "https://raw.githubusercontent.com/wonderingStars/foxsdr-plugins/master/screenshots/python-script-audio/1.png",
+          "sha256": "e054514b3e0b56f6ff5da6da9d5bc1b18206e00f9c12bb3af5944948dfa7720b",
+          "sizeBytes": 218372,
+          "width": 1040,
+          "height": 650,
+          "caption": "The Python Script (audio) page (shown idle): Python found, no script chosen, with the note that a script runs with FoxSDR's rights."
+        }
+      ],
       "minSupportedVersion": "0.1.0",
       "homepage": "https://github.com/wonderingStars/foxsdr-plugins",
       "platforms": [
@@ -4271,7 +4449,17 @@
       "experimental": false,
       "whatsNew": "0.1.1: While the log is off, the panel now says which switch turns it on and which decoders feed it. 0.1.0: first release.",
       "published": "2026-12-01",
-      "screenshots": [],
+      "screenshots": [
+        {
+          "file": "screenshots/operator-log/1.png",
+          "url": "https://raw.githubusercontent.com/wonderingStars/foxsdr-plugins/master/screenshots/operator-log/1.png",
+          "sha256": "7da5e630cf5a54bcff89d68bc97519ddb88d3a9f697c4007a8cc4b4704347d2f",
+          "sizeBytes": 216633,
+          "width": 1040,
+          "height": 650,
+          "caption": "The Operator log page (shown off): not a certified system, with how to turn the log on and its export formats."
+        }
+      ],
       "minSupportedVersion": "0.1.0",
       "homepage": "https://github.com/wonderingStars/foxsdr-plugins",
       "platforms": [
