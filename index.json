@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generated": "2026-12-02T03:55:19Z",
+  "generated": "2026-12-02T04:55:22Z",
   "note": "Plugin catalogue for FoxSDR. The application fetches ONLY this file until you explicitly install something. Every download is verified against the sha256 recorded here before it is placed in the plugins directory.",
   "plugins": [
     {
@@ -1916,7 +1916,26 @@
       "experimental": false,
       "whatsNew": "0.1.0: first release.",
       "published": "2026-09-25",
-      "screenshots": [],
+      "screenshots": [
+        {
+          "file": "screenshots/nearby-signal-catch/1.png",
+          "url": "https://raw.githubusercontent.com/wonderingStars/foxsdr-plugins/master/screenshots/nearby-signal-catch/1.png",
+          "sha256": "842f8dc759533f7f9c095ce86b5c7e8ddd09da3ffad45dd0800aaad879ab24e1",
+          "sizeBytes": 282723,
+          "width": 1040,
+          "height": 650,
+          "caption": "The catch table: generated strong carriers near 433 MHz with time, frequency and peak level."
+        },
+        {
+          "file": "screenshots/nearby-signal-catch/2.png",
+          "url": "https://raw.githubusercontent.com/wonderingStars/foxsdr-plugins/master/screenshots/nearby-signal-catch/2.png",
+          "sha256": "f131e1f5e763edacc9e1277eefd75cef9ae9a92b80f3e51541d69d5e541ef3b9",
+          "sizeBytes": 452519,
+          "width": 1040,
+          "height": 650,
+          "caption": "The decoder output: 'STRONG SIGNAL' and 'ended' lines for generated carriers, with peak level and duration."
+        }
+      ],
       "legalNotice": "This plugin finds strong transmissions and, if you allow it, moves your receiver onto them so that you hear them. It decodes nothing itself, but what you then listen to may be other people's radio traffic. In the United Kingdom it is an offence under section 48 of the Wireless Telegraphy Act 2006, without lawful authority, to use radio apparatus with intent to obtain information about the contents, sender or addressee of a message of which you are not an intended recipient, or to disclose such information; comparable restrictions apply in many other jurisdictions. What you may listen to depends on the service and on where you are. You are responsible for ensuring your use of this plugin is lawful.",
       "minSupportedVersion": "0.1.0",
       "homepage": "https://github.com/wonderingStars/foxsdr-plugins",
@@ -2140,7 +2159,26 @@
       "experimental": true,
       "whatsNew": "0.2.3: Pass all frames, KISS all channels, AGW socket and Link monitor are Off or On drop-downs, and Bit-fix is a drop-down, instead of numbers typed from a code. Nothing else changed; AGW may transmit is as it was. 0.2.2: The plugin's table now has a Keys row that says where RESTART SERVER and DROP TX QUEUE are (on its key plate under Fitted modules); nothing else changed. 0.2.1: FX.25 reception now tries the four combinations of Reed-Solomon root and shortening and also reads frames sent without an opening flag or bit stuffing, so the worked example of the libmodem project decodes. Which form real transmitters use is not known; transmitting is unchanged and nothing was tried on the air.",
       "published": "2026-12-01",
-      "screenshots": [],
+      "screenshots": [
+        {
+          "file": "screenshots/packet-tnc/1.png",
+          "url": "https://raw.githubusercontent.com/wonderingStars/foxsdr-plugins/master/screenshots/packet-tnc/1.png",
+          "sha256": "204073f3dfd59be11dfad09b70b088f2a0bfe3856c7ba59fee22ca3ca497d51e",
+          "sizeBytes": 239688,
+          "width": 1040,
+          "height": 650,
+          "caption": "The KISS TNC page with generated 1200 baud AFSK frames: server status, frame counts and the last station heard."
+        },
+        {
+          "file": "screenshots/packet-tnc/2.png",
+          "url": "https://raw.githubusercontent.com/wonderingStars/foxsdr-plugins/master/screenshots/packet-tnc/2.png",
+          "sha256": "d5063092822416a0925cf38c0a3d030d93d5f6684336c5640d0ac9824ecd3ca1",
+          "sizeBytes": 304870,
+          "width": 1040,
+          "height": 650,
+          "caption": "The decoder output: generated AX.25 packets received on channel 0."
+        }
+      ],
       "legalNotice": "This plugin can make your radio TRANSMIT. A licensed amateur is required to transmit on amateur frequencies, and the operator must arm the transmitter on FoxSDR's TRANSMIT page for every session; nothing is radiated until you do. You alone are responsible for what your station emits: your licence, the frequency and band plan, your callsign and station identification, the deviation and bandwidth of the signal, the rules for third-party traffic and for the Winlink or packet network you connect to, and not interfering with other stations. The plugin's channel check is a courtesy, not a guarantee that a channel is free. Transmit only where, and as, your licence permits.\n\nIt is distributed separately from the application, and is not included in it, so that installing it is your informed decision. It is not affiliated with, endorsed by or sponsored by ARSFI or the Winlink Global Radio Email system.",
       "minSupportedVersion": "0.1.0",
       "homepage": "https://github.com/wonderingStars/foxsdr-plugins",
@@ -2378,7 +2416,17 @@
       "experimental": true,
       "whatsNew": "0.1.0: New. Energy-only occupancy of the 2.4 GHz band per 1 MHz and per Wi-Fi channel from stepped I/Q.",
       "published": "2026-11-11",
-      "screenshots": [],
+      "screenshots": [
+        {
+          "file": "screenshots/wifi-occupancy/1.png",
+          "url": "https://raw.githubusercontent.com/wonderingStars/foxsdr-plugins/master/screenshots/wifi-occupancy/1.png",
+          "sha256": "ac763089497d052e6704097ad42f6c2fbc512fa203aab00889962e4985cfa395",
+          "sizeBytes": 361263,
+          "width": 1040,
+          "height": 650,
+          "caption": "The decoder output: Wi-Fi channel occupancy per channel from a generated 2.4 GHz signal, with duty, peak and mean level, and a partial-coverage line."
+        }
+      ],
       "minSupportedVersion": "0.1.0",
       "homepage": "https://github.com/wonderingStars/foxsdr-plugins",
       "platforms": [
@@ -2408,7 +2456,17 @@
       "experimental": true,
       "whatsNew": "0.1.0: New. LTE cell identity, timing, offset and master information block from 1.92 MS/s I/Q.",
       "published": "2026-11-11",
-      "screenshots": [],
+      "screenshots": [
+        {
+          "file": "screenshots/lte-cell-search/1.png",
+          "url": "https://raw.githubusercontent.com/wonderingStars/foxsdr-plugins/master/screenshots/lte-cell-search/1.png",
+          "sha256": "aeffdcedf1225faac4b3b17dd89dfae4325096feb290b98345fde025d5f49abf",
+          "sizeBytes": 279182,
+          "width": 1040,
+          "height": 650,
+          "caption": "The decoder output: an LTE cell found in a generated signal, with its cell identity, bandwidth and frame timing."
+        }
+      ],
       "minSupportedVersion": "0.1.0",
       "homepage": "https://github.com/wonderingStars/foxsdr-plugins",
       "platforms": [
@@ -2499,7 +2557,26 @@
       "experimental": true,
       "whatsNew": "0.2.2: The empty sounding table now says what it is waiting for and that you tune an HF ALE channel yourself. 0.2.1: Finds the ALE tones anywhere in the passband (before, the dial had to be within 100 Hz of the right place). 0.1.0: first release. Reads ALE calls and soundings with a link-quality score and a sounding log; tested on generated signals only.",
       "published": "2026-12-01",
-      "screenshots": [],
+      "screenshots": [
+        {
+          "file": "screenshots/ale-decoder/1.png",
+          "url": "https://raw.githubusercontent.com/wonderingStars/foxsdr-plugins/master/screenshots/ale-decoder/1.png",
+          "sha256": "4695bb486b3da9b89f286ae0e89b36d939e6ff882147b0d99b027d0528942b03",
+          "sizeBytes": 211639,
+          "width": 1040,
+          "height": 650,
+          "caption": "The ALE sounding log for generated soundings: four stations with how often each was heard and its link quality."
+        },
+        {
+          "file": "screenshots/ale-decoder/2.png",
+          "url": "https://raw.githubusercontent.com/wonderingStars/foxsdr-plugins/master/screenshots/ale-decoder/2.png",
+          "sha256": "b6668333ca772112271283f792286737261f5054c0c544ee89bc16cf5f6b112a",
+          "sizeBytes": 482666,
+          "width": 1040,
+          "height": 650,
+          "caption": "The decoder output: generated ALE soundings and one call, with link-quality scores and word counts."
+        }
+      ],
       "minSupportedVersion": "0.1.0",
       "homepage": "https://github.com/wonderingStars/foxsdr-plugins",
       "platforms": [
@@ -2529,7 +2606,17 @@
       "experimental": true,
       "whatsNew": "0.5.1: New Mode 0, automatic, is the default: it tries ARQ-M2, ARQ-M4, ARQ-E3, ARQ-E and SITOR-A at the same time, says which one it found and how to choose another; G-TOR and Twinplex are still chosen by hand. 0.4.0: On FoxSDR 0.99.109 and later the Mode is a drop-down list with the seven names instead of a number box; the setting and its numbers are unchanged, and an older FoxSDR still shows the number box, with a hint. 0.3.0: SITOR-A (ARQ) is now mode 7 of this decoder (it was the separate SITOR-A (ARQ) Decoder, which is gone): set Mode to 7; the Keep repeated blocks (SITOR-A) setting is the old one. 0.2.0: Adds mode 6, ARQ-E (ITA2-P): the character table, the odd-count rule and the repeat requests (counted) are read, but not the five-character cycle. Tested on generated signals only.",
       "published": "2026-11-18",
-      "screenshots": [],
+      "screenshots": [
+        {
+          "file": "screenshots/hfarq-decoder/1.png",
+          "url": "https://raw.githubusercontent.com/wonderingStars/foxsdr-plugins/master/screenshots/hfarq-decoder/1.png",
+          "sha256": "ce5b39512bdd9d89f2775dffe2ff285745db0cec2278884dff87beb6a186690c",
+          "sizeBytes": 402059,
+          "width": 1040,
+          "height": 650,
+          "caption": "The decoder output: a generated ARQ-M2 telex signal locked, with its text lines and the repeat counts."
+        }
+      ],
       "minSupportedVersion": "0.1.0",
       "homepage": "https://github.com/wonderingStars/foxsdr-plugins",
       "platforms": [
@@ -2620,7 +2707,17 @@
       "experimental": true,
       "whatsNew": "0.2.1: Decodes with the carrier off the dial by a kilohertz or more (before, about 250 Hz low or 600 Hz high was enough to lose every telegram). 0.2.0: End-of-Train mode (experimental: layout from expired patents, BCH generator typed by the user, generated signals only).",
       "published": "2026-11-18",
-      "screenshots": [],
+      "screenshots": [
+        {
+          "file": "screenshots/fmsfsk-decoder/1.png",
+          "url": "https://raw.githubusercontent.com/wonderingStars/foxsdr-plugins/master/screenshots/fmsfsk-decoder/1.png",
+          "sha256": "c68e03c523c1b532f723c4e164a84102443b0226439996ac534eb0358371b021",
+          "sizeBytes": 546932,
+          "width": 1040,
+          "height": 650,
+          "caption": "The decoder output: generated FMS status telegrams with vehicle, status, stage and direction, addresses hidden."
+        }
+      ],
       "minSupportedVersion": "0.1.0",
       "homepage": "https://github.com/wonderingStars/foxsdr-plugins",
       "platforms": [
@@ -2650,7 +2747,17 @@
       "experimental": true,
       "whatsNew": "0.1.2: Says at the start what it listens for, and each line with a hidden caller number or name says where the Hide switch is. 0.1.1: Decodes with the carrier off the dial by a kilohertz or more (before, about 250 Hz low or 500 Hz high was enough to lose every message). 0.1.0: first release. European CLIP caller-ID bursts from audio, numbers hidden by default; generated signals only.",
       "published": "2026-12-01",
-      "screenshots": [],
+      "screenshots": [
+        {
+          "file": "screenshots/clipfsk-decoder/1.png",
+          "url": "https://raw.githubusercontent.com/wonderingStars/foxsdr-plugins/master/screenshots/clipfsk-decoder/1.png",
+          "sha256": "d8227d225e2cbfbd62c1be617b7d71e68f5ab71c0298337ceacac9ca5d8a2ab2",
+          "sizeBytes": 536494,
+          "width": 1040,
+          "height": 650,
+          "caption": "The decoder output: generated caller-ID bursts decoded, with numbers and names hidden."
+        }
+      ],
       "minSupportedVersion": "0.1.0",
       "homepage": "https://github.com/wonderingStars/foxsdr-plugins",
       "platforms": [
@@ -2680,7 +2787,26 @@
       "experimental": true,
       "whatsNew": "0.2.0: Learns which block is the sync block after a preamble, numbers the slots of each batch (17 blocks to a batch), and can take a list of known words you type in. It still does not read pager numbers or messages, and it has been tried on generated signals only.",
       "published": "2026-11-12",
-      "screenshots": [],
+      "screenshots": [
+        {
+          "file": "screenshots/gsc-decoder/1.png",
+          "url": "https://raw.githubusercontent.com/wonderingStars/foxsdr-plugins/master/screenshots/gsc-decoder/1.png",
+          "sha256": "c83516efa4ec33c060deb3755a62ef522423eee38bdd8a83e1e14af29d7fe603",
+          "sizeBytes": 241455,
+          "width": 1040,
+          "height": 650,
+          "caption": "The GSC paging page with generated Golay preambles and blocks, and a note on what each line shows."
+        },
+        {
+          "file": "screenshots/gsc-decoder/2.png",
+          "url": "https://raw.githubusercontent.com/wonderingStars/foxsdr-plugins/master/screenshots/gsc-decoder/2.png",
+          "sha256": "7155b1391d1c89edc26d01c76ebb3b647dfa9fff11a1fa5f4728df48ed5d3267",
+          "sizeBytes": 427759,
+          "width": 1040,
+          "height": 650,
+          "caption": "The decoder output: generated GSC pager slots decoded, with block words and corrected-error counts."
+        }
+      ],
       "minSupportedVersion": "0.1.0",
       "homepage": "https://github.com/wonderingStars/foxsdr-plugins",
       "platforms": [
@@ -2771,7 +2897,26 @@
       "experimental": true,
       "whatsNew": "0.4.3: An audio detector can now be switched off while it runs, and changing a setting no longer switches unticked detectors back on. 0.4.2: A service is no longer offered for a signal far outside its band (a 2.44 GHz burst had been named ADS-B / Mode S at 1090 MHz, and signals at 162 MHz or 405 MHz had been named Loran-C or DRM), and an FM signal with a clean data-rate clock line is no longer called Narrow FM voice (a real RS41 radiosonde carrier was). 0.4.1: Names a strong FM broadcast station as FM broadcast (stereo): its 38 kHz stereo subcarrier had been read as a data signal, so every strong real station came out unknown or as a satellite downlink. Checked on real recordings. 0.4.0: A setting for the most signals to report (1 to 24, 8 by default); the panel showed only four however many the analysis found. Generated signals only. 0.3.0: Adds three detectors, each with its own tick box and all on by default: the HF Modem Identifier (MIL-STD-188-110), the STANAG 4285 Identifier and the PACTOR Monitor (PACTOR-II and III). They identify only and say what they see in their own words. The reference-table match is now a tick box too (on). The detectors were tried on generated signals only. 0.1.0: first release (the reference-table match).",
       "published": "2026-11-30",
-      "screenshots": [],
+      "screenshots": [
+        {
+          "file": "screenshots/signal-identifier/1.png",
+          "url": "https://raw.githubusercontent.com/wonderingStars/foxsdr-plugins/master/screenshots/signal-identifier/1.png",
+          "sha256": "2ed5b756972d73ee70bf35171bb857a8a2820291458013283eb64bb89c2eee25",
+          "sizeBytes": 243539,
+          "width": 1040,
+          "height": 650,
+          "caption": "The identifier page ranking a generated HF signal: STANAG 4285 and MIL-STD-188-110 candidates with symbol rate and keying."
+        },
+        {
+          "file": "screenshots/signal-identifier/2.png",
+          "url": "https://raw.githubusercontent.com/wonderingStars/foxsdr-plugins/master/screenshots/signal-identifier/2.png",
+          "sha256": "7f9de1bc27879b149c5c48ff7b9dc479b9da7279cc86d6814c40294723fdaf1a",
+          "sizeBytes": 587801,
+          "width": 1040,
+          "height": 650,
+          "caption": "The decoder output: generated serial-tone preambles identified with their data rates and interleaves."
+        }
+      ],
       "minSupportedVersion": "0.1.0",
       "homepage": "https://github.com/wonderingStars/foxsdr-plugins",
       "platforms": [
@@ -2799,7 +2944,17 @@
       "experimental": true,
       "whatsNew": "0.1.1: Tone is now a drop-down: Pitch, Beeps or Pitch and beeps, instead of a number. 0.1.0: first release. Tested on generated level sequences and a stand-in host only, not on a real hunt.",
       "published": "2026-12-01",
-      "screenshots": [],
+      "screenshots": [
+        {
+          "file": "screenshots/fox-hunt/1.png",
+          "url": "https://raw.githubusercontent.com/wonderingStars/foxsdr-plugins/master/screenshots/fox-hunt/1.png",
+          "sha256": "a7acdd850761b2cbe3ac74d3b87e3371abd03ec48e58fecbf9fd551c0ec9d904",
+          "sizeBytes": 218808,
+          "width": 1040,
+          "height": 650,
+          "caption": "The fox-hunt page reading a generated signal level: the level bar, current reading and peak hold, with tone and offset."
+        }
+      ],
       "minSupportedVersion": "0.1.0",
       "homepage": "https://github.com/wonderingStars/foxsdr-plugins",
       "platforms": [
@@ -2829,7 +2984,26 @@
       "experimental": true,
       "whatsNew": "0.1.2: A preset for the GRAVES carrier, 143.050 MHz (France). 0.1.1: Also writes the RMOB-style monthly text table (MMYYYYrmob.txt), merged across runs. It needs one real RMOB file to confirm the layout; tested on generated signals only, not on real meteor echoes.",
       "published": "2026-12-01",
-      "screenshots": [],
+      "screenshots": [
+        {
+          "file": "screenshots/meteor-ping/1.png",
+          "url": "https://raw.githubusercontent.com/wonderingStars/foxsdr-plugins/master/screenshots/meteor-ping/1.png",
+          "sha256": "677660ffd4b8516cf70ca04411580cef628f89f82c72dd330619a9ecdfa8c5b3",
+          "sizeBytes": 232417,
+          "width": 1040,
+          "height": 650,
+          "caption": "The meteor-ping page counting pings from a generated 143.050 MHz carrier: this hour, the last ping and its day table."
+        },
+        {
+          "file": "screenshots/meteor-ping/2.png",
+          "url": "https://raw.githubusercontent.com/wonderingStars/foxsdr-plugins/master/screenshots/meteor-ping/2.png",
+          "sha256": "665e80f20ecd6fcb199573089c860558f7d720d973139efbb90936efc7c3558e",
+          "sizeBytes": 302733,
+          "width": 1040,
+          "height": 650,
+          "caption": "The decoder output: each generated ping with its length, offset and level, labelled head or trail."
+        }
+      ],
       "minSupportedVersion": "0.1.0",
       "homepage": "https://github.com/wonderingStars/foxsdr-plugins",
       "platforms": [
@@ -2859,7 +3033,26 @@
       "experimental": true,
       "whatsNew": "0.2.1: Plot and Trace are drop-down lists; saved settings read as before. 0.2.0: Reads a NanoVNA shell capture saved to a file and draws it like any other sweep. There is no serial connection to an instrument, and no real NanoVNA was tried.",
       "published": "2026-12-01",
-      "screenshots": [],
+      "screenshots": [
+        {
+          "file": "screenshots/touchstone-viewer/1.png",
+          "url": "https://raw.githubusercontent.com/wonderingStars/foxsdr-plugins/master/screenshots/touchstone-viewer/1.png",
+          "sha256": "dc845e85c26ff3a7fbc1e79db27b99bf7e39077de3c654b0e36585e8ecd77106",
+          "sizeBytes": 227140,
+          "width": 1040,
+          "height": 650,
+          "caption": "The SWR plot of a generated antenna file: a single dip near 14 MHz against frequency, 50 ohm reference."
+        },
+        {
+          "file": "screenshots/touchstone-viewer/2.png",
+          "url": "https://raw.githubusercontent.com/wonderingStars/foxsdr-plugins/master/screenshots/touchstone-viewer/2.png",
+          "sha256": "94051b320a8ca2b0820e0087bd4f9614d64b7bddef6844aea9e72f4dd2cea18e",
+          "sizeBytes": 223690,
+          "width": 1040,
+          "height": 650,
+          "caption": "The file page: the generated antenna file's frequency range, points, minimum SWR and best return loss."
+        }
+      ],
       "minSupportedVersion": "0.1.0",
       "homepage": "https://github.com/wonderingStars/foxsdr-plugins",
       "platforms": [
@@ -2974,7 +3167,17 @@
       "experimental": true,
       "whatsNew": "0.1.1: a station found exactly on a whole frequency bin (3000.0 Hz from the centre at 48 kS/s, for one) now separates left and right; its start phase was wrong. 0.1.0: first release. Stereo from AM stereo (C-QUAM compatible) stations; tested on generated signals only.",
       "published": "2026-11-13",
-      "screenshots": [],
+      "screenshots": [
+        {
+          "file": "screenshots/cquam-stereo/1.png",
+          "url": "https://raw.githubusercontent.com/wonderingStars/foxsdr-plugins/master/screenshots/cquam-stereo/1.png",
+          "sha256": "eb5050019f156c7d60cbfa1d5209e3073c8756f8c482c61c28b0aeeeafaa23db",
+          "sizeBytes": 257049,
+          "width": 1040,
+          "height": 650,
+          "caption": "The decoder output: a generated C-QUAM AM stereo carrier locked, a difference signal present, stereo."
+        }
+      ],
       "minSupportedVersion": "0.1.0",
       "homepage": "https://github.com/wonderingStars/foxsdr-plugins",
       "platforms": [
@@ -3034,7 +3237,17 @@
       "experimental": true,
       "whatsNew": "0.1.2: The decoder text now says where unencrypted P25 voice is heard: DMR Monitor, P25 voice decoding. 0.1.1: One spike in the demodulated audio no longer stops every later symbol from being read. 0.1.0: first release. Reads P25 Phase 1 control-channel grants; following is off by default; tested on generated signals only.",
       "published": "2026-11-30",
-      "screenshots": [],
+      "screenshots": [
+        {
+          "file": "screenshots/p25-trunk/1.png",
+          "url": "https://raw.githubusercontent.com/wonderingStars/foxsdr-plugins/master/screenshots/p25-trunk/1.png",
+          "sha256": "b0a860d2079bd9836b9f8080e795101ad9ffff448a0cb26d52dc758d5ed0458a",
+          "sizeBytes": 375199,
+          "width": 1040,
+          "height": 650,
+          "caption": "The decoder output: a generated P25 control channel with talkgroups assigned to channels, emergency and encrypted marks."
+        }
+      ],
       "legalNotice": "This plugin reads the control channel of P25 radio systems and can follow talkgroups you list. It does not decode voice and does not decrypt anything - an encrypted call is reported as encrypted and is never followed. In the United Kingdom it is an offence under section 48 of the Wireless Telegraphy Act 2006 to intercept a message you are not authorised to receive, or to disclose it, and comparable restrictions apply in many other jurisdictions. Install it only if you accept that you alone are responsible for how you use it.",
       "minSupportedVersion": "0.1.0",
       "homepage": "https://github.com/wonderingStars/foxsdr-plugins",
@@ -3095,7 +3308,26 @@
       "experimental": true,
       "whatsNew": "0.2.0: the GPS receiver log of the vehicle read as data: position fix (latitude, longitude, height), PDOP, satellites, GPS time, tracking and carrier-to-noise. Generated signals only.",
       "published": "2026-11-13",
-      "screenshots": [],
+      "screenshots": [
+        {
+          "file": "screenshots/falcon9-legacy/1.png",
+          "url": "https://raw.githubusercontent.com/wonderingStars/foxsdr-plugins/master/screenshots/falcon9-legacy/1.png",
+          "sha256": "1c7cb446fb4dac9e3fc56c5acfca4d88db68043b55d58d5a15b3713164494d3c",
+          "sizeBytes": 251500,
+          "width": 1040,
+          "height": 650,
+          "caption": "The Falcon 9 legacy page decoding a generated telemetry signal: link status and the Reed-Solomon and sync counts."
+        },
+        {
+          "file": "screenshots/falcon9-legacy/2.png",
+          "url": "https://raw.githubusercontent.com/wonderingStars/foxsdr-plugins/master/screenshots/falcon9-legacy/2.png",
+          "sha256": "553a4e370df513582a31576567d27d6a9fe43c0bf148605fc597b34b98c41a88",
+          "sizeBytes": 463668,
+          "width": 1040,
+          "height": 650,
+          "caption": "The decoder output: generated debug-log text and GPS lines from legacy telemetry frames."
+        }
+      ],
       "legalNotice": "This plugin decodes recordings of the unencrypted Falcon 9 downlink as it was before April 2021. It holds no key, does not attempt to decrypt anything and transmits nothing. Receiving signals that are not meant for you can be an offence under the law where you live; install it only if you accept that you alone are responsible for how you use it.",
       "minSupportedVersion": "0.1.0",
       "homepage": "https://github.com/wonderingStars/foxsdr-plugins",
@@ -3156,7 +3388,17 @@
       "experimental": false,
       "whatsNew": "1.0.2: Radar Sweep is now in the public catalogue, available to everyone (it was offered only to connections from the United States). The decoder is unchanged. It is your responsibility to check that receiving and using these signals is lawful where you are.",
       "published": "2026-11-13",
-      "screenshots": [],
+      "screenshots": [
+        {
+          "file": "screenshots/radar-sweep/1.png",
+          "url": "https://raw.githubusercontent.com/wonderingStars/foxsdr-plugins/master/screenshots/radar-sweep/1.png",
+          "sha256": "79a06f79872212e193046138599f17cc2d7c064c68dbdd8c65df674a7222a451",
+          "sizeBytes": 230009,
+          "width": 1040,
+          "height": 650,
+          "caption": "The radar page counting generated Mode A/C replies and ADS-B references: replies, dwells and solver figures."
+        }
+      ],
       "legalNotice": "Radar Sweep listens to the replies that aircraft transponders send to secondary surveillance radars (Mode A/C) and to ADS-B, and works out where those radars are. Whether you may receive and use these signals is a matter of the law where you are, and the law differs from country to country: in the United Kingdom, for example, it is an offence under section 48 of the Wireless Telegraphy Act 2006 to intercept a message you are not authorised to receive or to disclose its contents. It is your responsibility to check that receiving and using these signals is lawful where you are before you run this plugin. It is available to everyone, and is distributed separately from the application, so that installing it is your informed decision.",
       "minSupportedVersion": "1.0.0",
       "homepage": "https://github.com/wonderingStars/foxsdr-plugins",
