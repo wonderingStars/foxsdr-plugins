@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generated": "2026-12-08T18:46:44Z",
+  "generated": "2026-12-08T23:39:41Z",
   "note": "Plugin catalogue for FoxSDR. The application fetches ONLY this file until you explicitly install something. Every download is verified against the sha256 recorded here before it is placed in the plugins directory.",
   "plugins": [
     {
@@ -3011,17 +3011,17 @@
     {
       "id": "fox-hunt",
       "name": "Fox Hunt Homing Aid",
-      "version": "0.1.1",
+      "version": "0.1.2",
       "author": "FoxSDR project",
       "licence": "Free to use, source not published",
       "abiVersion": 3,
       "capabilities": [],
       "summary": "Turn signal strength into a rising pitch or faster beeps to help you find a hidden transmitter.",
-      "description": "WHAT YOU NEED\nNothing special: any supported radio tuned to the hidden transmitter's channel, and a way to turn the aerial or move about. It shows strength only, not direction. The \"Atten +\" and \"Atten -\" keys also need the \"radio settings\" permission on the plugin's row.\n\nWHAT YOU WILL SEE\nA window with a level bar and a held-peak marker, the reading and the tone in use. You hear a tone mixed into the audio: the stronger the signal, the higher the pitch or the faster the beeping.\n\nHOW TO START\nIt has no preset. Tune the transmitter's channel and press START on its row. \"Tone\" (a drop-down: Pitch, Beeps or Pitch and beeps; Pitch is the default) chooses the sound; tick \"Tone only (mute the program)\" to silence the radio.\n\nDETAILS\n\nEarlier summary: Turns the received signal level into a rising pitch or faster beeps, with a peak-hold bar, to help you find a hidden transmitter.\n\nA homing aid for transmitter hunts. It reads the signal level of the channel you have tuned and turns it into a tone you can hear while you move or turn the aerial: the stronger the signal, the higher the pitch, the faster the beeping, or both. A window shows the level as a bar with a held-peak marker, the reading, the scale and the tone in use.\n\nThe tone is mixed into the audio you are already hearing, after the receiver's own squelch and AGC and before volume and mute, so your volume and mute controls act on it. A setting makes it play the tone only and mute the programme. You choose the scale (bottom and top level), the curve, the lowest and highest pitch, the slowest and fastest beep rate, the tone volume, how quickly the reading rises and falls, and how long the peak is held before it falls back (or latch it until you press Reset peak).\n\nAttenuator offset: type the number of dB of attenuation you have added in front of the receiver and it is added to every reading. Atten + and Atten - keys instead lower or raise the receiver's own gain stage in steps you set, and the reading is corrected for the gain taken off; this needs the 'radio settings' permission on the plugin's row, and without it the window says the request was refused. Stages that are set in steps rather than in dB are never touched.\n\nWHAT IT WILL NOT DO / LIMITS. It does not find a direction - it only tells you how strong the signal is. Levels are dB relative to the receiver's full scale, not calibrated dBm. It writes no file, sends nothing over the network and prints nothing. It has been tested on generated level sequences and against a stand-in host only: it has not been used on a real hunt, and it has not been checked that the receiver's level really falls dB for dB when the gain is lowered, or that the tone keeps sounding while the squelch is closed. The window can only show text and a character bar. The Atten and Reset keys are read only while the window is open.",
+      "description": "WHAT YOU NEED\nNothing special: any supported radio tuned to the hidden transmitter's channel, and a way to turn the aerial or move about. It shows strength only, not direction. The \"Atten +\" and \"Atten -\" keys also need the \"radio settings\" permission on the plugin's row.\n\nWHAT YOU WILL SEE\nA window with a level bar and a held-peak marker, the reading and the tone in use. Once you switch the tone on, you hear it mixed into the audio: the stronger the signal, the higher the pitch or the faster the beeping.\n\nHOW TO START\nIt has no preset. Tune the transmitter's channel, open the plugin's window and click the \"Sound\" row: the tone is off until you do, and your choice is remembered. (If you had stopped the plugin, press START on its row first.) \"Tone\" (a drop-down: Pitch, Beeps or Pitch and beeps; Pitch is the default) chooses the sound; tick \"Tone only (mute the program)\" to silence the radio.\n\nDETAILS\n\nEarlier summary: Turns the received signal level into a rising pitch or faster beeps, with a peak-hold bar, to help you find a hidden transmitter.\n\nA homing aid for transmitter hunts. It reads the signal level of the channel you have tuned and turns it into a tone you can hear while you move or turn the aerial: the stronger the signal, the higher the pitch, the faster the beeping, or both. A window shows the level as a bar with a held-peak marker, the reading, the scale and the tone in use.\n\nThe tone is OFF until you switch it on: open the plugin's window and click the \"Sound\" row (or use its \"Tone on/off\" key). Your choice is remembered, so click it again when you have finished. The level bar works with the tone on or off.\n\nThe tone is mixed into the audio you are already hearing, after the receiver's own squelch and AGC and before volume and mute, so your volume and mute controls act on it. A setting makes it play the tone only and mute the programme. You choose the scale (bottom and top level), the curve, the lowest and highest pitch, the slowest and fastest beep rate, the tone volume, how quickly the reading rises and falls, and how long the peak is held before it falls back (or latch it until you press Reset peak).\n\nAttenuator offset: type the number of dB of attenuation you have added in front of the receiver and it is added to every reading. Atten + and Atten - keys instead lower or raise the receiver's own gain stage in steps you set, and the reading is corrected for the gain taken off; this needs the 'radio settings' permission on the plugin's row, and without it the window says the request was refused. Stages that are set in steps rather than in dB are never touched.\n\nWHAT IT WILL NOT DO / LIMITS. It does not find a direction - it only tells you how strong the signal is. Levels are dB relative to the receiver's full scale, not calibrated dBm. It writes no file, sends nothing over the network and prints nothing. It has been tested on generated level sequences and against a stand-in host only: it has not been used on a real hunt, and it has not been checked that the receiver's level really falls dB for dB when the gain is lowered, or that the tone keeps sounding while the squelch is closed. The window can only show text and a character bar. The Atten, Reset and Tone on/off keys are read only while the window is open.",
       "category": "maps-tools",
       "experimental": true,
-      "whatsNew": "0.1.1: Tone is now a drop-down: Pitch, Beeps or Pitch and beeps, instead of a number. 0.1.0: first release. Tested on generated level sequences and a stand-in host only, not on a real hunt.",
-      "published": "2026-12-01",
+      "whatsNew": "0.1.2: The tone is now off until you switch it on (open the plugin's window and click the Sound row), and your choice is remembered. Before, it sounded whenever the plugin was installed and the receiver was running. 0.1.1: Tone is now a drop-down: Pitch, Beeps or Pitch and beeps, instead of a number. 0.1.0: first release. Tested on generated level sequences and a stand-in host only, not on a real hunt.",
+      "published": "2026-12-08",
       "screenshots": [
         {
           "file": "screenshots/fox-hunt/1.png",
@@ -3039,10 +3039,10 @@
         {
           "os": "windows",
           "arch": "x64",
-          "file": "fox-hunt-0.1.1-abi3-win-x64.dll",
-          "url": "https://raw.githubusercontent.com/wonderingStars/foxsdr-plugins/master/plugins/fox-hunt-0.1.1-abi3-win-x64.dll",
-          "sha256": "0aa5e8cda048baae29db96a4e7dcc266081377fff20a2110993af08e669c0e30",
-          "sizeBytes": 203776
+          "file": "fox-hunt-0.1.2-abi3-win-x64.dll",
+          "url": "https://raw.githubusercontent.com/wonderingStars/foxsdr-plugins/master/plugins/fox-hunt-0.1.2-abi3-win-x64.dll",
+          "sha256": "5db687e522050fb833faf60124bbcf9c882b726f9128cf118d7ec8042e311d9b",
+          "sizeBytes": 205312
         }
       ]
     },
