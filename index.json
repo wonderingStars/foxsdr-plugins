@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generated": "2026-12-08T17:16:17Z",
+  "generated": "2026-12-08T18:46:44Z",
   "note": "Plugin catalogue for FoxSDR. The application fetches ONLY this file until you explicitly install something. Every download is verified against the sha256 recorded here before it is placed in the plugins directory.",
   "plugins": [
     {
@@ -105,7 +105,7 @@
     {
       "id": "wefax-decoder",
       "name": "WEFAX Weather Fax Decoder",
-      "version": "1.2.0",
+      "version": "1.2.1",
       "author": "FoxSDR project",
       "licence": "Free to use, source not published",
       "abiVersion": 3,
@@ -116,8 +116,8 @@
       "description": "WHAT YOU NEED\nAn HF radio and aerial: the ten presets run from 2616.6 to 13880.6 kHz, USB. A chart takes about ten minutes. The presets are already set 1.9 kHz below the published frequency, which this mode needs.\n\nWHAT YOU WILL SEE\nThe chart builds on the picture page, line by line, and a facsimile-recorder panel shows lamps, a line counter and a tuning meter so you can tell within seconds whether the chart is worth waiting for.\n\nHOW TO START\nPress a preset: 'DWD 3853.1 USB' (Hamburg, Germany), 'GYA 4608.1 USB' (Northwood, UK) or 'NMF 4233.1 USB' (US Coast Guard, Boston). If you tune in late, press START NOW on the plugin's module page.\n\nDETAILS\n\nEarlier summary: Receives HF weather charts from the meteorological services.\n\nDraws the weather charts that national meteorological services still broadcast on shortwave for shipping - surface analyses, wind and wave forecasts, ice charts and satellite pictures - line by line as they arrive. A chart takes about ten minutes.\n\nTUNE 1.9 kHz BELOW THE PUBLISHED FREQUENCY, in USB. That is the rule for every radiofax station in the world and it is the one thing that stops a working receiver from decoding anything at all: schedules list the assigned frequency, and the picture lives 1.9 kHz under it. The plugin's presets have the offset already applied for Hamburg/Pinneberg, Northwood and the US Coast Guard station at Boston.\n\nThe station guide opens beside the decoder before a signal is heard. It lists Northwood's and DWD Hamburg's official and USB dial frequencies, and names their station-wide weather products. The products are not assigned to individual frequencies.\n\nNothing has to be set. The transmission's own start tone says which index of cooperation is in use - 576 for the usual charts, 288 for the coarser ones - and the line rate is measured from the phasing signal that follows it, so 60, 90, 120 and 240 lines per minute are all read. The stop tone ends the chart, and the tone itself is trimmed off the bottom of the picture.\n\nHow far the receiver is off tune is measured from the phasing signal and reported in hertz, because a mistuned radiofax produces a picture whose shades are all wrong for no visible reason. It is reported rather than silently corrected.\n\nIt also opens an instrument window drawn as a marine facsimile recorder - phase lamps, illuminated IOC and line-rate selectors, a line counter, a centre-zero tuning meter and a paper slot with the chart feeding out of it - so you can tell within seconds whether the ten-minute chart now arriving will be worth having, with a log of the transmission's events beneath it.\n\nThe recorder has keys of its own. START NOW prints at once, without waiting for a start tone or phasing - for a chart you tuned in to late, or one whose phasing never locks - at a line rate and IOC you set (120 lines per minute and IOC 576 unless you change them). STOP NOW ends the chart where it is. SLANT -10 and +10 ppm straighten a chart that leans: + for edges that run down to the right, - for down to the left, or type the figure into the Slant box. The correction redraws the whole chart, even one already finished, and is kept for the next one, because it comes from the sound card's clock. SET LEFT EDGE, then a click on the picture, moves the chart's margin to where you clicked, which is what a chart started by hand needs. The settings boxes appear in FoxSDR 0.99.43 and later, the keys sit in the recorder's list on FoxSDR 0.99.77 or later, and the click needs 0.99.81 or later.\n\nThe slant is set by eye rather than measured: unlike SSTV and APT, radiofax carries no sync inside the picture, so there is nothing to re-anchor a drifting line clock against. SAVING (1.2.0). Tick Save finished chart (PNG) in the settings and each chart is written, when it ends, as a grey PNG with a new name every time into the folder you set (else a folder under the FoxSDR data folder). It is off by default. The file is the chart as drawn, so the slant and left edge in force at that moment are in it; a chart you re-slant afterwards is not saved again by itself. Saving was proven on generated charts and on four recorded clips run through the decoder, but not inside the FoxSDR window.\n\nWritten clean-room from published format specifications and from the meteorological services' own broadcast schedules.",
       "category": "satellites-weather",
       "experimental": false,
-      "whatsNew": "1.2.0: Save the finished chart as a PNG. The Save finished chart (PNG) box in the settings is off by default; when ticked every chart is written to a new file, with the slant and left edge you had set already applied.",
-      "published": "2026-11-12",
+      "whatsNew": "1.2.1: No change in what it does. Rebuilt so that a fault inside it can be named. 1.2.0: Save the finished chart as a PNG. The Save finished chart (PNG) box in the settings is off by default; when ticked every chart is written to a new file, with the slant and left edge you had set already applied.",
+      "published": "2026-12-08",
       "screenshots": [
         {
           "file": "screenshots/wefax-decoder/1.png",
@@ -144,9 +144,9 @@
         {
           "os": "windows",
           "arch": "x64",
-          "file": "wefax-decoder-1.2.0-abi3-win-x64.dll",
-          "url": "https://raw.githubusercontent.com/wonderingStars/foxsdr-plugins/master/plugins/wefax-decoder-1.2.0-abi3-win-x64.dll",
-          "sha256": "f7c4687e7e2faadcd4a84eaef5ef1299a0f537f7ae238958fbc1b842bd60be03",
+          "file": "wefax-decoder-1.2.1-abi3-win-x64.dll",
+          "url": "https://raw.githubusercontent.com/wonderingStars/foxsdr-plugins/master/plugins/wefax-decoder-1.2.1-abi3-win-x64.dll",
+          "sha256": "7845613de5af3ff4e2c0f51f5767112abcaf513873a6262e3e5e728f890769dd",
           "sizeBytes": 285184
         }
       ]
@@ -204,7 +204,7 @@
     {
       "id": "rtty-decoder",
       "name": "RTTY Teleprinter Decoder",
-      "version": "1.3.0",
+      "version": "1.3.1",
       "author": "FoxSDR project",
       "licence": "Free to use, source not published",
       "abiVersion": 3,
@@ -215,8 +215,8 @@
       "description": "WHAT YOU NEED\nA radio and aerial that reach shortwave: the presets run from 3.59 to 21.08 MHz, in LSB. The four amateur presets give text only while someone is transmitting; the German weather stations (DDK2, DDH7, DDK9) send around the clock.\n\nWHAT YOU WILL SEE\nThe decoded text goes to the Decoder output page, which does not open by itself: open it with 'Show decoder output'. The tab 'RTTY settings' that a preset opens shows settings and tone levels, not the text.\n\nHOW TO START\nPress the preset 'DWD DDK9 10100.8 kHz (50 Bd 450 Hz)' for an all-day weather station, or an amateur band such as 'RTTY  14.080 MHz (20 m)'. If the tones are not found, press FIND TONES on the plugin's panel.\n\nDETAILS\n\nEarlier summary: Decodes amateur and utility radioteletype on HF, 45.45 to 100 baud.\n\nDecodes RTTY - the radioteletype mode amateurs have used since mechanical teleprinters - and prints the text. The amateur standard of 45.45 baud with a 170 Hz shift is the default, and the settings offer 50, 75 and 100 baud and 425, 450 and 850 Hz shifts for the faster and wider services, 450 Hz being the German weather service's maritime RTTY. The tone pair stays centred as the shift changes, so the 170 Hz default keeps the exact 2125/2295 Hz tones, and a changed setting takes effect on a running decoder at once. The panel shows the mark and space frequencies in use; a stored setting that is no longer valid falls back to the default and says so rather than decoding silently wrong.\n\nWhich way round the two tones are sent is not standardised, and receiving through the wrong sideband inverts them again: four combinations, three of which produce fluent nonsense. Rather than ask you to choose, the decoder tries both and settles on whichever one is framing correctly, so a transmission decodes whether it is sent normal or reverse shift - and the panel names the polarity it settled on. The Reverse switch forces swapped mark and space instead, with no detection delay, for a station known to be sending inverted.\n\nTune on LSB, which is the amateur convention; the presets do that on the RTTY segment of each band, and ask for a channel wide enough to pass the tones. A listed RTTY frequency is the centre of the tone pair, not the dial: in LSB the dial belongs 2.21 kHz above it, in USB 2.21 kHz below, and the panel says so. Three presets tune the German weather service's around-the-clock stations - DDK2 4583.0, DDH7 7646.0 and DDK9 10100.8 kHz - at the right dial. Tuned near one of them, the panel names it, gives the exact dial and says when you are on it, and sets its 50 baud and 450 Hz with one key. The settings boxes appear in FoxSDR 0.99.43 and later, and on FoxSDR 0.99.77 or later the baud, shift and Reverse rows of the plugin's own panel are keys that step the same settings.\n\nBy default the character set is the international (ITA2) alphabet, transcribed from ITU-T Recommendation S.1 and cross-checked against an independent published table, with unshift-on-space applied: after a space the shift reverts to letters, so one lost letters-shift character does not turn the rest of the line into figures.\n\nSince 1.3.0 the tone pair no longer has to sit at the fixed 2210 Hz centre. Press FIND TONES and the decoder listens for about three seconds, picks the pair of tones one shift apart that are both strong (a lone carrier cannot win) and locks to it; or type the audio frequency of the middle of the pair (600 to 3400 Hz) into the Tone pair centre setting. The 2.21 kHz dial rule above is for the default centre; the panel works the dial out from whatever centre is set. AFC, off by default, follows a drifting pair by up to 60 Hz either way. Framing can now be 1, 1.5 or 2 stop bits (a character whose stop bit is not held is dropped and counted on the panel), 5-bit ITA2 or 7- and 8-bit ASCII without parity, with a custom shift of 50 to 1000 Hz, figures held through spaces, and the US-TTY figures set as options. The panel shows two level bars for the mark and space tones. A change to the slicer, which no setting turns off, also changed the default decode: on generated signals the character error rate fell at every level measured, and the stray character in front of each message is gone.\n\nWHAT IT WILL NOT DO / LIMITS: clicking the waterfall to tune is not available because the host offers plugins no such click, and the tone-scope picture is not drawn, only the two bars. FIND TONES and the new framings were proved on generated signals and on five audio recordings (four test patterns and one contest recording), on which it turned noise into text; no recording of the German weather service's own stations was available. The panel was driven through a stand-in host, not seen in a FoxSDR window.",
       "category": "broadcast",
       "experimental": false,
-      "whatsNew": "1.3.0: FIND TONES locates the tone pair for you, so a signal that is not at the old fixed pitch now decodes, and AFC (off by default) can follow drift. It adds 1, 1.5 and 2 stop bits, 7- and 8-bit ASCII and any shift from 50 to 1000 Hz. A slicer fix removes the stray character that used to start a message, and in tests on generated signals the error rate was never worse than 1.2.0's.",
-      "published": "2026-11-12",
+      "whatsNew": "1.3.1: No change in what it does. Rebuilt so that a fault inside it can be named. 1.3.0: FIND TONES locates the tone pair for you, so a signal that is not at the old fixed pitch now decodes, and AFC (off by default) can follow drift. It adds 1, 1.5 and 2 stop bits, 7- and 8-bit ASCII and any shift from 50 to 1000 Hz. A slicer fix removes the stray character that used to start a message, and in tests on generated signals the error rate was never worse than 1.2.0's.",
+      "published": "2026-12-08",
       "screenshots": [
         {
           "file": "screenshots/rtty-decoder/1.png",
@@ -243,9 +243,9 @@
         {
           "os": "windows",
           "arch": "x64",
-          "file": "rtty-decoder-1.3.0-abi3-win-x64.dll",
-          "url": "https://raw.githubusercontent.com/wonderingStars/foxsdr-plugins/master/plugins/rtty-decoder-1.3.0-abi3-win-x64.dll",
-          "sha256": "69a921c53f2f5d469ec221e2327105d27600540d93f255a0785d6836931d7342",
+          "file": "rtty-decoder-1.3.1-abi3-win-x64.dll",
+          "url": "https://raw.githubusercontent.com/wonderingStars/foxsdr-plugins/master/plugins/rtty-decoder-1.3.1-abi3-win-x64.dll",
+          "sha256": "5d9f0c58b335b65b5c20007ed0e10d0c81a5346319a6098b571f08d18dc0c63a",
           "sizeBytes": 210944
         }
       ]
@@ -394,7 +394,7 @@
     {
       "id": "dtmf-decoder",
       "name": "DTMF Decoder",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "author": "FoxSDR project",
       "licence": "Free to use, source not published",
       "abiVersion": 3,
@@ -405,8 +405,8 @@
       "description": "WHAT YOU NEED\nAny audio that carries DTMF tones, as used by repeater controllers, remote-control links and phone patches: tune a station in FM or SSB with the audio passband open to at least 1.7 kHz. No preset or frequency, because DTMF is a method, not a frequency.\n\nWHAT YOU WILL SEE\nNo page. One line per key in Decoder output (time since the decoder started, and the key), and the whole string of keys after two and a half seconds of silence.\n\nHOW TO START\nNo preset: press START on its row, then open Decoder output (it stays asleep until you do). Tick 'Show error, twist, duration' to see how far off each key was.\n\nDETAILS\n\nEarlier summary: Reads touch-tone (DTMF) keys 0-9, *, # and A-D from the audio, with time stamps, and says how far off frequency each key was.\n\nDTMF is the two-tone keypad signalling of telephones, and of radio: repeater controllers, remote-control links, radio-to-phone patches and many club and emergency-service systems still use it. Each key is the sum of one tone from a low group (697, 770, 852, 941 Hz) and one from a high group (1209, 1336, 1477, 1633 Hz). This reads the audio, finds each key and prints one line for it: when it started, counted in seconds of audio since the decoder was started, and which key it was. When the keys stop for two and a half seconds it prints the string of keys it just saw.\n\nIt applies the checks ITU-T Recommendation Q.24 describes for a receiver: exactly one tone from each group, the two tones' level difference (twist) within limits, each tone's frequency within its tolerance, and a tone that lasts long enough - 40 ms keys at full dialling speed are read, a 20 ms burst is not. A key held down is counted once. Tick 'Show error, twist, duration' in its settings to see the measured frequency error of both tones, the twist and the duration on every line.\n\nSpeech and noise do not produce keys in the tests it ships with: no false key in an hour of noise, none in about six minutes of recorded speech, about a dozen per hour in a synthetic speech-like signal that is harsher than real speech. It has no preset frequencies: DTMF is a signalling method, not a frequency, so tune whatever carries it, in FM or SSB, with the audio passband open to at least 1.7 kHz.",
       "category": "meters-paging",
       "experimental": true,
-      "whatsNew": "1.0.0: New. Reads DTMF keys from demodulated audio with the Q.24 frequency, twist and duration checks.",
-      "published": "2026-11-11",
+      "whatsNew": "1.0.1: No change in what it does. Rebuilt so that a fault inside it can be named. 1.0.0: New. Reads DTMF keys from demodulated audio with the Q.24 frequency, twist and duration checks.",
+      "published": "2026-12-08",
       "screenshots": [
         {
           "file": "screenshots/dtmf-decoder/1.png",
@@ -424,9 +424,9 @@
         {
           "os": "windows",
           "arch": "x64",
-          "file": "dtmf-decoder-1.0.0-abi3-win-x64.dll",
-          "url": "https://raw.githubusercontent.com/wonderingStars/foxsdr-plugins/master/plugins/dtmf-decoder-1.0.0-abi3-win-x64.dll",
-          "sha256": "3696b5588ee94665150ecf10e5e8513c550d0a0af2db7b786c233eb52d938f7d",
+          "file": "dtmf-decoder-1.0.1-abi3-win-x64.dll",
+          "url": "https://raw.githubusercontent.com/wonderingStars/foxsdr-plugins/master/plugins/dtmf-decoder-1.0.1-abi3-win-x64.dll",
+          "sha256": "24a898c43c4006288d432220918b128b4ee3f57d7ada18bda1d595858a7bd59f",
           "sizeBytes": 177664
         }
       ]
@@ -834,7 +834,7 @@
     {
       "id": "hrpt-decoder",
       "name": "NOAA HRPT Decoder",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "author": "FoxSDR project",
       "licence": "Free to use, source not published",
       "abiVersion": 3,
@@ -845,8 +845,8 @@
       "description": "WHAT YOU NEED\nA radio that tunes to 1.7 GHz and delivers at least 2.4 MS/s (3.0 preferred), a suitable aerial for that band, and a NOAA satellite overhead that is sending this signal. The author did not check whether any still does. Tested on generated frames only.\n\nWHAT YOU WILL SEE\nFive grey pictures (the AVHRR channels) side by side, building as frames arrive, and a text line per frame. With too slow a radio it refuses to start; before the first picture the page says \"Waiting for the first image...\".\n\nHOW TO START\nChoose the first preset, \"HRPT  NOAA  1698.0 MHz\" (or the 1702.5 or 1707.0 MHz one), and press START while a satellite is overhead. It has no settings.\n\nDETAILS\n\nEarlier summary: Reads the 1.7 GHz HRPT picture signal of NOAA weather satellites from raw I/Q and draws the five AVHRR channel pictures. Receive only.\n\nHRPT is the high-resolution picture signal that NOAA polar weather satellites send at about 1.7 GHz, 665,400 bit/s. This plugin finds the carrier, recovers the bits, finds the frame synchronisation and draws the five AVHRR channels side by side as they arrive, with a line of text per frame. It needs complex samples at 2.4 million samples a second or more (3.0 preferred) from a receiver that tunes that high.\n\nNo calibration, no temperature or telemetry decoding, and no Metop, FengYun or Electro-L. Written from the NOAA KLM Users Guide. It has been tested on generated frames only: no real HRPT signal has been decoded, so treat it as unproven on the air. Whether any NOAA satellite still transmits HRPT has not been checked.",
       "category": "satellites-weather",
       "experimental": true,
-      "whatsNew": "0.1.0: New. NOAA HRPT frame synchronisation and five-channel AVHRR pictures from raw I/Q. Generated frames only.",
-      "published": "2026-11-11",
+      "whatsNew": "0.1.1: No change in what it does. Rebuilt so that a fault inside it can be named. 0.1.0: New. NOAA HRPT frame synchronisation and five-channel AVHRR pictures from raw I/Q. Generated frames only.",
+      "published": "2026-12-08",
       "screenshots": [
         {
           "file": "screenshots/hrpt-decoder/1.png",
@@ -873,10 +873,10 @@
         {
           "os": "windows",
           "arch": "x64",
-          "file": "hrpt-decoder-0.1.0-abi3-win-x64.dll",
-          "url": "https://raw.githubusercontent.com/wonderingStars/foxsdr-plugins/master/plugins/hrpt-decoder-0.1.0-abi3-win-x64.dll",
-          "sha256": "f7c7df88ebe24aa235a469e77a19cf99fe1c6417a6cfa6573c80b257783f86c0",
-          "sizeBytes": 183808
+          "file": "hrpt-decoder-0.1.1-abi3-win-x64.dll",
+          "url": "https://raw.githubusercontent.com/wonderingStars/foxsdr-plugins/master/plugins/hrpt-decoder-0.1.1-abi3-win-x64.dll",
+          "sha256": "7c658be470061a2afca4e92b8061bbc81bd68348c6678d8d4ea4aead57266223",
+          "sizeBytes": 183296
         }
       ]
     },
@@ -924,7 +924,7 @@
     {
       "id": "short-range-frames",
       "name": "Short-Range Frames (EnOcean, Zigbee / 802.15.4, nRF24, Z-Wave)",
-      "version": "0.5.0",
+      "version": "0.5.1",
       "author": "FoxSDR project",
       "licence": "Free to use, source not published",
       "abiVersion": 3,
@@ -935,8 +935,8 @@
       "description": "WHAT YOU NEED\nA radio that matches the protocol: Zigbee and nRF24 are at 2.4 GHz and need a whole multiple of 4 MS/s (8 suggested); Z-Wave is at 869.1 MHz and needs 2 MS/s or more; EnOcean is at 868.3 MHz. Receive only: nothing is transmitted. Tested on generated signals (Z-Wave also on one recording).\n\nWHAT YOU WILL SEE\nOne line per frame: frame type, sequence number, addresses (hidden by default), length and whether the check passed. The content of a frame is never read.\n\nHOW TO START\nPress the preset for the one you want: 'EnOcean ERP1 868.3 MHz', 'Z-Wave EU 869.1 MHz (R1 R2 R3)', one of the four '802.15.4 ch ...' presets (Zigbee) or the three 'nRF24 framing ...' presets. Off a preset, choose it with the setting 'Protocol EnOcean/Zigbee/nRF/ZW' (enocean, zigbee, nrf24 or zwave).\n\nDETAILS\n\nEarlier summary: Shows the frames of four short-range radios from raw I/Q - EnOcean (868.3 MHz), Zigbee / IEEE 802.15.4 (2.4 GHz), nRF24L01 (2.4 GHz) and Z-Wave (868 MHz, ITU-T G.9959) - by their headers and framing only, never the payload.\n\nFour short-range radios in one plugin - EnOcean, Zigbee / IEEE 802.15.4, nRF24L01 and Z-Wave - chosen with the setting \"Protocol\" (label \"Protocol EnOcean/Zigbee/nRF/ZW\", key frames.mode; type enocean, zigbee, nrf24 or zwave). Left blank it follows the tuned band, and where bands overlap the narrowest band wins: 868.7 to 869.9 MHz is Z-Wave, the rest of 860 to 880 MHz is EnOcean, 2.4 GHz is 802.15.4 (up to 2.5 GHz nRF24); EnOcean and Z-Wave share the 868 MHz band and nRF24 shares 2.4 GHz with 802.15.4, so choose explicitly when you are not on a protocol's own preset. The plugin opens on the protocol you used last and you can change it while it runs. Each protocol keeps its own presets and settings. Receive only: nothing is transmitted, written to disk or sent anywhere.\n\nENOCEAN MONITOR: EnOcean ERP1 telegrams at 868.3 MHz (the energy-harvesting switches and sensors): it finds the preamble, undoes the line code, checks the telegram check and prints the telegram type byte and its name (RPS, 1BS, 4BS, VLD), the data bytes as raw values, the sender and the status. Device addresses are hidden by default. Typing an equipment profile such as A5-02-05 adds that profile's name; what a value means is not interpreted.\n\nIEEE 802.15.4 (ZIGBEE, THREAD): the 2.4 GHz channels 11 to 26: frame type, sequence number, PAN and shortened addresses, length and whether the check passed; never the payload. Needs a whole multiple of 4 MS/s (8 suggested).\n\nNRF24L01 FRAMING: Enhanced ShockBurst packets of the nRF24L01 / nRF24L01+ (wireless keyboards, mice and sensors) at 2.4 GHz: channel, air rate, address width, payload length and whether the check passed; never the payload; addresses hidden by default. Needs a whole number of MS/s that is a multiple of 4 or 6 (8 suggested).\n\nZ-WAVE MONITOR: Z-Wave (ITU-T G.9959), the low-power radio of home-automation switches, sensors and locks, on the European 868 MHz carriers (EU R1 9.6 kbit/s, R2 40 kbit/s and R3 100 kbit/s): preamble and start of frame, the frame's own check sequence, then one line per frame with the data rate, the header type (singlecast, multicast, acknowledgement or beam), the sequence number, whether an acknowledgement was asked for, the payload LENGTH and whether the check passed. Network and device numbers are hidden by default (shown as \"network 1\" and \"device 1\", held in memory only; the setting \"Z-Wave: hide network/device IDs\" turns that off). The payload is never read, nothing is decrypted and no key is held. Tune the preset \"Z-Wave EU 869.1 MHz (R1 R2 R3)\" with 2 MS/s or more. Tested on generated signals and on one recording of the owner's own band; the 9.6 kbit/s rate on generated signals only.\n\nLIMITS: tested on generated signals only (Z-Wave also on one recording); no payload of any protocol is ever read.",
       "category": "meters-paging",
       "experimental": true,
-      "whatsNew": "0.5.0: On FoxSDR 0.99.109 and later the Protocol setting is a drop-down list (Automatic by tuned band, EnOcean, Zigbee, nRF24, Z-Wave) instead of a text box; the setting is unchanged and an older FoxSDR still shows the text box. 0.4.1: nRF24 no longer lists phantom links when one device repeats the same frame hundreds of times (a one-byte check passing by chance on a wrong reading of the same frame was heard twice and became a link). 0.4.0: EnOcean Monitor, IEEE 802.15.4 (Zigbee), nRF24L01 Framing and Z-Wave Monitor are now one plugin with a Protocol setting (enocean, zigbee, nrf24 or zwave; blank follows the tuned band) and one frame table; each keeps its own presets and settings. Tested on generated signals only.",
-      "published": "2026-11-13",
+      "whatsNew": "0.5.1: No change in what it does. Rebuilt so that a fault inside it can be named. 0.5.0: On FoxSDR 0.99.109 and later the Protocol setting is a drop-down list (Automatic by tuned band, EnOcean, Zigbee, nRF24, Z-Wave) instead of a text box; the setting is unchanged and an older FoxSDR still shows the text box. 0.4.1: nRF24 no longer lists phantom links when one device repeats the same frame hundreds of times (a one-byte check passing by chance on a wrong reading of the same frame was heard twice and became a link). 0.4.0: EnOcean Monitor, IEEE 802.15.4 (Zigbee), nRF24L01 Framing and Z-Wave Monitor are now one plugin with a Protocol setting (enocean, zigbee, nrf24 or zwave; blank follows the tuned band) and one frame table; each keeps its own presets and settings. Tested on generated signals only.",
+      "published": "2026-12-08",
       "screenshots": [
         {
           "file": "screenshots/short-range-frames/1.png",
@@ -964,9 +964,9 @@
         {
           "os": "windows",
           "arch": "x64",
-          "file": "short-range-frames-0.5.0-abi3-win-x64.dll",
-          "url": "https://raw.githubusercontent.com/wonderingStars/foxsdr-plugins/master/plugins/short-range-frames-0.5.0-abi3-win-x64.dll",
-          "sha256": "a0e0e76859ca5b02fb59e0e586abb925e5f80a12e5097312db108828ea7bdfa9",
+          "file": "short-range-frames-0.5.1-abi3-win-x64.dll",
+          "url": "https://raw.githubusercontent.com/wonderingStars/foxsdr-plugins/master/plugins/short-range-frames-0.5.1-abi3-win-x64.dll",
+          "sha256": "2b57e40c7d4e0fc5540f6207804217c3bb1f9b0eaa2c0d8f4135cebe53778d1a",
           "sizeBytes": 371200
         }
       ]
@@ -1063,7 +1063,7 @@
     {
       "id": "loran-c",
       "name": "Loran-C Receiver",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "author": "FoxSDR project",
       "licence": "Free to use, source not published",
       "abiVersion": 3,
@@ -1074,8 +1074,8 @@
       "description": "WHAT YOU NEED\nA radio that can be centred on 100 kHz and delivers at least 100 kS/s (250 kS/s is preferred). Tested on generated signals only: the plugin's own name says \"generated signals and files only\". Receive only.\n\nWHAT YOU WILL SEE\nLines of text: the chain's group repetition interval and the delays of the secondary stations after the master. If 100 kHz is outside the radio's band it prints \"REFUSED - 100 kHz is not inside the band the radio is tuned to\".\n\nHOW TO START\nIt has no preset and no settings. Tune the radio to 100 kHz, press START on its row, and read the text lines it prints.\n\nDETAILS\n\nEarlier summary: Finds the pulse groups of a Loran-C chain in the 100 kHz band and reports the group repetition interval and the time delays between stations. Receive only.\n\nLoran-C is the 100 kHz pulsed navigation system. This plugin looks for the eight-pulse groups (with the ninth pulse on the master), reads the phase codes, works out the chain's group repetition interval and reports the delays of the secondary stations after the master. It needs the radio centred within the 100 kHz band at 100 kS/s or more.\n\nTested on generated signals only. The phase codes come from a 1992 receiver program and were cross-checked, not from the Coast Guard specification, which was not obtained. Treat it as unproven; receive only, no network.",
       "category": "maps-tools",
       "experimental": true,
-      "whatsNew": "0.1.0: New. Loran-C pulse-group detection with chain and station delays. Generated signals only.",
-      "published": "2026-11-11",
+      "whatsNew": "0.1.1: No change in what it does. Rebuilt so that a fault inside it can be named. 0.1.0: New. Loran-C pulse-group detection with chain and station delays. Generated signals only.",
+      "published": "2026-12-08",
       "screenshots": [
         {
           "file": "screenshots/loran-c/1.png",
@@ -1093,9 +1093,9 @@
         {
           "os": "windows",
           "arch": "x64",
-          "file": "loran-c-0.1.0-abi3-win-x64.dll",
-          "url": "https://raw.githubusercontent.com/wonderingStars/foxsdr-plugins/master/plugins/loran-c-0.1.0-abi3-win-x64.dll",
-          "sha256": "babcd0818692bc559a3b207ed6eb4d354cf85cdd6fd387550b371a99f2d4082d",
+          "file": "loran-c-0.1.1-abi3-win-x64.dll",
+          "url": "https://raw.githubusercontent.com/wonderingStars/foxsdr-plugins/master/plugins/loran-c-0.1.1-abi3-win-x64.dll",
+          "sha256": "d3145e577892c88d2cbc1425da95dfb12d7e415d12f8f73d6c6401a097a472fa",
           "sizeBytes": 181760
         }
       ]
@@ -1207,7 +1207,7 @@
     {
       "id": "openmaptiles-basemap",
       "name": "Map Imagery (OpenStreetMap)",
-      "version": "1.3.1",
+      "version": "1.3.2",
       "author": "FoxSDR project",
       "licence": "Free to use, source not published",
       "abiVersion": 3,
@@ -1218,8 +1218,8 @@
       "description": "WHAT YOU NEED\nAn internet connection to fetch map tiles from tile.openstreetmap.org: each request tells that server your internet address and roughly where the map is looking. Tiles you have seen are kept on disk. Nothing to configure. The satellites map keeps the plain coastline.\n\nWHAT YOU WILL SEE\nThe aircraft, ship and station maps show roads and place names instead of a coastline outline, with the OpenStreetMap credit under the map.\n\nHOW TO START\nNothing to start: it has no page and no preset, and installing it is the whole setup. In the Fitted modules list it is named \"OpenMapTiles basemap\". \"Map source\", \"Dim percent\", \"Show overlay\" and \"Map key\" are optional.\n\nDETAILS\n\nEarlier summary: Draws street-level OpenStreetMap tiles under the aircraft, ship and station maps, not on the satellites map. Works on install.\n\nReplaces the built-in coastline with real street-level map imagery, so aircraft, ships and stations are plotted over roads and place names instead of an outline. The map switches to the projection the tiles are drawn in while this is active, and back again when it is removed. The satellites map is the exception: it keeps the built-in coastline, because the tiles are drawn in a projection that would tear a satellite's ground track apart, and it says so on that page while this plugin is running.\n\nINSTALLING IT IS THE WHOLE OF THE SETUP. It works on first run with nothing to configure, drawing OpenStreetMap tiles. Earlier versions shipped with no server and drew nothing until you wrote a config file; that is no longer the case.\n\nIf you would rather serve your own tiles - for more detail, for volume, or to be independent of somebody else's server - put a one-line openmaptiles.conf next to the plugin giving your server's address, and it uses that instead. Any server that publishes ordinary map tiles will do.\n\nWHAT IT TELLS A SERVER. Every tile it asks tile.openstreetmap.org for tells that server, along with your internet address, roughly where the map is looking. It asks only for the tiles a map is showing, and only while one that draws tiles is on screen. With your own server in openmaptiles.conf, OpenStreetMap is not contacted.\n\nMap data is (c) OpenStreetMap contributors, and that credit is displayed under the map whenever the tiles are on screen - the application will not draw a basemap it cannot credit.\n\nTiles are cached on disk, so an area you have looked at works again without a network, nothing is fetched twice, and only what you are actually looking at is ever requested. The cache is now kept under 2048 MB by default (oldest tiles removed first; the limit and an optional maximum age in days can be changed, and 0 means no limit).\n\nMORE SOURCES, WRITTEN BY YOU. A file named openmaptiles.sources can hold several named sources, and a Map source field in the settings picks one while the program runs. Each source can use {s} subdomains, @2x tiles and an API key read from the FOXSDR_TILE_KEY environment variable or typed in the Map key field - the key is never shown or put in a file name. There are grey and dimming filters, and an overlay (for example a weather layer) with its own opacity. A source or overlay without an attribution line is refused, and every source's credit is shown under the map. Only OpenStreetMap is on by default; since 1.3.0 a presets line in openmaptiles.conf adds named sources (OpenTopoMap, NASA GIBS, CARTO styles) with their credits, and CARTO needs your own API key. For any other provider it is up to you to follow that provider's terms. An offline folder of tiles can be used instead of, or before, the network. The maxzoom setting, which older versions read and ignored, now limits what is asked for.\n\nLIMITS. MBTiles files cannot be read (convert them to a folder of tiles first). The Map source field is a text box, not a list. Looking up the newest weather frame from a provider is not done; you type the time. The new features were tested against stand-in servers and tile folders, and have not been tried in the full application. The satellites map never draws these tiles.",
       "category": "maps-tools",
       "experimental": false,
-      "whatsNew": "1.3.1: Text only; the module behaves as 1.3.0. The catalogue no longer implies tiles on the satellites map (it keeps the coastline) and now says what a tile request tells the OpenStreetMap server. 1.3.0: Adds optional named tile sources (OpenTopoMap, NASA GIBS, CARTO styles and OpenStreetMap) chosen with the \"presets\" line in openmaptiles.conf, off until you add it, a field for your own API key where a source needs one, and a per-source cache age. Their address and credit text have not been tried against the live services.",
-      "published": "2026-11-19",
+      "whatsNew": "1.3.2: No change in what it does. Rebuilt so that a fault inside it can be named. 1.3.1: Text only; the module behaves as 1.3.0. The catalogue no longer implies tiles on the satellites map (it keeps the coastline) and now says what a tile request tells the OpenStreetMap server. 1.3.0: Adds optional named tile sources (OpenTopoMap, NASA GIBS, CARTO styles and OpenStreetMap) chosen with the \"presets\" line in openmaptiles.conf, off until you add it, a field for your own API key where a source needs one, and a per-source cache age. Their address and credit text have not been tried against the live services.",
+      "published": "2026-12-08",
       "screenshots": [],
       "minSupportedVersion": "1.0.0",
       "homepage": "https://github.com/wonderingStars/foxsdr-plugins",
@@ -1227,9 +1227,9 @@
         {
           "os": "windows",
           "arch": "x64",
-          "file": "openmaptiles-basemap-1.3.1-abi3-win-x64.dll",
-          "url": "https://raw.githubusercontent.com/wonderingStars/foxsdr-plugins/master/plugins/openmaptiles-basemap-1.3.1-abi3-win-x64.dll",
-          "sha256": "c6c886688f0b4a6a1eeb209ce9f03b756578b182f2c85c91cd1ddf9184ce6f5f",
+          "file": "openmaptiles-basemap-1.3.2-abi3-win-x64.dll",
+          "url": "https://raw.githubusercontent.com/wonderingStars/foxsdr-plugins/master/plugins/openmaptiles-basemap-1.3.2-abi3-win-x64.dll",
+          "sha256": "7293e908284b5cab68ae75183df6e2e12e87256b0c30df8a74233ba582cb0580",
           "sizeBytes": 374272
         }
       ]
@@ -1277,7 +1277,7 @@
     {
       "id": "workbench",
       "name": "Decoder Workbench",
-      "version": "0.3.0",
+      "version": "0.3.1",
       "author": "FoxSDR project",
       "licence": "Free to use, source not published",
       "abiVersion": 3,
@@ -1288,8 +1288,8 @@
       "description": "WHAT YOU NEED\nA radio that covers the band you pick and runs at 2.4, 1.2 or 0.24 MS/s; a rate such as 2.048 MS/s is refused. The bands are ACARS around 130.7875 MHz, NOAA weather 162.4 MHz, US paging 931.4375 MHz and APRS 144.8 MHz. What it decodes follows where you tune.\n\nWHAT YOU WILL SEE\nA table listing every channel of the band you are on: whether your radio reaches it, the signal on it and how many messages it has carried. The messages themselves go to the Decoder output page, which does not open by itself.\n\nHOW TO START\nPress the preset for the band: 'ACARS  all 6 channels at once', 'NOAA weather  all 7 channels at once', 'POCSAG  all 4 channels at once' or 'APRS  all 2 channels at once'.\n\nDETAILS\n\nEarlier summary: Decodes a whole band at once from one radio - every ACARS, weather, paging or APRS channel, merged into one window.\n\nFour sets of channels sit close enough together that one radio is already sampling all of them: the six ACARS frequencies, the seven NOAA weather channels, the four US paging channels and the two APRS ones. Until now you could only decode one at a time, because those decoders work on demodulated audio and a receiver demodulates one channel at a time - which is what the presets on those plugins are for.\n\nThis plugin takes the raw stream instead, splits every channel out of it, and runs a separate decoder on each. Every message lands in the same window with the frequency it arrived on at the start of the line, so you watch a whole band rather than picking a channel and hoping.\n\nWHAT IT DECODES FOLLOWS WHERE YOU TUNE IT. Point the radio at the weather band and you get all seven NOAA channels; at 931 MHz, four paging channels; at the ACARS band, six aircraft channels; at 144 MHz, both APRS frequencies. There is a preset for each. Its panel lists every channel of whichever band you are on - whether your radio can currently reach it, the signal on it, and how many messages it has carried - so a half-covered band cannot look like a fully covered one.\n\nYOUR OWN CHANNELS (0.3.0). Two settings, both empty by default, add a fifth band of your own: Own list: decoder (ACARS, POCSAG, weather or APRS) and Own list: MHz (up to 12 channels, each a frequency, optionally with a label such as RAMP=129.125, no two within 5 kHz of each other). When your list and a built-in band reach the same number of channels at the current tuning, yours is used. A list that does not parse is named in the decoder output and ignored whole, so a half-read list never puts a receiver on a frequency you did not write. The settings are read once when the plugin starts, so change them and restart the receiver or reopen the plugin; the presets stay the four built-in bands. In a test with generated ACARS frames at 129.125 and 129.375 MHz and the radio centred at 129.25 MHz, the built-in band decoded none of the two frames and the custom list decoded both; no off-air recording at those frequencies was tried.\n\nNeeds a receiver whose rate divides down to something the decoder accepts: 2.4, 1.2 and 0.24 MS/s all work, and the weather channels fit in 0.24 MS/s with room to spare. A rate that cannot (2.048 MS/s, for instance) is refused with a line saying so rather than decoding silently wrong. The demodulators are the same ones the ACARS, POCSAG, weather and APRS plugins use, unchanged; this plugin is the part that lets you run several of each at once.",
       "category": "maps-tools",
       "experimental": false,
-      "whatsNew": "0.3.0: You can now give it your own list of up to 12 channels, with labels, and the decoder to run on them, so a band the built-in tables do not cover can be decoded too. Empty by default, read when the plugin starts. Tried on generated frames only.",
-      "published": "2026-11-12",
+      "whatsNew": "0.3.1: No change in what it does. Rebuilt so that a fault inside it can be named. 0.3.0: You can now give it your own list of up to 12 channels, with labels, and the decoder to run on them, so a band the built-in tables do not cover can be decoded too. Empty by default, read when the plugin starts. Tried on generated frames only.",
+      "published": "2026-12-08",
       "screenshots": [],
       "minSupportedVersion": "0.2.0",
       "homepage": "https://github.com/wonderingStars/foxsdr-plugins",
@@ -1297,9 +1297,9 @@
         {
           "os": "windows",
           "arch": "x64",
-          "file": "workbench-0.3.0-abi3-win-x64.dll",
-          "url": "https://raw.githubusercontent.com/wonderingStars/foxsdr-plugins/master/plugins/workbench-0.3.0-abi3-win-x64.dll",
-          "sha256": "d40b2a3a5c51ba8bc0955be22ce4bd0170c416a99bea31e984004747ae28562c",
+          "file": "workbench-0.3.1-abi3-win-x64.dll",
+          "url": "https://raw.githubusercontent.com/wonderingStars/foxsdr-plugins/master/plugins/workbench-0.3.1-abi3-win-x64.dll",
+          "sha256": "10e4f6d4a8f241c146da0bb8e003d6ef3b2cbb99a19f4d90b1df116686c81121",
           "sizeBytes": 344576
         }
       ]
@@ -1423,7 +1423,7 @@
     {
       "id": "aircraft-info",
       "name": "Aircraft Info (registry lookup)",
-      "version": "1.3.1",
+      "version": "1.3.2",
       "author": "FoxSDR project",
       "licence": "Free to use, source not published",
       "abiVersion": 3,
@@ -1434,8 +1434,8 @@
       "description": "WHAT YOU NEED\nThe ADS-B Aircraft Decoder fitted and running. Needs the internet for aircraft not already stored on your PC or in your own offline file. ADS-B Aircraft Decoder 1.13.0 and later already does this look-up itself, so you need this plugin only with an older ADS-B version.\n\nWHAT YOU WILL SEE\nNo page. Registration, type and operator show in the map tooltip and the flight list for the aircraft the ADS-B decoder is tracking.\n\nHOW TO START\nNothing to press and no preset: fit it next to the ADS-B decoder, then hover an aircraft on the map. Its offline switches are environment variables (FOXSDR_AIRCRAFT_DB, FOXSDR_AIRCRAFT_OFFLINE), not a settings screen.\n\nDETAILS\n\nEarlier summary: Looks up who each aircraft on the map is - registration, type, operator - from foxsdr.com's aircraft database.\n\nADS-B gives each aircraft's 24-bit address and sometimes a callsign; who the aircraft IS lives in registry databases. With this plugin installed, the map tooltip and the flight list show the registration, airframe type and operator for every aircraft the ADS-B decoder is tracking.\n\nSince 1.1.0 it asks foxsdr.com's own aircraft database first - built from the OpenSky Network's aircraft database (Schäfer et al., \"Bringing Up OpenSky\", IPSN 2014; opensky-network.org) - and only asks api.adsbdb.com, a free volunteer-run service, for an aircraft foxsdr.com does not know or when foxsdr.com cannot be reached.\n\nEvery answer is cached on this machine (%LOCALAPPDATA%\\foxsdr\\aircraft), so each airframe is looked up once ever, not once per session, and lookups are spaced out so neither service is hammered. Once an airframe is cached, it is identified offline.\n\nRequires FoxSDR 0.45.0 or later and an internet connection for airframes that are not cached, unless you supply an offline database.\n\nOFFLINE DATABASE (1.2.0). You can point it at a CSV file of your own with the FOXSDR_AIRCRAFT_DB environment variable, or put bulk.csv in the cache folder named above. Columns are found by their header names (address, registration, type, operator, engines, wake and a few alternatives), and an aircraft found in the file is answered from it with no request to anyone. Wake class letters L, M, H and J are shown as Light, Medium, Heavy and Super and added with the engine text to the type, for example 'A319-111 (Medium wake, 2 jet)'. Setting FOXSDR_AIRCRAFT_OFFLINE (or placing an empty file named offline-only in the cache folder) makes no request at all, and an aircraft not found is shown as unknown for the session.\n\nWHAT IT WILL NOT DO / LIMITS: since 1.3.0 a built-in table of 17,139 aircraft (Virtual Radar Server standing data, CC0) is asked after your file and before any web service; it holds only what Virtual Radar users submitted and is not a world database, and no other database file is shipped. The column names your own file needs are our own, not taken from any particular public export, so a file from elsewhere may need its header renamed. The switches are environment variables or a marker file; there is no settings screen for them. It does not look up flight routes, operator logos or aircraft pictures, and it does not decode the three-symbol type description such as L2J. Tried against a stand-in server and test files only.",
       "category": "aircraft",
       "experimental": false,
-      "whatsNew": "1.3.1: No change in what it does. It now shares its lookup code with the ADS-B plugin (1.13.0, which shows aircraft details and photos itself) and tells ADS-B it is running, so the details are looked up and shown once. 1.3.0: Carries a built-in table of 17,139 aircraft (Virtual Radar Server standing data, CC0) that is asked after your own file and before any web service, so those aircraft are identified offline with no request. The table is only what Virtual Radar users submitted, not a world database.",
-      "published": "2026-11-19",
+      "whatsNew": "1.3.2: No change in what it does. Rebuilt so that a fault inside it can be named. 1.3.1: No change in what it does. It now shares its lookup code with the ADS-B plugin (1.13.0, which shows aircraft details and photos itself) and tells ADS-B it is running, so the details are looked up and shown once. 1.3.0: Carries a built-in table of 17,139 aircraft (Virtual Radar Server standing data, CC0) that is asked after your own file and before any web service, so those aircraft are identified offline with no request. The table is only what Virtual Radar users submitted, not a world database.",
+      "published": "2026-12-08",
       "screenshots": [],
       "legalNotice": "This plugin sends the ICAO address of every aircraft your receiver hears to foxsdr.com, and - for aircraft foxsdr.com does not know, or when it cannot be reached - to api.adsbdb.com, a third-party service, to look up its registry details. The set of aircraft you can hear is a coarse indication of where your receiver is located. foxsdr.com keeps no record of which addresses were asked about or by whom, only running totals (see foxsdr.com/privacy.html). The application itself never makes these requests; installing this plugin is what enables them. Do not install it if you do not want those lookups to leave your machine.",
       "minSupportedVersion": "1.0.0",
@@ -1444,9 +1444,9 @@
         {
           "os": "windows",
           "arch": "x64",
-          "file": "aircraft-info-1.3.1-abi3-win-x64.dll",
-          "url": "https://raw.githubusercontent.com/wonderingStars/foxsdr-plugins/master/plugins/aircraft-info-1.3.1-abi3-win-x64.dll",
-          "sha256": "083a9915f9097cceb144e8fd41c4d1bac6211250d02c898e6d436a8459c0b76e",
+          "file": "aircraft-info-1.3.2-abi3-win-x64.dll",
+          "url": "https://raw.githubusercontent.com/wonderingStars/foxsdr-plugins/master/plugins/aircraft-info-1.3.2-abi3-win-x64.dll",
+          "sha256": "423bacfa0bb1d90fd2700e3143376d78fe45fa4cd6290a3513d3331c0b09c26d",
           "sizeBytes": 1316864
         }
       ]
@@ -1578,7 +1578,7 @@
     {
       "id": "hfdl-decoder",
       "name": "HFDL Aircraft Datalink Decoder",
-      "version": "0.2.4",
+      "version": "0.2.5",
       "author": "FoxSDR project",
       "licence": "Free to use, source not published",
       "abiVersion": 3,
@@ -1591,8 +1591,8 @@
       "description": "WHAT YOU NEED\nA radio that hears HF at a ground station's frequency, in upper sideband with a 3 kHz channel, with a good HF aerial. Twelve presets cover ground stations. Experimental: proven on one real recording, at 300 bit/s only. These messages are not addressed to you: see the legal notice further down.\n\nWHAT YOU WILL SEE\nA printer-style panel that prints each message that passes its check, aircraft positions on the map, and text lines for stations, log-ons, messages and positions. The printer stays blank until a message passes; the line \"pre-key tone seen\" means a burst was heard.\n\nHOW TO START\nChoose a preset such as \"HFDL Shannon 8942 kHz\" and press START. Nothing needs switching on; the JSON file, UDP and TCP outputs in its settings are all off.\n\nDETAILS\n\nEarlier summary: HFDL, the HF half of airliners' ACARS: squitters, log-ons, messages and positions, from USB audio.\n\nREAD THIS FIRST. This decoder is EXPERIMENTAL. Since 0.2.4 it reads real HFDL traffic at 300 bit/s (BPSK, rate 1/4): on one real 127 second recording it finds 18 bursts and in them 4 squitters, 17 MPDUs and 27 LPDUs, each unit closed by a CRC-16 that matches, and from them 13 ACARS messages, 5 aircraft positions and 12 log-on exchanges; noise gives nothing. A reference decoder run separately on the same file finds 58 units in about 25 bursts, so this plugin gets most of the bursts. Not read: the altitude, time and frequency lists inside position and frequency messages, and every format other than 300 bit/s (600, 1200 and 1800 bit/s are unchanged guesses that no recording has tested).\n\nHFDL is the HF half of airliners' ACARS: 1800 symbol/s PSK on a 1440 Hz audio carrier in a USB channel, thirteen slots to a 32-second frame. The outline of that physical layer - the symbol rate, the carrier, the pulse, the constellations and data rates, the frame, the 249 ms pre-key tone - is published, and this follows it. What lies below the outline is in ARINC 635 and ICAO Doc 9741, which are paid documents and were not read. The code (rate 1/2, constraint length 7, repeated for 300 bit/s), the scrambler, the interleaver, the CRC and the format words 0 and 4 were measured from the recording and proved by decoding it; the six other format words, the constellation labelling for QPSK and 8PSK, the PDU layouts and the position encoding of the old reconstruction are not used any more. The plugin's self-test has 175 checks; the ones on the real recording are the only ones that do not rest on its own transmitter, and they run only where that recording is present.\n\nWhat it does regardless: it finds each burst by its published pre-key tone, measures the carrier to a fraction of a hertz, and says so - 'pre-key tone seen at 1440.2 Hz, preamble not recognised' - so a user with a real signal learns that the plugin heard it and where its carrier sat. It is published so that anyone who can record a real HFDL channel can help correct it.\n\nIt prints ground-station squitters (which station, which frame), MPDU headers (which direction, which station), log-ons (the aircraft's address), ACARS messages (registration, label, flight, text) and aircraft positions with the flight, one line each, names anything it cannot read by type and length rather than dropping it, refuses any burst with no CRC-checked unit, brings an instrument window drawn as the cockpit message printer, and draws aircraft positions on the map. Positions carry no altitude: that field was not matched.\n\nTune one of the twelve presets (ground stations from the HFDL system table) in USB with no offset, in a 3 kHz channel; the audio decoder needs USB audio at 12 kHz, or the plugin can take raw baseband (8 kS/s to 61.44 MS/s) and pick out up to eight channels itself: those you list, and every preset or learned frequency that falls inside the capture. It has no equaliser, so a real HF channel's multipath will cost it. Written from the published documents and measured from a real recording; no GPL HFDL decoder's source was read.\n\nADDED IN 0.2.x, ON AN UNVERIFIED FOOTING (none of these frame types was in the recording). It reads further frame types (log-on denied, log-off, log-on resume, numbered data and acknowledgements, frequency data, the system table, and ground speed and track after a position), keeps a table of stations and frequencies learned from squitters and an aircraft cache (in memory unless you name files for them), and prints noise and signal statistics for every 32-second frame span. It can pass what it decodes on as JSON lines to a file, to a UDP address (numeric IPv4) or to a TCP port on 127.0.0.1; all three are off until you switch them on. An ACARS block that passes its checks is also searched for CPDLC messages, as the ACARS plugin does.\n\nLIMITS OF THE ADDITIONS: the layouts for these new frame types are reconstructed in the same way as the earlier ones, so none of it has been seen decoding a real signal; the tests use a transmitter built from the same reconstruction. How FoxSDR chooses between this plugin's audio and wideband inputs was not checked, and if it feeds both a burst may be shown twice. No station names or aircraft data are shipped beyond the 16 stations in its table. It does not output SBS, ZeroMQ or Kafka.",
       "category": "aircraft",
       "experimental": true,
-      "whatsNew": "0.2.4: Reads real HFDL traffic at 300 bit/s: MPDU headers, log-ons, ACARS messages and aircraft positions, checked field by field against a reference decoder on one real recording (13 ACARS messages, 5 positions, 12 log-on lines, 48 CRC-checked units; before: nothing). Also finds more bursts: a weak or faded pre-key tone is no longer thrown away.",
-      "published": "2026-11-13",
+      "whatsNew": "0.2.5: No change in what it does. Rebuilt so that a fault inside it can be named. 0.2.4: Reads real HFDL traffic at 300 bit/s: MPDU headers, log-ons, ACARS messages and aircraft positions, checked field by field against a reference decoder on one real recording (13 ACARS messages, 5 positions, 12 log-on lines, 48 CRC-checked units; before: nothing). Also finds more bursts: a weak or faded pre-key tone is no longer thrown away.",
+      "published": "2026-12-08",
       "screenshots": [],
       "legalNotice": "HFDL carries messages between airliners and their airlines and air traffic control - operational and weather messages, engine and fuel data, crew and passenger-related traffic - and aircraft position reports. They are not addressed to you. In the United Kingdom it is an offence under section 48 of the Wireless Telegraphy Act 2006 to intercept a message you are not authorised to receive, or to disclose its contents, and comparable restrictions apply in many other jurisdictions; some permit reception but forbid disclosure or use. This plugin is distributed separately from the application, and is not included in it, so that installing it is your informed decision. You are responsible for ensuring that your use of it is lawful where you are.\n\nSeparately: this plugin is EXPERIMENTAL. It reads 300 bit/s HFDL traffic checked against one recording; other rates and several message types have never been checked against a real transmission. Do not rely on it for any purpose, and in particular do not rely on it for aviation-safety information.",
       "minSupportedVersion": "0.1.0",
@@ -1601,9 +1601,9 @@
         {
           "os": "windows",
           "arch": "x64",
-          "file": "hfdl-decoder-0.2.4-abi3-win-x64.dll",
-          "url": "https://raw.githubusercontent.com/wonderingStars/foxsdr-plugins/master/plugins/hfdl-decoder-0.2.4-abi3-win-x64.dll",
-          "sha256": "51f6119cf500b688955a8b7d8e7e36a8281f3d6c26f018005f5f47237dfa682b",
+          "file": "hfdl-decoder-0.2.5-abi3-win-x64.dll",
+          "url": "https://raw.githubusercontent.com/wonderingStars/foxsdr-plugins/master/plugins/hfdl-decoder-0.2.5-abi3-win-x64.dll",
+          "sha256": "ea565e751230d9c0c1121f625269ba186ba9e0b25a7b3d9907b3e1539c2292ab",
           "sizeBytes": 495616
         }
       ]
@@ -1829,7 +1829,7 @@
     {
       "id": "satellites",
       "name": "Satellites",
-      "version": "1.4.0",
+      "version": "1.4.1",
       "author": "FoxSDR project",
       "licence": "Free to use, source not published",
       "abiVersion": 3,
@@ -1840,8 +1840,8 @@
       "description": "WHAT YOU NEED\nYour own position typed into the text file satellite.cfg (the page names its folder but cuts the path off): until then there is no pass table. Internet access for orbit data (kept for offline use). Retuning the radio needs the 'allow tuning' permission on this plugin's row.\n\nWHAT YOU WILL SEE\nA live map of satellites with their predicted tracks, and a pass table for your place (when each rises, how high, where to look). While idle the left column may say a track source 'failed'; nothing has failed.\n\nHOW TO START\nThere is no preset and no START key. Open the plugin's row (Plugins, then Satellites). Edit the observer line in satellite.cfg (it starts commented out) with your latitude and longitude, then stop and start the plugin.\n\nDETAILS\n\nEarlier summary: Tracks satellites on the map, predicts passes, and Doppler-corrects a downlink.\n\nSatellite tracking built into the receiver: the ISS, amateur birds and weather satellites drawn live on the map with their predicted ground track, a pass table for your own station - when each one rises, how high it gets, where to look - and Doppler correction that keeps the radio on a moving downlink through a pass.\n\nOrbits come from CelesTrak element sets, fetched automatically and cached for offline use. Configuration is one commented text file the plugin writes on first run (the panel names its location): your latitude and longitude, which satellites to track by name or NORAD number, and optionally one satellite's downlink frequency to Doppler-correct. Retuning the radio additionally needs the 'allow tuning' permission on this plugin's row - a plugin cannot grant itself the VFO.\n\nThe orbital model is SGP4, written clean-room from the published Spacetrack/AIAA model papers and verified against the published verification tables to their own printing precision - about seven micrometres.\n\nThe GOES weather satellites are tracked too (1.1.0). They are geostationary, which SGP4 does not propagate, so from 1.1.0 they were placed from their own mean elements (GOES 18 and GOES 19 landed within a tenth of a degree of the slots NOAA publishes for them), and since 1.3.0 they are placed with the SDP4 deep-space model, the mean-element placement being kept only as a fallback. A geostationary bird is drawn as a fixed point and gets a live look-angle row - always in view, with where to point - rather than a pass list, because it never rises or sets. GOES 16, 18 and 19 are in the default configuration.\n\nDDE (1.2.0, Windows only): a line dde SERVICE TOPIC in satellite.cfg makes the plugin serve the satellite with the Doppler line (else the first one tracked) to another Windows program over DDE, once a second: name, NORAD number, azimuth, elevation, range, range rate, downlink and corrected frequency, above or below the horizon. Off unless the line is present; you choose the service and topic names. Tested on this computer only against a test client, not against any other program.\n\nSINCE 1.3.0. The SDP4 deep-space model places orbits of 225 minutes or more, so GPS and Molniya satellites get a pass table like any other (a bird fixed in the sky keeps its look-angle row); it was checked against 128 published state vectors of 20 element sets. Options in satellite.cfg, none of them on until you add the line: a look-ahead of 1 to 10 days; up to four extra observer places, each with its own pass table; a pass alarm, one notice in the host log a set number of minutes before a rise; an iCalendar file passes.ics of the passes (no position of yours is written into it); a polar sky-plot PNG per satellite; a simulated clock, during which Doppler tuning is refused; and your own transmitter list, JSON or CSV. The transmitter list gives pick-and-go downlinks as plate keys and pressable rows, and uplink Doppler as numbers and text only: the plugin never transmits. Passes are marked visible when the satellite is in sunlight and the Sun is below the twilight limit, and the Doppler satellite gets a sunlit-or-in-shadow row.\n\nWHAT IT WILL NOT DO / LIMITS. No transmitter data is shipped and nothing is fetched for it: you supply the file. There is no sky-plot window, only the PNG file and compass points in the pass row, because the host has no widget for it. The new code was tested with a stand-in host and the plugin interface, not in FoxSDR's own window. Since 1.4.0 the transmitter file can be a SatNOGS DB answer you save from db.satnogs.org (CC BY-SA 4.0, credited in the panel); its field names were checked against a real 50-row answer, but the full list of about 5,400 rows was not tried in the plugin.\n\nFoxSDR 0.64.0 draws the predicted ground track dashed, as a prediction should be; on older versions the line simply draws solid.",
       "category": "satellites-weather",
       "experimental": false,
-      "whatsNew": "1.4.0: Reads a SatNOGS DB transmitter list that you save yourself from db.satnogs.org, checked against a real answer of 50 rows, and credits SatNOGS DB (CC BY-SA 4.0) in the panel when the file is one. No transmitter data is shipped with the plugin.",
-      "published": "2026-11-12",
+      "whatsNew": "1.4.1: No change in what it does. Rebuilt so that a fault inside it can be named. 1.4.0: Reads a SatNOGS DB transmitter list that you save yourself from db.satnogs.org, checked against a real answer of 50 rows, and credits SatNOGS DB (CC BY-SA 4.0) in the panel when the file is one. No transmitter data is shipped with the plugin.",
+      "published": "2026-12-08",
       "screenshots": [],
       "minSupportedVersion": "1.0.0",
       "homepage": "https://github.com/wonderingStars/foxsdr-plugins",
@@ -1849,9 +1849,9 @@
         {
           "os": "windows",
           "arch": "x64",
-          "file": "satellites-1.4.0-abi3-win-x64.dll",
-          "url": "https://raw.githubusercontent.com/wonderingStars/foxsdr-plugins/master/plugins/satellites-1.4.0-abi3-win-x64.dll",
-          "sha256": "0429f349f252253c21b5f847fe89a35f208ccf50a7c537b1b44ea80d699ccaaa",
+          "file": "satellites-1.4.1-abi3-win-x64.dll",
+          "url": "https://raw.githubusercontent.com/wonderingStars/foxsdr-plugins/master/plugins/satellites-1.4.1-abi3-win-x64.dll",
+          "sha256": "95eb0f21772b3430892e06290025d81d9bf676b20b452d05790c47587a13880a",
           "sizeBytes": 503808
         }
       ]
@@ -2058,7 +2058,7 @@
     {
       "id": "vdl2-decoder",
       "name": "VDL Mode 2",
-      "version": "0.3.1",
+      "version": "0.3.2",
       "author": "FoxSDR project",
       "licence": "Free to use, source not published",
       "abiVersion": 3,
@@ -2070,8 +2070,8 @@
       "description": "WHAT YOU NEED\nA radio that reaches 136.1 to 136.975 MHz at 1.024 MS/s or more (every preset sets that). Its tuning must be accurate to about 20 ppm: a carrier over 3.5 kHz off decodes nothing. Experimental: tried on one real recording only. Check the legal notice for your country.\n\nWHAT YOU WILL SEE\nA flight-deck style message printer and a map; until the first message the printer face is blank. The text of every frame goes to the Decoder output page, which does not open by itself.\n\nHOW TO START\nPress the preset 'VDL2 CSC 136.975 MHz (worldwide)', or one for your region such as 'VDL2 136.725 MHz (Europe, ARINC)' or 'VDL2 136.700 MHz (N America, ARINC)'. 'VDL2 all 12 channels 136.700-136.975' listens to all twelve channels.\n\nDETAILS\n\nEarlier summary: Decodes the VHF airband digital data link: ACARS messages and ground station announcements, from raw I/Q.\n\nEXPERIMENTAL: IT HAS BEEN TRIED ON ONE REAL RECORDING ONLY (a 47 second capture of one channel, from which it decoded 33 frames, including ACARS messages). It was written from ICAO Annex 10 and the ETSI VDL Mode 2 standards; the first real recording showed four of its readings wrong, which are corrected in this version. Other readings remain unconfirmed and a weak or different signal may decode nothing. Do not rely on it for anything.\n\nVDL Mode 2 is the digital data link airliners use in the VHF airband: 8-phase differential PSK at 10 500 symbols/s in 25 kHz channels, 136.975 MHz worldwide and a handful of regional channels between 136.1 and 136.975 MHz. This decodes it from raw I/Q at any receiver rate from 32 kS/s to 61.44 MS/s: the channel the receiver is tuned to and every channel of 136.700 to 136.975 MHz that falls inside the band, up to twelve at once, each as its own receiver. A rate of 1.024 MS/s or more centred on 136.8375 MHz covers all twelve.\n\nIt prints one line per frame: the frequency, who sent it and to whom (an aircraft's 24-bit ICAO address, a ground station's), and for an ACARS message the registration, label, block, message sequence number, flight and text. The ground stations' XID frames - including the announcement each sends about every two minutes - are decoded and named, with the parameters they carry: the station's own position, nearby airports, the frequencies to try. A message the error-correcting code mended is marked with how many octets it mended. A burst it cannot mend is refused and named, never shown in part; every frame is checked by its 16-bit frame check sequence. Every frame it recognises but does not decode is named with its length rather than dropped.\n\nIt brings an instrument window drawn as the flight-deck message printer, and a track source: the positions an XID frame states, each to a tenth of a degree, about 11 km, never guessed from a message's text.\n\nUnder the frames it now reads the network layer: X.25 packets (every packet type, addresses, facilities, clear causes), reassembled into whole data units, and the CLNP and COTP layers inside them, with the CLNP header checksum checked. An ACARS message in a frame is also looked at for an ARINC 622 wrapper; a CPDLC message in it is spelled out on a 'VDL2  app cpdlc' line, ADS-C reports, MIAM and OHMA messages are decoded, AFN is named, and a wrapper whose check value fails is reported rather than decoded. On the one real recording the X.25 layer reads correctly, but CLNP and COTP decoding has been proven on generated signals only, and the CPDLC decoding on one published example and generated messages (the recording holds no CPDLC message).\n\nOUTPUTS AND LISTS, ALL OFF BY DEFAULT: JSON lines over UDP (numeric IPv4, 127.0.0.1 unless you type another) and to a file with hourly or daily rotation, statsd counters over UDP, a message filter, and ground-station and aircraft name lists read from CSV files you supply (none is shipped). The JSON carries aircraft addresses and the message text, so it is for you, on your machine. These were tried against stand-in listeners only, not a real statsd server or tracking program.\n\nWHAT IT DOES NOT DO: it does not decode ATN-native controller-pilot data link (CPDLC), ADS-C or any other message of the ATN above the transport layer (those carried inside ACARS are decoded) - the ATN ones are handed on whole, named and their length given, because their formats are in paid ICAO documents. The 8 information frames of the real recording look like ATN-compressed packets and are described to the X.25 level only. IDRP is not decoded. It uses hard decisions only, so its sensitivity is that of the standard's basic receiver. It will not decode a carrier more than about 3.5 kHz off frequency, so a receiver that is not calibrated to about 20 ppm may miss everything. It plays no audio. It reassembles X.25 data units, CLNP segments and COTP messages, but an ACARS message sent in several blocks is shown block by block.\n\nWritten clean-room from ICAO Annex 10 Volume III Chapter 6 and ETSI EN 301 841-1 and -2; no VDL Mode 2 decoder was read. Every constant is cited to its document and clause where it is defined.",
       "category": "aircraft",
       "experimental": true,
-      "whatsNew": "0.3.1: The optional ZeroMQ output is no longer offered (its four settings are gone and nothing listens on a ZeroMQ port); the JSON, UDP, file and statsd outputs are unchanged. 0.3.0: Adds an optional ZeroMQ output (a PUB socket that listens on 127.0.0.1, off by default) beside the JSON, UDP, file and statsd outputs, and spells out ADS-C, MIAM and OHMA messages carried in ACARS frames. Both tried on generated signals, stand-in subscribers and published examples only.",
-      "published": "2026-11-16",
+      "whatsNew": "0.3.2: No change in what it does. Rebuilt so that a fault inside it can be named. 0.3.1: The optional ZeroMQ output is no longer offered (its four settings are gone and nothing listens on a ZeroMQ port); the JSON, UDP, file and statsd outputs are unchanged. 0.3.0: Adds an optional ZeroMQ output (a PUB socket that listens on 127.0.0.1, off by default) beside the JSON, UDP, file and statsd outputs, and spells out ADS-C, MIAM and OHMA messages carried in ACARS frames. Both tried on generated signals, stand-in subscribers and published examples only.",
+      "published": "2026-12-08",
       "screenshots": [],
       "legalNotice": "This plugin decodes third-party aircraft data link messages: the text airliners and their ground stations send each other, which can include operational, commercial and sometimes personal information. In the United Kingdom it is an offence under section 48 of the Wireless Telegraphy Act 2006 to intercept a message you are not authorised to receive, or to disclose its contents. Comparable restrictions apply in many other jurisdictions, and some permit reception but prohibit disclosure or use.\n\nThis plugin is distributed separately from the application, and is not included in it, so that installing it is your informed decision. You are responsible for ensuring that your use of it is lawful where you are.\n\nIt is also EXPERIMENTAL and has been tried on one real recording only. It is not a safety tool and must never be relied on for anything to do with the operation of an aircraft.",
       "minSupportedVersion": "0.1.0",
@@ -2080,9 +2080,9 @@
         {
           "os": "windows",
           "arch": "x64",
-          "file": "vdl2-decoder-0.3.1-abi3-win-x64.dll",
-          "url": "https://raw.githubusercontent.com/wonderingStars/foxsdr-plugins/master/plugins/vdl2-decoder-0.3.1-abi3-win-x64.dll",
-          "sha256": "856f7cad8649bbe3ca0cd4bdb6cb85df1fb5b0dccd4801093b3d8a686b94f946",
+          "file": "vdl2-decoder-0.3.2-abi3-win-x64.dll",
+          "url": "https://raw.githubusercontent.com/wonderingStars/foxsdr-plugins/master/plugins/vdl2-decoder-0.3.2-abi3-win-x64.dll",
+          "sha256": "0f623e7668585614ab1527ca883c2b7d57e8d0c03355eca095c6831792264b47",
           "sizeBytes": 450048
         }
       ]
@@ -2244,7 +2244,7 @@
     {
       "id": "solar-system-view",
       "name": "Solar System View",
-      "version": "0.2.1",
+      "version": "0.2.2",
       "author": "FoxSDR project",
       "licence": "Free to use, source not published",
       "abiVersion": 3,
@@ -2255,8 +2255,8 @@
       "description": "WHAT YOU NEED\nInternet access to NASA and NOAA servers for the Sun pictures, solar wind and aurora forecast (the SYSTEM page needs none). The receiver must be running to show the picture; the table works either way. Type your locator for rise and set times.\n\nWHAT YOU WILL SEE\nA picture with four pages (SYSTEM, SUN, CORONA, AURORA) and, beside it, a table with the same numbers, planet distances, rise and set times and the next eclipses.\n\nHOW TO START\nThere is no preset or START. Open the plugin's row (Plugins, then Solar System View) and press NEXT PAGE there to change picture. Type 'Your locator (kept on this PC)' in settings.\n\nDETAILS\n\nEarlier summary: The Sun, planets and Moon drawn from orbital elements, with NASA's latest Sun pictures, the SOHO coronagraph, NASA's CME list, solar-wind readouts and the aurora forecast beside them.\n\nA picture of the solar system that turns by itself, and the space-weather pictures and numbers that go with it. The plugin contacts NASA and NOAA servers by itself, and only for what is on screen: sdo.gsfc.nasa.gov, services.swpc.noaa.gov and ccmc.gsfc.nasa.gov (https, GET only; what each is asked for, how often, and what it learns are listed below and in the plugin's README).\n\nFOUR PAGES, ONE PICTURE. SYSTEM draws the Sun, the eight planets on their orbits and the Moon beside the Earth, dated now, from Keplerian elements (JPL's approximate positions, 1800-2050) with no network at all; it spins slowly and answers the plugin's keys - ROTATE LEFT and RIGHT, TILT, ZOOM IN and OUT - with an option for logarithmic orbit radii so Mercury is not lost in the Sun. SUN shows one of eight pictures from NASA's Solar Dynamics Observatory (six AIA wavelengths, the HMI intensitygram and the magnetogram; NEXT CHANNEL) with how old it is and the solar-wind speed, density, Bz and Kp. CORONA shows the SOHO/LASCO C3 coronagraph and NASA DONKI's list of coronal mass ejections: time, speed, type, and whether DONKI's model has one reaching the Earth. AURORA draws NOAA's OVATION forecast over both poles and marks your locator if you type one into the settings. A table beside the picture carries the same numbers, with each planet's distance from the Earth and its elongation from the Sun.\n\nIt is a picture the plugin draws: plugins receive no mouse clicks, so nothing can be dragged - the keys on the plugin's plate do the turning. When a source stops answering, the last good data is shown with its age. NASA's own 'latest' Sun pictures were three weeks old on the day this was written (their web server had a storage failure); the plugin says when the same picture has been served for three refresh intervals, and the picture's own date label shows when the Sun was imaged.\n\nSKY EVENTS (0.2.0). Two more blocks in the table, worked out on your computer from the same orbital elements with no network request: rise, upper transit and set of the Sun, Moon and the planets from Mercury to Saturn for the next 24 hours from your locator (it says so if no locator is set), and the next sky events - the next three eclipses in 400 days, the next transit of Mercury or Venus, the next New and Full Moon, the next three planet conjunctions closer than 5 degrees and the next opposition of Mars, Jupiter or Saturn. Checked against Horizons, the US Naval Observatory and NASA's eclipse and transit tables: all 16 eclipses of 2022 to 2025 and all 7 transits of 2000 to 2035 found, none missing or extra. Limits: the Moon is good to about two arcminutes and Jupiter and Saturn to minutes, so an eclipse at the very edge of the geometry can be classed on the wrong side and slow planets' conjunction times can be hours out; the eclipse and transit entries are worldwide, not 'visible from here'. Stars, comets and asteroids are not shown.\n\nData: NASA/SDO (courtesy of NASA/SDO and the AIA, EVE, and HMI science teams), NOAA/SWPC, SOHO/LASCO (ESA and NASA), NASA DONKI (experimental research information; NOAA/SWPC is the official source), JPL's approximate planetary positions (Standish and Williams), Paul Schlyter's lunar series, and Natural Earth's coastline. Drawn by FoxSDR; not an official product of NASA or NOAA and not endorsed by either.\n\nExperimental: tested against responses recorded on 2026-10-12 and through a stand-in host, never inside FoxSDR's own window. Needs FoxSDR 0.99.43 or later. The picture is an image-decoder window, which the host may create only while the receiver is running; the table works either way.",
       "category": "maps-tools",
       "experimental": true,
-      "whatsNew": "0.2.1: When online fetching is switched off the message now says so in plain words. 0.2.0: The table now lists rise, transit and set times of the Sun, Moon and planets from your locator, and the next eclipses, Mercury and Venus transits, New and Full Moons, close conjunctions and oppositions. Worked out on your computer with no network; the rise and set block needs the locator setting.",
-      "published": "2026-11-18",
+      "whatsNew": "0.2.2: No change in what it does. Rebuilt so that a fault inside it can be named. 0.2.1: When online fetching is switched off the message now says so in plain words. 0.2.0: The table now lists rise, transit and set times of the Sun, Moon and planets from your locator, and the next eclipses, Mercury and Venus transits, New and Full Moons, close conjunctions and oppositions. Worked out on your computer with no network; the rise and set block needs the locator setting.",
+      "published": "2026-12-08",
       "screenshots": [
         {
           "file": "screenshots/solar-system-view/1.png",
@@ -2275,9 +2275,9 @@
         {
           "os": "windows",
           "arch": "x64",
-          "file": "solar-system-view-0.2.1-abi3-win-x64.dll",
-          "url": "https://raw.githubusercontent.com/wonderingStars/foxsdr-plugins/master/plugins/solar-system-view-0.2.1-abi3-win-x64.dll",
-          "sha256": "d096884916e95a7b873debba27e4fdb94a98ba61cdea177c5c2c0a400758f7c7",
+          "file": "solar-system-view-0.2.2-abi3-win-x64.dll",
+          "url": "https://raw.githubusercontent.com/wonderingStars/foxsdr-plugins/master/plugins/solar-system-view-0.2.2-abi3-win-x64.dll",
+          "sha256": "1bd119e53ea92501fb76fb928c0cd3a0be8127e7d6f119b110bfc40b77b8b86b",
           "sizeBytes": 576512
         }
       ]
@@ -2285,7 +2285,7 @@
     {
       "id": "radio-email",
       "name": "Radio Email (Winlink-compatible)",
-      "version": "0.2.1",
+      "version": "0.2.2",
       "author": "FoxSDR project",
       "licence": "Free to use, source not published",
       "abiVersion": 3,
@@ -2296,8 +2296,8 @@
       "description": "WHAT YOU NEED\nA Winlink account (callsign and password) made first in another Winlink program: this plugin cannot make one. An amateur radio licence or agency authorisation (see the legal notice) and internet access. Messages are not private and the connection is not encrypted.\n\nWHAT YOU WILL SEE\nA mailbox page (inbox, outbox, sent, archive) and the selected message. Experimental: it has never connected to the real Winlink servers. The session log and received messages are in the Decoder output page.\n\nHOW TO START\nThere is no preset or START. Under Plugins open this plugin's row, fill in 'Callsign' and 'Winlink password (write-only)' in settings, then press CONNECT there (the mail page has no CONNECT button). Write mail in the settings (To, Subject, Message text, with \\n for a new line) and press QUEUE MESSAGE.\n\nDETAILS\n\nEarlier summary: Read and send Winlink e-mail over the internet gateway: a mailbox, a compose form and the Winlink protocol; it makes no radio transmission. Not affiliated with ARSFI or the Winlink team.\n\nA Winlink-compatible e-mail client: it reads and sends e-mail through the Winlink INTERNET gateway (the \"Telnet\" session every Winlink client offers), using the same B2F protocol the radio sessions use. It makes NO radio transmission - it has no radio link - and it does not create a Winlink account: use an existing Winlink client once to create yours and get the password. Not affiliated with or endorsed by ARSFI or the Winlink team; \"Winlink Global Radio Email\" is a registered trade mark of the Amateur Radio Safety Foundation, Inc.\n\nNETWORK. It opens one plain, UNENCRYPTED TCP connection to server.winlink.org, port 8772 (both changeable in the settings), only when you press CONNECT, on the schedule you set with Auto-check (off by default; 5 minutes at the shortest), or at the UTC times of day you list in Check at (UTC) (empty by default), and never while its window is closed. The server learns your IP address, your callsign, your locator if you enter one, the software name and version, and everything in the messages you send and receive - messages are not private on Winlink. Your password is never sent: Winlink's secure login sends only a number worked out from the gateway's challenge and your password. The gateway session contacts no other server and nothing is reported anywhere; the only other connections are the peer-to-peer ones described next.\n\nPEER-TO-PEER (0.2.0). CONNECT PEER calls another station directly over plain TCP at the host and port you type (default port 8774, this plugin's own choice, not a Winlink number) and runs the same B2F exchange with it. A peer session has no callsign or password exchange and no secure login, and it never reads or sends your stored password. The plugin can also answer such a call: the Peer listen port setting is 0 (off) by default, and when you set it the plugin listens on 127.0.0.1, this PC only, unless you type another address. There is no login on a peer session, so anyone who can reach an open port can leave mail in your inbox and take what is in your outbox; do not expose it to a network you do not trust.\n\nPASSWORD. The password field is write-only: what you type is stored protected on disk (Windows: DPAPI, for your Windows user. Linux: a file only your user can read, mode 0600 - file permissions, not encryption) and the field is emptied within a tenth of a second. FoxSDR keeps plugin settings in clear text and does not mask what you type, so for that moment it is visible and in the settings store.\n\nWHAT YOU GET. A panel with a mailbox (inbox, outbox, sent, archive), the message you select and its text, thirteen command keys (CONNECT, QUEUE MESSAGE, DELETE DRAFT, next/previous message and page, MARK READ, ARCHIVE MESSAGE, REPLY, REPLY ALL, FORWARD, CONNECT PEER), a compose form in the settings (To, Cc, Subject, Message text, Attachment; the reply and forward keys only fill it in from the selected message, and you still press QUEUE MESSAGE) and, in the Decoder output, the whole session log and every received message in full. Messages and attachments are kept as files under %LOCALAPPDATA%\\foxsdr\\radio-email\\<CALLSIGN> (Linux: $XDG_DATA_HOME/foxsdr/radio-email/<CALLSIGN>). Needs FoxSDR 0.99.43 or later; the attachment path field needs 0.99.74 or later (older versions hide it, so no attachments).\n\nEXPERIMENTAL - IT HAS NEVER TALKED TO THE REAL WINLINK SERVERS. It passes its own tests against a fake gateway and against wl2k-go, another author's Winlink implementation, run as a gateway and as a client on this machine, and agrees with the published protocol documents; whether the real servers accept this client is unverified (src/winlink/README.md lists the steps for a first live check). Peer-to-peer mode was tried only against stand-in peers on this machine (in-memory pipes and 127.0.0.1 sockets); it has not been tried against Winlink Express or any other Winlink program. Not built: position reports, Winlink forms, automatic shrinking of image attachments, and VARA. Written from the public B2F and FBB protocol pages, RFC 1321 and the LZHUF algorithm; no GPL or AGPL Winlink client's code was read.",
       "category": "maps-tools",
       "experimental": true,
-      "whatsNew": "0.2.1: The panel heading and its first line no longer carry a development word ('stage 1'): the heading is now just Radio Email. 0.2.0: Adds archive, reply, reply-all and forward keys, automatic sessions at UTC times of day, and a direct peer-to-peer session with another station over TCP (off by default). Still no radio link, and still not tried against the real Winlink servers or another Winlink program.",
-      "published": "2026-11-18",
+      "whatsNew": "0.2.2: No change in what it does. Rebuilt so that a fault inside it can be named. 0.2.1: The panel heading and its first line no longer carry a development word ('stage 1'): the heading is now just Radio Email. 0.2.0: Adds archive, reply, reply-all and forward keys, automatic sessions at UTC times of day, and a direct peer-to-peer session with another station over TCP (off by default). Still no radio link, and still not tried against the real Winlink servers or another Winlink program.",
+      "published": "2026-12-08",
       "screenshots": [
         {
           "file": "screenshots/radio-email/1.png",
@@ -2316,9 +2316,9 @@
         {
           "os": "windows",
           "arch": "x64",
-          "file": "radio-email-0.2.1-abi3-win-x64.dll",
-          "url": "https://raw.githubusercontent.com/wonderingStars/foxsdr-plugins/master/plugins/radio-email-0.2.1-abi3-win-x64.dll",
-          "sha256": "f7cbb4cc0c9d0454edad2e1008fff35430b09ac6be9b75ecf1a02cf6c893022a",
+          "file": "radio-email-0.2.2-abi3-win-x64.dll",
+          "url": "https://raw.githubusercontent.com/wonderingStars/foxsdr-plugins/master/plugins/radio-email-0.2.2-abi3-win-x64.dll",
+          "sha256": "a4ca416eaf6cb34225443cb173ae9337b45e64f2e809a33d68a63af489b4ae4b",
           "sizeBytes": 685056
         }
       ]
@@ -2471,7 +2471,7 @@
     {
       "id": "wifi-occupancy",
       "name": "Wi-Fi Occupancy",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "author": "FoxSDR project",
       "licence": "Free to use, source not published",
       "abiVersion": 3,
@@ -2482,8 +2482,8 @@
       "description": "WHAT YOU NEED\nA radio that reaches 2.4 GHz at 8 MS/s, and you must retune it by hand across the band, 14 steps: 2403, 2409, 2415 ... 2481 MHz, a tenth of a second or more on each. The plugin cannot step the radio itself. Proven on test signals only.\n\nWHAT YOU WILL SEE\nA text report, not a picture, once every MHz from 2400 to 2483 MHz has been seen: the noise floor and, per channel, how busy it was and its peak and mean level. The preset opens no page: read it in Decoder output.\n\nHOW TO START\nPress the preset 'Wi-Fi occupancy  2403 MHz, 8 MS/s (sweep start)', then retune the radio step by step yourself ('Wi-Fi occupancy  2442 MHz, 8 MS/s (one step)' is another). Tick 'Show every 1 MHz band' for per-MHz lines.\n\nDETAILS\n\nEarlier summary: Shows how busy each Wi-Fi channel (1-13) and each 1 MHz of the 2.4 GHz band is, from raw samples taken while the receiver steps across the band. Energy only: it decodes nothing.\n\nWi-Fi, Bluetooth, Zigbee and microwave ovens all share 2400 to 2483.5 MHz. This measures how much of the time each 1 MHz of that band carries energy, and how strong it is, and summarises it for Wi-Fi channels 1 to 13. It looks at power only: no packet, name, address or network is read, decoded or kept.\n\nIt needs raw I/Q (8 MS/s is a good choice) and a receiver that steps its centre frequency across the band: 2403, 2409, 2415 ... 2481 MHz, staying at least a tenth of a second on each. When every 1 MHz from 2400 to 2483 MHz has been seen it prints one report: the noise floor it found, the level above which a band counts as busy (the floor plus 10 dB, adjustable), and for each channel the duty cycle (the share of short frames - 16 microseconds at 8 MS/s - that were busy), the peak and the mean level in dB below full scale per MHz. Left on one frequency it prints a partial report every five seconds. Tick 'Show every 1 MHz band' in its settings for the per-MHz lines.\n\nLevels are relative to full scale (the receiver's gain is not known to the plugin), so compare channels with each other and with the floor rather than reading them as dBm. The plugin cannot step the receiver by itself: it follows whatever centre frequency the host reports, so the stepping has to come from the host or the operator. It is proven only on test signals made here (a tone calibrates to within 0.2 dB; the duty cycle of generated Wi-Fi-like bursts is read within 4 points); nothing has been received off air.",
       "category": "maps-tools",
       "experimental": true,
-      "whatsNew": "0.1.0: New. Energy-only occupancy of the 2.4 GHz band per 1 MHz and per Wi-Fi channel from stepped I/Q.",
-      "published": "2026-11-11",
+      "whatsNew": "0.1.1: No change in what it does. Rebuilt so that a fault inside it can be named. 0.1.0: New. Energy-only occupancy of the 2.4 GHz band per 1 MHz and per Wi-Fi channel from stepped I/Q.",
+      "published": "2026-12-08",
       "screenshots": [
         {
           "file": "screenshots/wifi-occupancy/1.png",
@@ -2501,9 +2501,9 @@
         {
           "os": "windows",
           "arch": "x64",
-          "file": "wifi-occupancy-0.1.0-abi3-win-x64.dll",
-          "url": "https://raw.githubusercontent.com/wonderingStars/foxsdr-plugins/master/plugins/wifi-occupancy-0.1.0-abi3-win-x64.dll",
-          "sha256": "d8939550bf4c3bb4183dc318bd4cc68f811c5af590057057e5fdbcb1c042110c",
+          "file": "wifi-occupancy-0.1.1-abi3-win-x64.dll",
+          "url": "https://raw.githubusercontent.com/wonderingStars/foxsdr-plugins/master/plugins/wifi-occupancy-0.1.1-abi3-win-x64.dll",
+          "sha256": "77480e895981ae99eba978b33bab1a6459966776ba293cafd90a4aa4baf18d69",
           "sizeBytes": 186880
         }
       ]
@@ -2511,7 +2511,7 @@
     {
       "id": "lte-cell-search",
       "name": "LTE Cell Search",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "author": "FoxSDR project",
       "licence": "Free to use, source not published",
       "abiVersion": 3,
@@ -2522,8 +2522,8 @@
       "description": "WHAT YOU NEED\nA radio source delivering exactly 1.92 MS/s, tuned within about 12 kHz of a carrier centre. Carriers sit every 100 kHz, so step in 100 kHz and stay about a second on each. Nothing that identifies a user or phone is read. Tested on generated signals only.\n\nWHAT YOU WILL SEE\nA text line for each cell found: its identity (0 to 503), normal or extended cyclic prefix, frequency offset and, for a normal-prefix cell, the bandwidth, frame number and number of antenna ports.\n\nHOW TO START\nChoose a preset, the first is \"LTE cell search  796.0 MHz (band 20)\", with the source at exactly 1.92 MS/s, and press START. \"Cell identity only (skip MIB)\" and \"Also report empty searches\" are off.\n\nDETAILS\n\nEarlier summary: Finds LTE cells on a carrier and reads their identity, frame timing, frequency offset and the broadcast bandwidth and frame number, from the centre 1.08 MHz of the signal.\n\nAn LTE base station transmits two synchronisation signals and a broadcast channel in the middle 1.08 MHz of its carrier, whatever its bandwidth. This reads only those. For each cell it finds it prints the physical cell identity (0 to 503, with its group and sector), whether the cyclic prefix is normal or extended, the carrier's frequency offset from where the receiver is tuned, and - for a normal-prefix cell - the master information block: the downlink bandwidth, the PHICH setting, the system frame number and whether the cell uses one, two or four antenna ports.\n\nNothing else is read. There is no control or data channel, no system information block and nothing that identifies a user or a phone; nothing is transmitted and nothing is stored.\n\nIt needs I/Q at exactly 1.92 MS/s, tuned to within about 12 kHz of a carrier centre (carriers sit on a 100 kHz raster, so scan in 100 kHz steps and stay about a second on each). It finds the synchronisation signals down to about -3 dB signal to noise in the 1.08 MHz and reads the broadcast channel from about 0 dB in the test. Those figures are for test signals generated here from the 3GPP specifications; nothing has been received off air. A cell wider than 1.4 MHz is seen through a receiver that must not let the rest of the carrier alias into the 1.92 MS/s window.",
       "category": "broadcast",
       "experimental": true,
-      "whatsNew": "0.1.0: New. LTE cell identity, timing, offset and master information block from 1.92 MS/s I/Q.",
-      "published": "2026-11-11",
+      "whatsNew": "0.1.1: No change in what it does. Rebuilt so that a fault inside it can be named. 0.1.0: New. LTE cell identity, timing, offset and master information block from 1.92 MS/s I/Q.",
+      "published": "2026-12-08",
       "screenshots": [
         {
           "file": "screenshots/lte-cell-search/1.png",
@@ -2541,9 +2541,9 @@
         {
           "os": "windows",
           "arch": "x64",
-          "file": "lte-cell-search-0.1.0-abi3-win-x64.dll",
-          "url": "https://raw.githubusercontent.com/wonderingStars/foxsdr-plugins/master/plugins/lte-cell-search-0.1.0-abi3-win-x64.dll",
-          "sha256": "16334fc69b48829aaf847d03ffdbd028e9f102e980f99077e9b4b9fea8494c7a",
+          "file": "lte-cell-search-0.1.1-abi3-win-x64.dll",
+          "url": "https://raw.githubusercontent.com/wonderingStars/foxsdr-plugins/master/plugins/lte-cell-search-0.1.1-abi3-win-x64.dll",
+          "sha256": "a6f28792f3d44b23a8b0506f0b4f25569e297a231d5b479b6148cf73ff8290b6",
           "sizeBytes": 208896
         }
       ]
@@ -2661,7 +2661,7 @@
     {
       "id": "hfarq-decoder",
       "name": "SITOR-A, ARQ and FEC Telex Decoder",
-      "version": "0.5.1",
+      "version": "0.5.2",
       "author": "FoxSDR project",
       "licence": "Free to use, source not published",
       "abiVersion": 3,
@@ -2672,8 +2672,8 @@
       "description": "WHAT YOU NEED\nA radio that hears HF, in upper sideband, with the two telex tones centred near 1700 Hz and 170 Hz apart (for SITOR-A near 1615 and 1785 Hz). No presets, so you must know the channel. Tried on generated signals only. Receive only.\n\nWHAT YOU WILL SEE\nText lines as the telex arrives. In the ARQ modes a line says when it has locked on and when the signal ends, and a damaged character shows as an asterisk.\n\nHOW TO START\nIt has no preset. Tune the signal in USB and press START on its row. \"Mode 1M2 2M4 3E3 4GT 5TW 6E 7SA\" starts at 0, automatic, which tries ARQ-M2, ARQ-M4, ARQ-E3, ARQ-E and SITOR-A together; set it to 4 for G-TOR or 5 for Twinplex.\n\nDETAILS\n\nEarlier summary: Reads SITOR-A (ARQ) maritime telex and the text of several other HF radio-telex systems: ARQ-M2, ARQ-M4, ARQ-E3, G-TOR, four-frequency Twinplex and ARQ-E (ITA2-P). Receive only.\n\nThis one decoder handles six HF telex systems that are not RTTY or NAVTEX, one at a time, chosen with the Mode number in its settings: 1 = ARQ-M2, 2 = ARQ-M4, 3 = ARQ-E3 (ITU-R F.342 and F.519: characters sent as 3-of-7 codes in repeating cycles), 4 = G-TOR (the Kantronics protocol), 5 = Twinplex (four-frequency diplex, two start-stop ITA2 channels), 6 = ARQ-E (ITA2-P: the character table, odd-count rule and repeat requests, not the five-character cycle; since 0.2.0), 7 = SITOR-A (ARQ) (since 0.3.0). Text is printed as it arrives; in the ARQ modes it says when it has locked on a signal and when the signal ends, and a damaged character is shown as '*'.\n\nIt needs no line polarity or cycle phase set by hand: it tries several tuning offsets and finds the character framing itself. It locks only after a run of consistent characters and refuses to lock while two alignments look equally clean, so noise gives no text. The tone pair centre (1700 Hz), tone shift (170 Hz; 200 Hz for G-TOR, and in Twinplex the spacing of adjacent tones) and baud rate (0 = the mode's default) can be set.\n\nSITOR-A (mode 7, new in 0.3.0; it was the separate SITOR-A (ARQ) Decoder). SITOR-A, also called AMTOR-ARQ, is the error-correcting maritime radiotelex mode: 100 baud FSK with a 170 Hz shift, characters in a 7-unit constant-ratio code, sent three at a time in 210 ms blocks on a 450 ms cycle while the far station answers with 70 ms control signals. In mode 7 it listens to one side of a link. It finds the 450 ms cycle on its own, follows small drift in the tones and the clock, prints the traffic with letter and figure shift, drops blocks it can see are mutilated, and reports the selective call (four or seven signals) that sets a link up. A listener who hears only the sending station cannot see the block numbers, so a block identical to the one before is taken to be an ARQ repeat and dropped; the setting Keep repeated blocks (SITOR-A) keeps such blocks. The first few blocks of a transmission are spent finding the cycle. Only the information blocks are decoded, not the answering control signals. It is built from ITU-R Recommendations M.476 and M.625 and has been tested on generated signals only; no real SITOR-A has been decoded. Tune single sideband so that the two tones sit near 1615 and 1785 Hz in the audio.\n\nPRIVACY AND TEXT. The message text of ARQ-M, ARQ-E3, G-TOR and Twinplex is printed, as the text of SITOR-A (mode 7) and NAVTEX is in this suite. G-TOR connect and disconnect calls are shown as short session tags unless you turn off 'Hide station calls (G-TOR)' (on by default). Nothing is stored or sent, and there is no network.\n\nWHAT IT WILL NOT DO / LIMITS: receive only. It has been tried on generated signals only (offsets, clock error, noise, fading), with the standards' and the G-TOR paper's worked examples as the independent checks; no recording of ARQ-M, ARQ-E3 or G-TOR was available. Real SITOR-B and RTTY recordings were run through it as controls: the ARQ and G-TOR modes found nothing, as they should, and the Twinplex receiver read a real RTTY recording correctly when tuned to its tones, but it also produced a junk line from real SITOR-B audio on one tuning, a limit that is not hidden. The tone pair and shift defaults are not taken from the standards, G-TOR's default shift is a hypothesis, and ARQ-M4's channel numbers are the order in the signal, not the ITU letters. ARQ-E was tried on generated signals only, and it does not follow its five-character cycle or repeat procedure. It does not read CIS-36-50, CROWD36, Coquelet, FEC-A, the 7-unit Twinplex ARQ framing or PACTOR-II and III, because no usable free description exists or the licence is not settled; G-TOR does not combine a damaged frame with its repeat. It takes audio at 8000 samples a second.",
       "category": "broadcast",
       "experimental": true,
-      "whatsNew": "0.5.1: New Mode 0, automatic, is the default: it tries ARQ-M2, ARQ-M4, ARQ-E3, ARQ-E and SITOR-A at the same time, says which one it found and how to choose another; G-TOR and Twinplex are still chosen by hand. 0.4.0: On FoxSDR 0.99.109 and later the Mode is a drop-down list with the seven names instead of a number box; the setting and its numbers are unchanged, and an older FoxSDR still shows the number box, with a hint. 0.3.0: SITOR-A (ARQ) is now mode 7 of this decoder (it was the separate SITOR-A (ARQ) Decoder, which is gone): set Mode to 7; the Keep repeated blocks (SITOR-A) setting is the old one. 0.2.0: Adds mode 6, ARQ-E (ITA2-P): the character table, the odd-count rule and the repeat requests (counted) are read, but not the five-character cycle. Tested on generated signals only.",
-      "published": "2026-11-18",
+      "whatsNew": "0.5.2: No change in what it does. Rebuilt so that a fault inside it can be named. 0.5.1: New Mode 0, automatic, is the default: it tries ARQ-M2, ARQ-M4, ARQ-E3, ARQ-E and SITOR-A at the same time, says which one it found and how to choose another; G-TOR and Twinplex are still chosen by hand. 0.4.0: On FoxSDR 0.99.109 and later the Mode is a drop-down list with the seven names instead of a number box; the setting and its numbers are unchanged, and an older FoxSDR still shows the number box, with a hint. 0.3.0: SITOR-A (ARQ) is now mode 7 of this decoder (it was the separate SITOR-A (ARQ) Decoder, which is gone): set Mode to 7; the Keep repeated blocks (SITOR-A) setting is the old one. 0.2.0: Adds mode 6, ARQ-E (ITA2-P): the character table, the odd-count rule and the repeat requests (counted) are read, but not the five-character cycle. Tested on generated signals only.",
+      "published": "2026-12-08",
       "screenshots": [
         {
           "file": "screenshots/hfarq-decoder/1.png",
@@ -2691,9 +2691,9 @@
         {
           "os": "windows",
           "arch": "x64",
-          "file": "hfarq-decoder-0.5.1-abi3-win-x64.dll",
-          "url": "https://raw.githubusercontent.com/wonderingStars/foxsdr-plugins/master/plugins/hfarq-decoder-0.5.1-abi3-win-x64.dll",
-          "sha256": "ea4eaa5cb57071ce239b79face1d6b21ce8d529d744d7f279323ae686539e0d6",
+          "file": "hfarq-decoder-0.5.2-abi3-win-x64.dll",
+          "url": "https://raw.githubusercontent.com/wonderingStars/foxsdr-plugins/master/plugins/hfarq-decoder-0.5.2-abi3-win-x64.dll",
+          "sha256": "a9ffe0bc856f3348a7bf766284a067b25437ae9ed1fc81e2d2e0682ba390dc4a",
           "sizeBytes": 253952
         }
       ]
@@ -2701,7 +2701,7 @@
     {
       "id": "hf-keyboard-modes",
       "name": "PSK31, Olivia, MFSK16 and DominoEX Decoder",
-      "version": "1.3.0",
+      "version": "1.3.1",
       "author": "FoxSDR project",
       "licence": "Free to use, source not published",
       "abiVersion": 3,
@@ -2712,8 +2712,8 @@
       "description": "WHAT YOU NEED\nA radio that hears the HF amateur bands, in upper (single) sideband, with the signal inside the audio passband. Only PSK31 has presets (80 m to 10 m); the dial figures come from one undated chart, so check your band plan. Receive only.\n\nWHAT YOU WILL SEE\nLines of text, each starting with the audio frequency of the signal it came from, such as \"1500 Hz: CQ CQ DE G4ABC\"; up to six PSK signals at once. For Olivia and MFSK16 a line says when it has locked, which takes about 15 to 18 seconds.\n\nHOW TO START\nChoose a PSK31 preset such as \"PSK31  3.579 MHz USB (80 m)\" and press START. To read another mode, set \"Mode 1PSK 2Olivia 3MFSK16 4DEX\" to 2, 3 or 4. Settings are read when the decoder starts, so stop it and start it again after changing one.\n\nDETAILS\n\nEarlier summary: Reads PSK31 (with PSK63 and PSK125), Olivia, MFSK16 and DominoEX, the amateur HF keyboard-to-keyboard modes, from single-sideband audio, with one Mode setting; every PSK carrier in the passband at once. Receive only.\n\nPSK31 is the narrow, quiet keyboard mode that fills the digital end of the amateur HF bands: 31.25 baud, a signal about 60 Hz wide, carrying typed text in plain Varicode. This listens to the whole audio passband at once, finds every carrier that looks like PSK31 - you can have six on screen - and decodes each one, following it as it drifts. Every line begins with the audio frequency of the signal it came from, so a busy band reads like a conversation: \"1500 Hz: CQ CQ DE G4ABC\".\n\nBPSK31 is the default. Tick 'PSK: QPSK instead of BPSK' in its settings for the error-correcting variant, which needs the right sideband: if QPSK text comes out as nonsense, tick 'PSK QPSK: lower-sideband sense' too. BPSK does not care which sideband you use. A squelch keeps noise from printing: nothing is shown until a carrier is both clean enough and modulated the way PSK31 is, so a plain carrier or a birdie is ignored, and it stops when the signal does. In tests on generated signals the text came through without error to 6 dB below the noise in a 2.5 kHz channel, and with a few percent of errors at 9 dB below.\n\nWhen another station is sending its idle signal, a line says how clean its transmitter is: the IMD, the third-order distortion against the two tones of the idle, in dB - the figure operators quote when they tell each other 'your signal is splattering'. The presets tune the USB dial frequencies of the PSK31 calling segments from 80 m to 10 m, with the carrier near 1150 Hz of audio; the figures come from one amateur frequency chart that is not dated, so check them against your own band plan. Receive only. Settings are read when the decoder starts.\n\nPSK63 and PSK125 are the same signal at two and four times the speed (62.5 and 125 baud, about 125 and 250 Hz wide). Set 'PSK rate 31 63 125 (0 = all)' to 63 or 125, or to 0 to listen for all three rates at once (each prints under its own name, and a signal is only ever read at its own rate). The faster rates need about 3 dB and 6 dB more signal in the same noise. They have been tested on generated signals only, and no PSK63 or PSK125 was heard off the air; the presets are PSK31 frequencies.\n\nMODE SETTING. The setting \"Mode 1PSK 2Olivia 3MFSK16 4DEX\" chooses what the decoder reads, one at a time: 1 = PSK31 / PSK63 / PSK125 (the default), 2 = Olivia, 3 = MFSK16, 4 = DominoEX. It is read when the decoder starts, and FoxSDR remembers it. The old settings of the four former plugins keep their meaning (the PSK ones now start with \"PSK\", the Olivia one with \"Olivia\", DominoEX keeps \"DominoEX 4 5 8 11 16 22\"). All four read single-sideband audio at 8000 samples a second. Every one of them was tested on generated signals only.\n\nOLIVIA AND MFSK16 (modes 2 and 3). Reads two amateur keyboard modes from demodulated single-sideband audio: Olivia with 32 tones at 125, 250, 500, 1000 or 2000 Hz bandwidth, and MFSK16 (16 tones at 15.625 baud, with error correction). You choose the mode and, for Olivia, the bandwidth in the settings (Mode 2 = Olivia, 3 = MFSK16; Olivia bandwidth defaults to 1000 Hz, and any other value falls back to it). The decoder finds the signal inside the audio by itself and prints the text, a line when it has locked, and \"signal lost\" when the signal goes. A lock takes a while: about 15 seconds of signal for Olivia at 1000 Hz and about 18 seconds for MFSK16, longer for the narrower Olivia bandwidths.\n\nThe public descriptions of both modes leave some details open, such as bit order, Gray-code direction, tone order and one interleaver. The receiver does not guess one answer: it tries every reading (up to 64 for Olivia, 16 for MFSK16) and accepts one only when several blocks in a row give clean, text-like output. Pure noise, a steady carrier and tones with no code behind them gave no text in the tests.\n\nWHAT IT WILL NOT DO / LIMITS. Tested on generated signals from the author's own transmitter only: no real Olivia or MFSK16 recording was available, so whether any of the tried readings matches what real stations send is unverified. On generated white noise it copied at least half the text down to about -14 dB signal-to-noise in 2.5 kHz (Olivia 32/1000 and MFSK16); that says nothing about real on-air performance, and below that level it simply does not lock. Contestia, Olivia with other tone counts, MFSK8/32/64 and MFSK's secondary channel are not decoded. Receive only; it writes no files, opens no network connection and changes no setting.\n\nDOMINOEX (mode 4). DominoEX is an amateur keyboard mode by Murray Greenman ZL1BPU. It sends 18 tones, but the data is not in which tone is sent: it is in how far the tone moved from the one before (incremental frequency keying, with a fixed offset so a tone never repeats). That makes it very tolerant of tuning error and drift, so the decoder finds the tone group itself anywhere in the audio passband. Text uses a nibble varicode in which common letters take one or two tones; when the sender is idle it sends a second, 'secondary' text (often a callsign), which this decoder prints on separate lines marked [idle text].\n\nChoose the sub-mode in the settings (DominoEX 11 is the usual one; 4, 5 and 8 are slower and more robust, 16 and 22 faster). The decoder shows when it has locked on, the text, and when the signal is gone. In the tests, which use generated signals, it reads DominoEX 11 without errors down to a signal 6 dB below the noise in 3 kHz, and DominoEX 4 down to 10 dB below; pure noise and a steady carrier give no text. DominoEX with error correction, THOR and the two fastest modes are not decoded, and it has not been checked against a real DominoEX transmission. Tune single sideband and keep all 18 tones, about 200 Hz at DominoEX 11, inside the audio passband.",
       "category": "broadcast",
       "experimental": true,
-      "whatsNew": "1.3.0: On FoxSDR 0.99.109 and later the Mode, the PSK rate and the DominoEX sub-mode are drop-down lists with names instead of number boxes; the settings and their numbers are unchanged, and an older FoxSDR still shows the number boxes, with a hint. 1.2.0: New plugin: PSK31 Decoder (1.1.0), Olivia and MFSK16 Decoder and DominoEX Decoder are now modes of one decoder. Set Mode to 1 PSK31 / PSK63 / PSK125, 2 Olivia, 3 MFSK16 or 4 DominoEX; the old settings keep their names. DominoEX now runs at 8 kHz audio like the others. Generated signals only; no PSK63, PSK125, Olivia, MFSK16 or DominoEX has been heard off the air.",
-      "published": "2026-11-13",
+      "whatsNew": "1.3.1: No change in what it does. Rebuilt so that a fault inside it can be named. 1.3.0: On FoxSDR 0.99.109 and later the Mode, the PSK rate and the DominoEX sub-mode are drop-down lists with names instead of number boxes; the settings and their numbers are unchanged, and an older FoxSDR still shows the number boxes, with a hint. 1.2.0: New plugin: PSK31 Decoder (1.1.0), Olivia and MFSK16 Decoder and DominoEX Decoder are now modes of one decoder. Set Mode to 1 PSK31 / PSK63 / PSK125, 2 Olivia, 3 MFSK16 or 4 DominoEX; the old settings keep their names. DominoEX now runs at 8 kHz audio like the others. Generated signals only; no PSK63, PSK125, Olivia, MFSK16 or DominoEX has been heard off the air.",
+      "published": "2026-12-08",
       "screenshots": [],
       "minSupportedVersion": "1.2.0",
       "homepage": "https://github.com/wonderingStars/foxsdr-plugins",
@@ -2721,9 +2721,9 @@
         {
           "os": "windows",
           "arch": "x64",
-          "file": "hf-keyboard-modes-1.3.0-abi3-win-x64.dll",
-          "url": "https://raw.githubusercontent.com/wonderingStars/foxsdr-plugins/master/plugins/hf-keyboard-modes-1.3.0-abi3-win-x64.dll",
-          "sha256": "09948e7388d7b317fc6bfa9b001adf28ea4659d4dae3268516170cc0de398bab",
+          "file": "hf-keyboard-modes-1.3.1-abi3-win-x64.dll",
+          "url": "https://raw.githubusercontent.com/wonderingStars/foxsdr-plugins/master/plugins/hf-keyboard-modes-1.3.1-abi3-win-x64.dll",
+          "sha256": "5b3c6e5decaf4f9146a5dbac17a4146d315ea93218a21faeef97e2c60be9b934",
           "sizeBytes": 300544
         }
       ]
@@ -2772,7 +2772,7 @@
     {
       "id": "fmsfsk-decoder",
       "name": "FSK Status Telegrams: FMS and End-of-Train",
-      "version": "0.2.1",
+      "version": "0.2.2",
       "author": "FoxSDR project",
       "licence": "Free to use, source not published",
       "abiVersion": 3,
@@ -2783,8 +2783,8 @@
       "description": "WHAT YOU NEED\nA radio tuned in narrow FM (NFM) to a channel where these bursts are sent. No channel presets are built in, so you must know the channel yourself. The plugin takes 12 kHz FM audio. Receiving these transmissions is restricted in some countries.\n\nWHAT YOU WILL SEE\nText lines for each message that passes its check: status, direction, stage and short information. Vehicle addresses are hidden by default and show as a tag such as \"veh #1\".\n\nHOW TO START\nIt has no preset. Tune the channel in NFM and press START on its row. \"Hide vehicle addresses\" is on; leave it. For end-of-train bursts to be checked, type your own \"EOT BCH generator\" (19 binary digits); without it a burst shows only if two copies agree.\n\nDETAILS\n\nEarlier summary: Reads German FMS status telegrams and, experimentally, North American End-of-Train telemetry bursts from FM audio; unit addresses hidden by default, receive only.\n\nThe Funkmeldesystem (FMS) is the short status burst that German emergency-service radios send inside the audio of an ordinary FM voice channel: 1200 and 1800 Hz subcarrier tones at 1200 bit/s with a 7-bit check. This plugin reads those telegrams from demodulated FM audio (it asks the host for 12 kHz audio; the FM demodulator does the radio part) and prints the status, direction, stage and short information for each telegram that passes the check.\n\nEND-OF-TRAIN (EOT), EXPERIMENTAL (new in 0.2.0). The North American End-of-Train telemetry burst from the last car to the locomotive is also two-tone FSK at 1200 bit/s on FM audio, so the plugin now listens for it too, at the same time as for FMS, from the same 12 kHz audio. The burst layout (two identical 144-bit blocks, an 11-bit Barker frame sync, a 17-bit unit address, chaining, battery, message type, rear brake-pipe pressure, valve, motion and marker-light fields) is taken from expired US patents. What no free source gives is not guessed: the BCH generator polynomial of the check code is typed by you in the setting \"EOT BCH generator\" (19 binary digits, from the AAR standard you hold); without it a burst is shown only when two copies 0.12 s apart are identical, and says \"BCH not checked\". The tone pair (1200/1800 or 1200/2200 Hz, the better fit is shown), the bit order, the message-type and battery codes and the pressure scale are unconfirmed, so raw numbers are shown without a unit. The unit address is hidden by default like the FMS address (unit #n, memory only). Head-to-rear (HOT) bursts are not decoded. Tested on generated signals only; nothing off air.\n\nPRIVACY. A telegram carries vehicle identifiers of emergency services. By default each line shows only a session tag such as veh #1, and the real address is kept in memory only. The setting Hide vehicle addresses (which also hides the End-of-Train unit address) is on by default; turning it off shows the address in the text, and with the web mirror on those lines can then leave the machine. Nothing is written to disk. Receive only and no network. The plugin prints a first line that you are responsible for receiving only what the law where you live allows; in some countries receiving these transmissions is restricted.\n\nWHAT IT WILL NOT DO / LIMITS. Tested on generated signals only: no real FMS recording was available. Two details are not written out in the published text (the exact Barker-7 sync pattern and the order of the check bits), so the plugin uses the usual reading, and a real transmitter could differ, in which case real telegrams would fail the check. Built from the 1999 Technische Richtlinie; no channel presets are included.",
       "category": "meters-paging",
       "experimental": true,
-      "whatsNew": "0.2.1: Decodes with the carrier off the dial by a kilohertz or more (before, about 250 Hz low or 600 Hz high was enough to lose every telegram). 0.2.0: End-of-Train mode (experimental: layout from expired patents, BCH generator typed by the user, generated signals only).",
-      "published": "2026-11-18",
+      "whatsNew": "0.2.2: No change in what it does. Rebuilt so that a fault inside it can be named. 0.2.1: Decodes with the carrier off the dial by a kilohertz or more (before, about 250 Hz low or 600 Hz high was enough to lose every telegram). 0.2.0: End-of-Train mode (experimental: layout from expired patents, BCH generator typed by the user, generated signals only).",
+      "published": "2026-12-08",
       "screenshots": [
         {
           "file": "screenshots/fmsfsk-decoder/1.png",
@@ -2802,9 +2802,9 @@
         {
           "os": "windows",
           "arch": "x64",
-          "file": "fmsfsk-decoder-0.2.1-abi3-win-x64.dll",
-          "url": "https://raw.githubusercontent.com/wonderingStars/foxsdr-plugins/master/plugins/fmsfsk-decoder-0.2.1-abi3-win-x64.dll",
-          "sha256": "c3c1fcc370dfda81f583b5f15484a1ac5e19dc10eca216a737cf52b846911e82",
+          "file": "fmsfsk-decoder-0.2.2-abi3-win-x64.dll",
+          "url": "https://raw.githubusercontent.com/wonderingStars/foxsdr-plugins/master/plugins/fmsfsk-decoder-0.2.2-abi3-win-x64.dll",
+          "sha256": "4267365a49e7f898e388dbffa0583d9931be1d83ebb305e194043461c1e9370b",
           "sizeBytes": 173056
         }
       ]
@@ -2852,7 +2852,7 @@
     {
       "id": "gsc-decoder",
       "name": "GSC Golay Pager Decoder",
-      "version": "0.2.0",
+      "version": "0.2.1",
       "author": "FoxSDR project",
       "licence": "Free to use, source not published",
       "abiVersion": 3,
@@ -2863,8 +2863,8 @@
       "description": "WHAT YOU NEED\nA radio tuned in narrow FM to a GSC paging channel. You must know a local channel yourself: GSC channels are allocated locally and there are no presets. Intercepting pages you are not meant to receive is an offence in many places: see the legal notice further down.\n\nWHAT YOU WILL SEE\nOne text line per block, such as \"GSC block w1=2D1B0F w2=4E6A55 corrected=0+1 code=A\": code words in hexadecimal and how many bits were repaired. No pager numbers and no messages are shown.\n\nHOW TO START\nIt has no preset. Tune the channel in NFM and press START on its row. \"Strict (fix at most 2 bits)\" and \"Show raw received words\" are both off; \"Known words (read at start)\" is for experts.\n\nDETAILS\n\nEarlier summary: Finds Golay Sequential Code (GSC) paging preambles and two-word blocks in NFM audio and shows their error-corrected code words; it does not read pager numbers or messages.\n\nGSC is the Golay Sequential Code, an older Motorola paging format. This plugin listens to demodulated narrowband FM audio, finds the preamble and the two-word blocks that follow it, repairs bit errors with the (23,12) Golay code - up to three wrong bits in each word - and prints the corrected 23-bit words in hexadecimal with how many bits were repaired in each. A line looks like: GSC block w1=2D1B0F w2=4E6A55 corrected=0+1 code=A.\n\nTwo settings, both off by default: Strict, which repairs at most two bits per word so that a word with three errors is refused instead of repaired, and Show raw received words, which adds the words as received. There are no presets, because GSC channels are allocated locally.\n\nTHIS IS A STAND-IN, NOT A MESSAGE DECODER. No free source says which words are the sync, activation and address words, so those blocks are not told apart by their content and no pager number is derived. Since 0.2.0 the block one block time after a preamble is learned as the sync block and later blocks are numbered within a batch of 17, and a Known words setting takes sync and activation words you fill in from a recording. The data slots that carry numeric and alphanumeric text are not read at all; the tables for them are in a Motorola guide that could not be opened. Which of the two Golay generator polynomials a system uses is not known, so both are accepted and it locks to the one it sees (shown as code=A or code=B). The sign of an FM discriminator cannot be read from the signal, so words are shown with positive audio as 1, and an inverted channel shows the complement words.\n\nThe Golay code is perfect: a word with four or more errors is never seen as bad, it is corrected to a different valid word. Rejecting damaged blocks relies on the framing checks; in the tests, at the noise level where 55 of 60 bursts decoded, one block came out with a wrong word.\n\nTESTED ON GENERATED SIGNALS ONLY: no GSC recording was available, and the framing comes from two expired Motorola patents and a manufacturer help page, so a real transmission may differ in details they do not give. Receive only. Nothing is written to disk or printed to a console. Intercepting messages you are not authorised to receive is an offence in many places (for example section 48 of the UK Wireless Telegraphy Act 2006); use it only where the law permits.",
       "category": "meters-paging",
       "experimental": true,
-      "whatsNew": "0.2.0: Learns which block is the sync block after a preamble, numbers the slots of each batch (17 blocks to a batch), and can take a list of known words you type in. It still does not read pager numbers or messages, and it has been tried on generated signals only.",
-      "published": "2026-11-12",
+      "whatsNew": "0.2.1: No change in what it does. Rebuilt so that a fault inside it can be named. 0.2.0: Learns which block is the sync block after a preamble, numbers the slots of each batch (17 blocks to a batch), and can take a list of known words you type in. It still does not read pager numbers or messages, and it has been tried on generated signals only.",
+      "published": "2026-12-08",
       "screenshots": [
         {
           "file": "screenshots/gsc-decoder/1.png",
@@ -2891,9 +2891,9 @@
         {
           "os": "windows",
           "arch": "x64",
-          "file": "gsc-decoder-0.2.0-abi3-win-x64.dll",
-          "url": "https://raw.githubusercontent.com/wonderingStars/foxsdr-plugins/master/plugins/gsc-decoder-0.2.0-abi3-win-x64.dll",
-          "sha256": "eb60c7b3b1ae4196b4f461e3e371bd5193249cfd9d13f19f8ac9cef9ee7eaf13",
+          "file": "gsc-decoder-0.2.1-abi3-win-x64.dll",
+          "url": "https://raw.githubusercontent.com/wonderingStars/foxsdr-plugins/master/plugins/gsc-decoder-0.2.1-abi3-win-x64.dll",
+          "sha256": "567cd42abfa215fc0314d915276350268804109dab973c079e2100a71a7d6768",
           "sizeBytes": 166400
         }
       ]
@@ -2901,7 +2901,7 @@
     {
       "id": "voice-inversion-detector",
       "name": "Voice Inversion Detector",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "author": "FoxSDR project",
       "licence": "Free to use, source not published",
       "abiVersion": 3,
@@ -2912,8 +2912,8 @@
       "description": "WHAT YOU NEED\nAny supported radio, tuned to a voice signal. It needs about a second of speech with a changing pitch: whispers give no verdict, and carriers outside 1200 to 4500 Hz, a changing carrier, split-band or encrypted voice are not detected. Never tried on a real scrambler.\n\nWHAT YOU WILL SEE\nA panel with the verdict, the estimated carrier, how consistent it is and how many speech frames stand behind it, plus a line such as 'speech is frequency-inverted about 3099 Hz' whenever the verdict changes.\n\nHOW TO START\nThere is no preset or START: it listens to whatever audio is open. Tune a voice channel, then open the plugin's row (Plugins, then Voice Inversion Detector) to see the panel.\n\nDETAILS\n\nEarlier summary: Says when the speech in the audio looks frequency-inverted, as a simple voice scrambler leaves it, and estimates the carrier; it only detects and never restores the speech.\n\nA simple voice scrambler mixes speech with a fixed carrier and keeps the difference, so the speech comes out upside down in frequency. This plugin listens to demodulated audio and says when speech in it looks inverted about a fixed carrier, with an estimate of that carrier. It works from the pitch structure of voiced speech, not from any content: natural speech and inverted speech put their harmonics in different places, and it tells a mirror from a simple upward shift. A line is printed when the verdict changes, about a second after it settles - for example 'speech is frequency-inverted about 3099 Hz' - and a panel shows the verdict, the carrier, how consistent it is and how many voiced frames stand behind it.\n\nIT IS A DETECTOR ONLY. It never produces or plays audio and never undoes the inversion; the plugin declares no audio output, and its own test checks that. Nothing is written to disk and no speech is kept, only a few numbers in memory. There are no presets: it listens to whatever audio is open.\n\nWHAT IT WILL NOT DO / LIMITS: it needs about a second of voiced speech with a moving pitch; whispered or unvoiced speech gives no verdict. A carrier outside 1200 to 4500 Hz, a changing carrier, a split-band scrambler or encrypted voice is not detected. When the pitch hardly moves, the carrier may be known only to a multiple of the pitch, and the line says so.\n\nTESTED ON GENERATED SPEECH-LIKE AUDIO AND ONE REAL RECORDING: a real dispatch recording (about 11 seconds of speech, one speaker) was read as natural, and the same recording inverted by software at five carriers was detected within 1 Hz, also with added noise at one carrier. A real recording of KiwiSDR audio with no speech gave no alarm. No recording of a real hardware voice inverter was available, so how it behaves with a real scrambler's band-limiting and carrier leakage, and with other speakers and channels, is untested.",
       "category": "meters-paging",
       "experimental": true,
-      "whatsNew": "0.1.0: first release. Detects fixed-carrier inverted speech and estimates the carrier; detection only, tried on generated and software-inverted speech but not on a real hardware voice inverter.",
-      "published": "2026-11-12",
+      "whatsNew": "0.1.1: No change in what it does. Rebuilt so that a fault inside it can be named. 0.1.0: first release. Detects fixed-carrier inverted speech and estimates the carrier; detection only, tried on generated and software-inverted speech but not on a real hardware voice inverter.",
+      "published": "2026-12-08",
       "screenshots": [],
       "minSupportedVersion": "0.1.0",
       "homepage": "https://github.com/wonderingStars/foxsdr-plugins",
@@ -2921,9 +2921,9 @@
         {
           "os": "windows",
           "arch": "x64",
-          "file": "voice-inversion-detector-0.1.0-abi3-win-x64.dll",
-          "url": "https://raw.githubusercontent.com/wonderingStars/foxsdr-plugins/master/plugins/voice-inversion-detector-0.1.0-abi3-win-x64.dll",
-          "sha256": "2580cb5feb88386d6e36b44c655e7b50b4d1ceebff66544dacbe2cc14ba59329",
+          "file": "voice-inversion-detector-0.1.1-abi3-win-x64.dll",
+          "url": "https://raw.githubusercontent.com/wonderingStars/foxsdr-plugins/master/plugins/voice-inversion-detector-0.1.1-abi3-win-x64.dll",
+          "sha256": "694c1c8d01d9270b50a2cd2452005f62265cbc52bcbdd571b0ed4641739ebf42",
           "sizeBytes": 179200
         }
       ]
@@ -3262,7 +3262,7 @@
     {
       "id": "cquam-stereo",
       "name": "AM Stereo (C-QUAM)",
-      "version": "0.1.1",
+      "version": "0.1.2",
       "author": "FoxSDR project",
       "licence": "Free to use, source not published",
       "abiVersion": 3,
@@ -3273,8 +3273,8 @@
       "description": "WHAT YOU NEED\nA radio that gives FoxSDR the raw radio signal, with the AM stereo station within 8 kHz of the radio's centre (or a patch 'Channel' centred on it). Tried on generated signals only. A mono AM station also locks and plays as two identical channels.\n\nWHAT YOU WILL SEE\nSound only, no page. It takes the speakers after about one second of lock and gives them back after two seconds without. A line 'AM stereo: looking for a carrier within 8 kHz of the centre' goes to Decoder output.\n\nHOW TO START\nNo preset and nothing to press: tune so the station is within 8 kHz of the radio's centre. It plays by itself after about one second of lock; a manual retune wakes it.\n\nDETAILS\n\nEarlier summary: Plays an AM stereo (C-QUAM compatible) station in stereo. Tried on generated signals only.\n\nTakes raw I/Q, finds the carrier of an AM stereo station itself, locks to it and plays left and right through the host's audio output: the sum from the signal's envelope, the difference from its phase. It asks for the speakers after one second of lock and gives them back after two seconds without. A mono AM station locks too and plays as two identical channels.\n\nWire it to a Channel centred on the station, or to a Radio with the station within 8 kHz of the centre; any input rate from 16 kS/s up works. It is written from two expired Motorola patents (read through a summarising page tool, not as full text); no other program's code was used. C-QUAM is a Motorola trademark, used only to name the system.\n\nWHAT IT WILL NOT DO / LIMITS. There is no pilot-tone check: the patents it was written from do not contain the 25 Hz pilot, so a stereo-or-mono indicator and the polarity check are not built. It has been tried on generated signals only (channel separation 42 to 59 dB there); behaviour on real stations, over-modulation, selective fading and 9 kHz channels is untested. Freedom from any other patent is not established.",
       "category": "broadcast",
       "experimental": true,
-      "whatsNew": "0.1.1: a station found exactly on a whole frequency bin (3000.0 Hz from the centre at 48 kS/s, for one) now separates left and right; its start phase was wrong. 0.1.0: first release. Stereo from AM stereo (C-QUAM compatible) stations; tested on generated signals only.",
-      "published": "2026-11-13",
+      "whatsNew": "0.1.2: No change in what it does. Rebuilt so that a fault inside it can be named. 0.1.1: a station found exactly on a whole frequency bin (3000.0 Hz from the centre at 48 kS/s, for one) now separates left and right; its start phase was wrong. 0.1.0: first release. Stereo from AM stereo (C-QUAM compatible) stations; tested on generated signals only.",
+      "published": "2026-12-08",
       "screenshots": [
         {
           "file": "screenshots/cquam-stereo/1.png",
@@ -3292,9 +3292,9 @@
         {
           "os": "windows",
           "arch": "x64",
-          "file": "cquam-stereo-0.1.1-abi3-win-x64.dll",
-          "url": "https://raw.githubusercontent.com/wonderingStars/foxsdr-plugins/master/plugins/cquam-stereo-0.1.1-abi3-win-x64.dll",
-          "sha256": "5496a70d540ddf3d1c76370008dc85830fcbcd19dfea6dd3120137096329872b",
+          "file": "cquam-stereo-0.1.2-abi3-win-x64.dll",
+          "url": "https://raw.githubusercontent.com/wonderingStars/foxsdr-plugins/master/plugins/cquam-stereo-0.1.2-abi3-win-x64.dll",
+          "sha256": "ee5e7e868ba537683e651dd4954088ab5a39acb599e5ad3b77c5ce0bc289dc18",
           "sizeBytes": 188928
         }
       ]
@@ -3302,7 +3302,7 @@
     {
       "id": "rig-link",
       "name": "Rig Link (DXLab Commander, N1MM+, FLRig)",
-      "version": "0.3.0",
+      "version": "0.3.1",
       "author": "FoxSDR project",
       "licence": "Free to use, source not published",
       "abiVersion": 3,
@@ -3313,8 +3313,8 @@
       "description": "WHAT YOU NEED\nOne of those programs running on this same PC (N1MM+ must broadcast its radio information; FLRig needs the port from its own server settings). The TUNE permission on this plugin's row. Everything is off until you tick a 'Follow' switch.\n\nWHAT YOU WILL SEE\nFoxSDR's frequency follows the other program. With N1MM+ the logger's frequency is marked on the waterfall and logged contacts are counted. It never sends anything to those programs. Tested only against stand-ins, not the real programs.\n\nHOW TO START\nThere is no preset or START. In the plugin's settings tick 'Follow DXLab Commander', 'Follow N1MM+ (UDP on this PC)' or 'Follow FLRig (read-only)' (FLRig also needs 'FLRig XML-RPC port'), and allow tuning for the plugin on its row.\n\nDETAILS\n\nEarlier summary: Follows the frequency and mode of DXLab Commander, N1MM+ or FLRig on this PC. Read-only: it never sends FoxSDR's frequency, or anything else, to those programs. Off until you switch a back-end on.\n\nFollows the frequency of the rig-control program or contest logger running on this PC. For DXLab Commander it polls the rig's receive frequency (and mode, if you ask) over TCP, by default to 127.0.0.1 port 52002; for N1MM+ it listens for RadioInfo broadcasts on 127.0.0.1 (port 12060 by default, added in N1MM+'s Broadcast Data list), follows radio 1 or 2, marks the logger's frequency on the waterfall and counts contacts logged. It only follows: it never keys a rig and never changes anything on a rig or sends anything to the rig program.\n\nFLRig (a program you run, controlling your radio) is followed through its XML-RPC server: type the port that FLRig's own server settings show, and the plugin asks it three read-only questions (the radio's name, frequency and mode) every 1 to 60 seconds. It can not change anything on the radio. Not tested against a real FLRig: the request path, its default port and the exact text of its answers are unconfirmed.\n\nEVERYTHING IS OFF BY DEFAULT. Until you switch a source on in the settings the plugin opens no socket and sends nothing. Following needs the TUNE permission on this plugin's row (following the mode needs SETTINGS); the panel says so when it is missing. A callsign looked up in N1MM+ labels one marker for 30 seconds and is never printed, logged or stored.\n\nLIMITS. It was written from DXLab's command document, the N1MM+ maker's page and FLRig's description of its server and tested only against stand-ins on loopback, not against the real programs. The N1MM+ port 12060 is also the default of the DX Spots plugin's logger feed; if you run both, give one of them another port.",
       "category": "maps-tools",
       "experimental": true,
-      "whatsNew": "0.3.0: read-only. The settings that sent FoxSDR's frequency to Commander and N1MM+ (and the Commander decimal sign) are gone; the plugin only follows the rig. 0.2.0: first release. DXLab Commander, N1MM+ and FLRig back-ends, all off by default. Tested against stand-ins only.",
-      "published": "2026-11-16",
+      "whatsNew": "0.3.1: No change in what it does. Rebuilt so that a fault inside it can be named. 0.3.0: read-only. The settings that sent FoxSDR's frequency to Commander and N1MM+ (and the Commander decimal sign) are gone; the plugin only follows the rig. 0.2.0: first release. DXLab Commander, N1MM+ and FLRig back-ends, all off by default. Tested against stand-ins only.",
+      "published": "2026-12-08",
       "screenshots": [
         {
           "file": "screenshots/rig-link/1.png",
@@ -3332,9 +3332,9 @@
         {
           "os": "windows",
           "arch": "x64",
-          "file": "rig-link-0.3.0-abi3-win-x64.dll",
-          "url": "https://raw.githubusercontent.com/wonderingStars/foxsdr-plugins/master/plugins/rig-link-0.3.0-abi3-win-x64.dll",
-          "sha256": "0b906ca308a62463a6f70d0e9024c2ac3bd15afe072bd8f590d526e0834f6c8f",
+          "file": "rig-link-0.3.1-abi3-win-x64.dll",
+          "url": "https://raw.githubusercontent.com/wonderingStars/foxsdr-plugins/master/plugins/rig-link-0.3.1-abi3-win-x64.dll",
+          "sha256": "e1f9052c5d8ec26d14686bfb8ff71360fafea3be8dfa0abf55bc0cedd4d3499a",
           "sizeBytes": 305664
         }
       ]
@@ -3383,7 +3383,7 @@
     {
       "id": "tait-ccdi",
       "name": "Tait CCDI Monitor",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "author": "FoxSDR project",
       "licence": "Free to use, source not published",
       "abiVersion": 3,
@@ -3394,8 +3394,8 @@
       "description": "WHAT YOU NEED\nA Tait 8000-series radio whose CCDI messages reach this PC: either a log file the plugin follows, or (Windows) a COM port. Signal level, temperature and power show only when another program is polling the same link. Never tried on a real radio or capture.\n\nWHAT YOU WILL SEE\nText lines in the Decoder output page (the plugin has no page of its own): receiving, push-to-talk, channel, signal strength and so on. It never sends a command to the radio.\n\nHOW TO START\nThere is no preset, START or page of its own. In the plugin's settings fill in 'CCDI source (file or COMn)' (for example C:\\logs\\ccdi.txt or COM7), then restart the plugin and open Decoder output.\n\nDETAILS\n\nEarlier summary: Shows what a Tait 8000-series radio reports over its CCDI serial link: receiving, transmitting, channel, and signal level, temperature and power only when another program is polling the same link (this plugin never polls). Read only; it never sends a command.\n\nReads the CCDI messages a Tait 8000-series radio sends and keeps a state: receiving, push-to-talk seen, emergency, inhibit, stun and revive, restart, channel and zone, signal strength (shown again when it moves by 3 dB), power amplifier temperature, forward and reverse power and a rough VSWR. The source is a log file that the plugin reads and follows, or on Windows a COM port that it opens for reading only.\n\nREAD ONLY. The plugin has no command builder: it cannot write to the radio, key it or change a setting, and its tests fail if a write call or transmit capability appears in the source. The content of short data messages, GPS, selective-call identifiers, FFSK data, key presses, the serial number and the model string is counted by kind and never decoded, shown or stored.\n\nLIMITS. No radio and no real CCDI capture was available: the message meanings were written from a library that came from a TM8100, and the protocol manual it names was not opened. The COM port path was tested only as far as the failure to open one that does not exist.",
       "category": "meters-paging",
       "experimental": true,
-      "whatsNew": "0.1.0: first release. Read-only monitor of a Tait radio's CCDI messages; tested on generated messages only.",
-      "published": "2026-11-12",
+      "whatsNew": "0.1.1: No change in what it does. Rebuilt so that a fault inside it can be named. 0.1.0: first release. Read-only monitor of a Tait radio's CCDI messages; tested on generated messages only.",
+      "published": "2026-12-08",
       "screenshots": [
         {
           "file": "screenshots/tait-ccdi/1.png",
@@ -3413,9 +3413,9 @@
         {
           "os": "windows",
           "arch": "x64",
-          "file": "tait-ccdi-0.1.0-abi3-win-x64.dll",
-          "url": "https://raw.githubusercontent.com/wonderingStars/foxsdr-plugins/master/plugins/tait-ccdi-0.1.0-abi3-win-x64.dll",
-          "sha256": "9c055e7642e6a1383072efb829132084a0a892ea5870fdf179842dc0011f269e",
+          "file": "tait-ccdi-0.1.1-abi3-win-x64.dll",
+          "url": "https://raw.githubusercontent.com/wonderingStars/foxsdr-plugins/master/plugins/tait-ccdi-0.1.1-abi3-win-x64.dll",
+          "sha256": "50d5cb0258411cc770e871050291f4f05661718e3955b7fae91102dfa65acaaf",
           "sizeBytes": 203264
         }
       ]
@@ -3423,7 +3423,7 @@
     {
       "id": "falcon9-legacy",
       "name": "Falcon 9 Legacy Telemetry",
-      "version": "0.2.0",
+      "version": "0.2.1",
       "author": "FoxSDR project",
       "licence": "Free to use, source not published",
       "abiVersion": 3,
@@ -3434,8 +3434,8 @@
       "description": "WHAT YOU NEED\nA raw I/Q recording of that downlink made before April 2021 (5.5 MS/s or more); it has been reported encrypted since then, and this plugin holds no key. Tried on generated signals only. Receive only.\n\nWHAT YOU WILL SEE\nA \"Falcon 9\" panel with its status (listening or decoding), the packets counted by type, and the stage's own text log lines, including GPS log lines. If frames do not decode it says \"encrypted or not Falcon 9\".\n\nHOW TO START\nOpen your recording as FoxSDR's radio source, then press START. The presets \"Falcon 9 stage 2, 2232.5 MHz (legacy recordings)\" and the 2272.5 MHz one name the two frequencies. Type a file path in \"Video file (MPEG-TS)\" only if you want the video packets saved.\n\nDETAILS\n\nEarlier summary: Reads recordings of the Falcon 9 second stage S-band downlink made before April 2021, when it was reportedly not encrypted; tried on generated signals only. Receive only.\n\nReads raw I/Q recordings (5.5 MS/s or more) of the Falcon 9 second stage telemetry downlink. It demodulates the signal, finds the frame marker, undoes the scrambling, corrects errors with Reed-Solomon, reassembles the packets and counts them by identifier. It prints the stage's text debug log lines, the time stamps of the GPS packets, and, only if you type a file path, writes the video packets as an MPEG transport stream without overwriting an existing file.\n\nGPS RECEIVER LOG (new in 0.2.0). The stage's text debug log includes the log of its GPS receiver, and the free sources describe only that log, not the binary GPS packets. The plugin now reads those lines as data: the position fix (latitude, longitude and height, worked out from the logged solution as WGS-84), PDOP, the number of satellites used, the GPS week and time of the fix, the satellites tracked per group, the carrier-to-noise range and mean, and the receiver's events (tracking, hot start, PLL stress, channels dropped). Log text is joined across packets per downlink frequency, a line that may have lost its end is never read, and a fix that is not on or near the earth is counted as \"ignored\" and never shown as a position. The text output gets \"[GPS log]\" lines and the panel a \"GPS RECEIVER LOG\" block; they follow the \"Show debug-log text\" setting. The line formats come from a published decode of a recording made in March 2021; the plugin itself was tried on generated signals only, and that the logged x, y and z are WGS-84 earth-centred coordinates is assumed, not stated by the log.\n\nThe downlink has been reported encrypted since April 2021 (from secondary reports; the operator made no statement that was found). The plugin holds no key and tries nothing against encryption. When it sees marker hits that do not decode, it says \"encrypted or not Falcon 9\" and outputs nothing for those frames.\n\nLIMITS. It has been tried on generated signals only; no recording of this downlink was available. Which CRC-16 the packets use is not known: eleven are tried and until one is confirmed on three frames the packets are labelled unverified. The binary layouts of the GPS time, raw measurement and position packets are not documented in any source used, so those packets are counted and time-stamped, not interpreted.",
       "category": "satellites-weather",
       "experimental": true,
-      "whatsNew": "0.2.0: the GPS receiver log of the vehicle read as data: position fix (latitude, longitude, height), PDOP, satellites, GPS time, tracking and carrier-to-noise. Generated signals only.",
-      "published": "2026-11-13",
+      "whatsNew": "0.2.1: No change in what it does. Rebuilt so that a fault inside it can be named. 0.2.0: the GPS receiver log of the vehicle read as data: position fix (latitude, longitude, height), PDOP, satellites, GPS time, tracking and carrier-to-noise. Generated signals only.",
+      "published": "2026-12-08",
       "screenshots": [
         {
           "file": "screenshots/falcon9-legacy/1.png",
@@ -3463,9 +3463,9 @@
         {
           "os": "windows",
           "arch": "x64",
-          "file": "falcon9-legacy-0.2.0-abi3-win-x64.dll",
-          "url": "https://raw.githubusercontent.com/wonderingStars/foxsdr-plugins/master/plugins/falcon9-legacy-0.2.0-abi3-win-x64.dll",
-          "sha256": "db7c0357e415a5f4c4625c6306dd570998ba25f960afa2f63d572e532fb004e8",
+          "file": "falcon9-legacy-0.2.1-abi3-win-x64.dll",
+          "url": "https://raw.githubusercontent.com/wonderingStars/foxsdr-plugins/master/plugins/falcon9-legacy-0.2.1-abi3-win-x64.dll",
+          "sha256": "34d091ed77047cb29cea71446b041db479ee89df0cfd2531ad1afb886e711f99",
           "sizeBytes": 321024
         }
       ]
@@ -3570,7 +3570,7 @@
     {
       "id": "freq-counter",
       "name": "Frequency Counter",
-      "version": "0.1.1",
+      "version": "0.1.2",
       "author": "FoxSDR project",
       "licence": "Free to use, source not published",
       "abiVersion": 3,
@@ -3581,8 +3581,8 @@
       "description": "WHAT YOU NEED\nA steady carrier (or keyed carrier), not speech or data. The reading is only as accurate as your radio's own clock, which is typically parts per million out. Tune a carrier you know, such as a time-signal station, and type the radio's error into \"Radio clock correction (ppm)\". Tested on generated signals only.\n\nWHAT YOU WILL SEE\nA panel with the frequency, how precise the fit is, the scatter between readings, the radio-clock term, carrier-to-noise ratio, level and drift, plus one text line per reading. A reading is refused, with the reason, if no steady carrier is 15 dB above the noise.\n\nHOW TO START\nIt has no preset. Tune a steady carrier and press START on its row, then tick \"Counter on\": it is off, and the panel says \"off (switch Counter on)\", until you do. \"Gate time (s, 0.1 to 10)\" sets how long each reading takes (1 s by default).\n\nDETAILS\n\nEarlier summary: Measures the frequency of a steady carrier near the tuned channel from the receiver's I/Q, and says separately how precise the measurement is and how far the radio's own clock may be wrong. Off until you switch it on.\n\nA counter that gives a number and says how sure it is. It finds the strongest steady carrier within a window around the tuned channel (5 kHz either side by default), measures the carrier's phase over a gate time you choose (0.1 to 10 s, 1 s by default) and fits it, so the reading is the frequency averaged over the gate, with the precision of the fit (a few millihertz) and a drift figure. A panel shows the frequency, the fit precision, the scatter really seen between readings, the radio-clock term, the carrier-to-noise ratio, the level, the drift and the spread of the readings; one line of text is printed for each reading.\n\nITS ACCURACY IS THE ACCURACY OF YOUR RADIO'S CLOCK, AND THE COUNTER CANNOT KNOW THAT. The fit precision it prints is how well one gate's samples fix the carrier against the radio's own sample clock; it is not the error of the frequency. A radio's clock is out by parts per million (1 ppm is 145 Hz at 145 MHz) and wanders from one reading to the next by about a hertz or more (measured on real carriers), so the panel shows the scatter between readings, and says the clock error is not known unless you state a tolerance in Radio clock tolerance (+-ppm), when it prints a total uncertainty that includes it. The counter measures against the radio's own reference: a reading is the radio's idea of the frequency. Tune a carrier whose frequency you know (a time-signal station, a GPS-locked source) and enter the radio's error in Radio clock correction (ppm); every later reading is corrected by it. A reading is refused, and says why, when no carrier is above the minimum carrier-to-noise ratio (15 dB by default) or when the carrier does not hold still (modulated, or drifting fast). It is a counter for carriers and keyed carriers, not for modulated signals. One reading takes the gate time plus about a third of a second.\n\nTested on generated I/Q only, at several sample rates, with noise, a radio clock error, a drifting carrier, two carriers and noise alone; it has never been compared with a real frequency counter. It listens to nothing but the receiver's samples, sends nothing and writes nothing.",
       "category": "maps-tools",
       "experimental": true,
-      "whatsNew": "0.1.1: The uncertainty is no longer printed as if it were the accuracy. The fit precision, the scatter between readings and the radio-clock term are shown apart (a real carrier read about 1.5 Hz apart reading to reading against a printed 0.007 Hz); a new setting states the radio clock's tolerance in ppm and a total uncertainty then includes it. 0.1.0: New. Frequency of a steady carrier with its uncertainty, gate time, drift and a clock correction in ppm. Generated I/Q only.",
-      "published": "2026-11-16",
+      "whatsNew": "0.1.2: No change in what it does. Rebuilt so that a fault inside it can be named. 0.1.1: The uncertainty is no longer printed as if it were the accuracy. The fit precision, the scatter between readings and the radio-clock term are shown apart (a real carrier read about 1.5 Hz apart reading to reading against a printed 0.007 Hz); a new setting states the radio clock's tolerance in ppm and a total uncertainty then includes it. 0.1.0: New. Frequency of a steady carrier with its uncertainty, gate time, drift and a clock correction in ppm. Generated I/Q only.",
+      "published": "2026-12-08",
       "screenshots": [
         {
           "file": "screenshots/freq-counter/1.png",
@@ -3600,9 +3600,9 @@
         {
           "os": "windows",
           "arch": "x64",
-          "file": "freq-counter-0.1.1-abi3-win-x64.dll",
-          "url": "https://raw.githubusercontent.com/wonderingStars/foxsdr-plugins/master/plugins/freq-counter-0.1.1-abi3-win-x64.dll",
-          "sha256": "5c9fdbd0d66f123a9415a5b344c15298697e618697e5534342b6ea77a30a43af",
+          "file": "freq-counter-0.1.2-abi3-win-x64.dll",
+          "url": "https://raw.githubusercontent.com/wonderingStars/foxsdr-plugins/master/plugins/freq-counter-0.1.2-abi3-win-x64.dll",
+          "sha256": "5a5d3489fe529d2f1bec09c2a3c57542f2f26255e900922f5b00111a9635166c",
           "sizeBytes": 223744
         }
       ]
@@ -3650,7 +3650,7 @@
     {
       "id": "companion-multimon",
       "name": "POCSAG, FLEX, DTMF and pager tones - multimon-ng companion",
-      "version": "0.1.2",
+      "version": "0.1.3",
       "author": "FoxSDR project",
       "licence": "Free to use, source not published",
       "abiVersion": 3,
@@ -3662,8 +3662,8 @@
       "description": "WHAT YOU NEED\nThe separate helper program multimon-ng, which is not part of FoxSDR. It listens to the audio of the radio you give it. The store already has 'POCSAG Pager Decoder', 'FLEX Pager Decoder', 'DTMF Decoder' and 'EAS / SAME Alert Decoder'.\n\nWHAT YOU WILL SEE\nA panel with what the helper decodes and how it is doing (running, restarted, stalled, stopped and why). Callsigns, addresses, serial numbers and message text appear exactly as the program prints them.\n\nHOW TO START\nFirst install the helper program multimon-ng. The copy of FoxSDR from the website cannot install it, so this plugin cannot be used there. No preset: with the program installed, point 'Program folder' or 'Program file' at it, and choose the mode in 'Mode', then press START on its row.\n\nDETAILS\n\nEarlier summary: Runs multimon-ng as a companion program next to FoxSDR and shows what it decodes: POCSAG, FLEX, DTMF and pager tones.\n\nA companion plugin for multimon-ng (Pager and tone decoders (multimon-ng)). The decoder itself is a separate program that you add; this small plugin starts it, feeds it the signal of the radio you give it, and shows what it decodes and how it is doing (running, restarted, stalled, stopped and why). Several companions can run at the same time, each on its own radio. This program cannot hide identifiers: whatever it decodes (callsigns, addresses, serial numbers, message text) is shown exactly as the program prints it. The program's source is published at https://github.com/wonderingStars/foxsdr-companions.\n\nModes and what to search for: POCSAG 512; POCSAG 1200; POCSAG 2400; FLEX; FLEX next generation (filtered); GSC; EAS / SAME; UFSK 1200; CLIP FSK; FMS FSK; AFSK 1200; AFSK 2400; AFSK 2400 (variant 2); AFSK 2400 (variant 3); HAPN 4800; FSK 9600; DTMF; Dual tone; ZVEI 1; ZVEI 2; ZVEI 3; DZVEI; PZVEI; EEA; EIA; CCIR; Morse (CW); X10.\n\nSearch words: alert aprs automation ax25 caller clip code cw emergency fire five flex flex_next fms fsk g3ruh german golay home id morse motorola next packet pager pocsag rf same selcall sequential system tone touch two ufsk weather.",
       "category": "companions",
       "experimental": true,
-      "whatsNew": "0.1.2: names the repository that holds the program's source, says on its row whether the program can hide identifiers, and shows fldigimodes as GPL-3.0-only. 0.1.1: tells the host which radio it runs on and reports a companion that crashed, stalled, broke or was given up on (a count, nothing else).",
-      "published": "2026-11-16",
+      "whatsNew": "0.1.3: No change in what it does. Rebuilt so that a fault inside it can be named. 0.1.2: names the repository that holds the program's source, says on its row whether the program can hide identifiers, and shows fldigimodes as GPL-3.0-only. 0.1.1: tells the host which radio it runs on and reports a companion that crashed, stalled, broke or was given up on (a count, nothing else).",
+      "published": "2026-12-08",
       "screenshots": [],
       "legalNotice": "The companion program is separate software under its own licence (GPL-2.0-or-later) and is not included. Nothing here decodes encrypted traffic or transmits. Check what you may receive where you live.",
       "companion": {
@@ -3684,17 +3684,17 @@
         {
           "os": "windows",
           "arch": "x64",
-          "file": "companion-multimon-0.1.2-abi3-win-x64.dll",
-          "url": "https://raw.githubusercontent.com/wonderingStars/foxsdr-plugins/master/plugins/companion-multimon-0.1.2-abi3-win-x64.dll",
-          "sha256": "5d4ab7bdda9eb13e447a998af01d149ef7ab2fcaf64d8456cbe988a959a955cd",
-          "sizeBytes": 563200
+          "file": "companion-multimon-0.1.3-abi3-win-x64.dll",
+          "url": "https://raw.githubusercontent.com/wonderingStars/foxsdr-plugins/master/plugins/companion-multimon-0.1.3-abi3-win-x64.dll",
+          "sha256": "6194ba6585584fdd1d93a7969cd5898a5c9ea5beb7f33db441085cda5e9b2514",
+          "sizeBytes": 562688
         }
       ]
     },
     {
       "id": "companion-hfmodes",
       "name": "HF telegraphy: ARQ-E, SITOR, CIS 36-50, CROWD36 - OnAir companion",
-      "version": "0.1.2",
+      "version": "0.1.3",
       "author": "FoxSDR project",
       "licence": "Free to use, source not published",
       "abiVersion": 3,
@@ -3706,8 +3706,8 @@
       "description": "WHAT YOU NEED\nThe separate helper program OnAir, which is not part of FoxSDR. It listens to the audio of the radio you give it. The store's 'SITOR-A, ARQ and FEC Telex Decoder' reads some of the same modes.\n\nWHAT YOU WILL SEE\nA panel with what the helper decodes and how it is doing (running, restarted, stalled, stopped and why). Callsigns, addresses, serial numbers and message text appear exactly as the program prints them.\n\nHOW TO START\nFirst install the helper program OnAir. The copy of FoxSDR from the website cannot install it, so this plugin cannot be used there. No preset: with the program installed, point 'Program folder' or 'Program file' at it, and choose the mode in 'Mode', then press START on its row.\n\nDETAILS\n\nEarlier summary: Runs OnAir as a companion program next to FoxSDR and shows what it decodes: HF telegraphy: ARQ-E, SITOR, CIS 36-50, CROWD36.\n\nA companion plugin for OnAir (HF telegraphy decoders (OnAir)). The decoder itself is a separate program that you add; this small plugin starts it, feeds it the signal of the radio you give it, and shows what it decodes and how it is doing (running, restarted, stalled, stopped and why). Several companions can run at the same time, each on its own radio. This program cannot hide identifiers: whatever it decodes (callsigns, addresses, serial numbers, message text) is shown exactly as the program prints it. The program's source is published at https://github.com/wonderingStars/foxsdr-companions.\n\nModes and what to search for: ARQ-E; ARQ-N; AUTOSPEC; SPREAD; G-TOR; EFR; Piccolo MK6; Coquelet 8; Coquelet 13; CIS 36-50; CIS 36-50 (OnAir); CIS 14; CIS 12; CIS 36; CIS OFDM header; CIS 128; CIS 3000; CROWD36; SITOR-B; SITOR-A.\n\nSearch words: 21 36 476 amtor arq ccir cis coquelet crowd diplomatic fec golay gtor hf military mk6 navtex numbers ofdm piccolo russian sitor spread spread51 telegraphy.",
       "category": "companions",
       "experimental": true,
-      "whatsNew": "0.1.2: names the repository that holds the program's source, says on its row whether the program can hide identifiers, and shows fldigimodes as GPL-3.0-only. 0.1.1: tells the host which radio it runs on and reports a companion that crashed, stalled, broke or was given up on (a count, nothing else).",
-      "published": "2026-11-16",
+      "whatsNew": "0.1.3: No change in what it does. Rebuilt so that a fault inside it can be named. 0.1.2: names the repository that holds the program's source, says on its row whether the program can hide identifiers, and shows fldigimodes as GPL-3.0-only. 0.1.1: tells the host which radio it runs on and reports a companion that crashed, stalled, broke or was given up on (a count, nothing else).",
+      "published": "2026-12-08",
       "screenshots": [],
       "legalNotice": "The companion program is separate software under its own licence (GPL-3.0-or-later) and is not included. Nothing here decodes encrypted traffic or transmits. Check what you may receive where you live.",
       "companion": {
@@ -3728,9 +3728,9 @@
         {
           "os": "windows",
           "arch": "x64",
-          "file": "companion-hfmodes-0.1.2-abi3-win-x64.dll",
-          "url": "https://raw.githubusercontent.com/wonderingStars/foxsdr-plugins/master/plugins/companion-hfmodes-0.1.2-abi3-win-x64.dll",
-          "sha256": "4c0824e4c0a31a1a558aa78ac31fc5f138ef880950c96f74b8897f33c691be48",
+          "file": "companion-hfmodes-0.1.3-abi3-win-x64.dll",
+          "url": "https://raw.githubusercontent.com/wonderingStars/foxsdr-plugins/master/plugins/companion-hfmodes-0.1.3-abi3-win-x64.dll",
+          "sha256": "7ef50f74a18ff2e62c9189d195d270c2438f5f3414cc68207442636faa15b78c",
           "sizeBytes": 563200
         }
       ]
@@ -3738,7 +3738,7 @@
     {
       "id": "companion-trunkfmt",
       "name": "Fleetsync II, MPT 1327, LTR, Tait and LoJack signalling - sdrtrunk companion",
-      "version": "0.1.2",
+      "version": "0.1.3",
       "author": "FoxSDR project",
       "licence": "Free to use, source not published",
       "abiVersion": 3,
@@ -3750,8 +3750,8 @@
       "description": "WHAT YOU NEED\nThe separate helper program sdrtrunk, which is not part of FoxSDR. It listens to the audio of the radio you give it. Its Motorola Connect Plus mode reads text lines from the file named in 'Text file' instead. The store's 'MPT 1327 Monitor' already reads MPT 1327.\n\nWHAT YOU WILL SEE\nA panel with what the helper decodes and how it is doing (running, restarted, stalled, stopped and why). Callsigns, addresses, serial numbers and message text appear exactly as the program prints them.\n\nHOW TO START\nFirst install the helper program sdrtrunk. The copy of FoxSDR from the website cannot install it, so this plugin cannot be used there. No preset: with the program installed, point 'Program folder' or 'Program file' at it, and choose the mode in 'Mode', then press START on its row.\n\nDETAILS\n\nEarlier summary: Runs sdrtrunk as a companion program next to FoxSDR and shows what it decodes: Fleetsync II, MPT 1327, LTR, Tait and LoJack signalling.\n\nA companion plugin for sdrtrunk (Radio signalling decoders (sdrtrunk ports)). The decoder itself is a separate program that you add; this small plugin starts it, feeds it the signal of the radio you give it, and shows what it decodes and how it is doing (running, restarted, stalled, stopped and why). Several companions can run at the same time, each on its own radio. This program cannot hide identifiers: whatever it decodes (callsigns, addresses, serial numbers, message text) is shown exactly as the program prints it. The program's source is published at https://github.com/wonderingStars/foxsdr-companions.\n\nModes and what to search for: LoJack LJ1200; Tait 1200 (GPS and ANI); Fleetsync II; MPT 1327; LTR; LTR-Net; Passport; Motorola Connect Plus (DMR control words from a file).\n\nSearch words: ani ccdi connect csbk dmr fleetsync gps kenwood logic lojack mpt net plus radio slc stolen tait trunked trunking vehicle.",
       "category": "companions",
       "experimental": true,
-      "whatsNew": "0.1.2: names the repository that holds the program's source, says on its row whether the program can hide identifiers, and shows fldigimodes as GPL-3.0-only. 0.1.1: tells the host which radio it runs on and reports a companion that crashed, stalled, broke or was given up on (a count, nothing else).",
-      "published": "2026-11-16",
+      "whatsNew": "0.1.3: No change in what it does. Rebuilt so that a fault inside it can be named. 0.1.2: names the repository that holds the program's source, says on its row whether the program can hide identifiers, and shows fldigimodes as GPL-3.0-only. 0.1.1: tells the host which radio it runs on and reports a companion that crashed, stalled, broke or was given up on (a count, nothing else).",
+      "published": "2026-12-08",
       "screenshots": [],
       "legalNotice": "The companion program is separate software under its own licence (GPL-3.0-or-later) and is not included. Nothing here decodes encrypted traffic or transmits. Check what you may receive where you live.",
       "companion": {
@@ -3772,17 +3772,17 @@
         {
           "os": "windows",
           "arch": "x64",
-          "file": "companion-trunkfmt-0.1.2-abi3-win-x64.dll",
-          "url": "https://raw.githubusercontent.com/wonderingStars/foxsdr-plugins/master/plugins/companion-trunkfmt-0.1.2-abi3-win-x64.dll",
-          "sha256": "8b3994a7f3388c94ca76dbcc7aa7e02123c90a48782c077008c541d76e42fc81",
-          "sizeBytes": 563200
+          "file": "companion-trunkfmt-0.1.3-abi3-win-x64.dll",
+          "url": "https://raw.githubusercontent.com/wonderingStars/foxsdr-plugins/master/plugins/companion-trunkfmt-0.1.3-abi3-win-x64.dll",
+          "sha256": "967a2c1e74d0a03d089d5d0633ab919bd9eb82e4cff478cba72494b296266793",
+          "sizeBytes": 562688
         }
       ]
     },
     {
       "id": "companion-atn",
       "name": "VDL2 ATN and CPDLC upper layers - dumpvdl2 companion",
-      "version": "0.1.2",
+      "version": "0.1.3",
       "author": "FoxSDR project",
       "licence": "Free to use, source not published",
       "abiVersion": 3,
@@ -3794,8 +3794,8 @@
       "description": "WHAT YOU NEED\nThe separate helper program dumpvdl2, which is not part of FoxSDR. It reads a text file of aircraft VDL Mode 2 frames, one per line as hex, named in 'Text file'; it does not listen to a radio.\n\nWHAT YOU WILL SEE\nA panel with what the helper decodes and how it is doing (running, restarted, stalled, stopped and why). Callsigns, addresses, serial numbers and message text appear exactly as the program prints them.\n\nHOW TO START\nFirst install the helper program dumpvdl2. The copy of FoxSDR from the website cannot install it, so this plugin cannot be used there. No preset: with the program installed, point 'Program folder' or 'Program file' at it, then press START on its row.\n\nDETAILS\n\nEarlier summary: Runs dumpvdl2 as a companion program next to FoxSDR and shows what it decodes: VDL2 ATN and CPDLC upper layers.\n\nA companion plugin for dumpvdl2 (Aircraft data link upper layers (dumpvdl2)). The decoder itself is a separate program that you add; this small plugin starts it, feeds it the signal of the radio you give it, and shows what it decodes and how it is doing (running, restarted, stalled, stopped and why). Several companions can run at the same time, each on its own radio. This program cannot hide identifiers: whatever it decodes (callsigns, addresses, serial numbers, message text) is shown exactly as the program prints it. The program's source is published at https://github.com/wonderingStars/foxsdr-companions.\n\nModes and what to search for: VDL Mode 2 frames (hex lines from a file).\n\nSearch words: acars aircraft atn avlc cpdlc datalink vdl2 vdlm2.",
       "category": "companions",
       "experimental": true,
-      "whatsNew": "0.1.2: names the repository that holds the program's source, says on its row whether the program can hide identifiers, and shows fldigimodes as GPL-3.0-only. 0.1.1: tells the host which radio it runs on and reports a companion that crashed, stalled, broke or was given up on (a count, nothing else).",
-      "published": "2026-11-16",
+      "whatsNew": "0.1.3: No change in what it does. Rebuilt so that a fault inside it can be named. 0.1.2: names the repository that holds the program's source, says on its row whether the program can hide identifiers, and shows fldigimodes as GPL-3.0-only. 0.1.1: tells the host which radio it runs on and reports a companion that crashed, stalled, broke or was given up on (a count, nothing else).",
+      "published": "2026-12-08",
       "screenshots": [],
       "legalNotice": "The companion program is separate software under its own licence (GPL-3.0-or-later) and is not included. Nothing here decodes encrypted traffic or transmits. Check what you may receive where you live.",
       "companion": {
@@ -3816,9 +3816,9 @@
         {
           "os": "windows",
           "arch": "x64",
-          "file": "companion-atn-0.1.2-abi3-win-x64.dll",
-          "url": "https://raw.githubusercontent.com/wonderingStars/foxsdr-plugins/master/plugins/companion-atn-0.1.2-abi3-win-x64.dll",
-          "sha256": "3d9a73176c89b3e1a80c709eedbbdfa7b7f45571f73bce43293d26d999f93a2a",
+          "file": "companion-atn-0.1.3-abi3-win-x64.dll",
+          "url": "https://raw.githubusercontent.com/wonderingStars/foxsdr-plugins/master/plugins/companion-atn-0.1.3-abi3-win-x64.dll",
+          "sha256": "83d97b9e7de9676662f3603ec77a9636dcd4662d06f720fb16f36bb0536931f2",
           "sizeBytes": 563200
         }
       ]
@@ -3916,7 +3916,7 @@
     {
       "id": "companion-js8",
       "name": "JS8 digital mode - JS8Call companion",
-      "version": "0.1.2",
+      "version": "0.1.3",
       "author": "FoxSDR project",
       "licence": "Free to use, source not published",
       "abiVersion": 3,
@@ -3928,8 +3928,8 @@
       "description": "WHAT YOU NEED\nThe separate helper program JS8Call, which is not part of FoxSDR. It listens to the audio of the radio you give it. No JS8 frequency is built in: find one yourself.\n\nWHAT YOU WILL SEE\nA panel with what the helper decodes and how it is doing (running, restarted, stalled, stopped and why). Callsigns, addresses, serial numbers and message text appear exactly as the program prints them.\n\nHOW TO START\nFirst install the helper program JS8Call. The copy of FoxSDR from the website cannot install it, so this plugin cannot be used there. No preset: with the program installed, point 'Program folder' or 'Program file' at it, and choose the mode in 'Mode' (JS8 Normal A, Fast B, Turbo C, Slow E or Ultra I), then press START on its row.\n\nDETAILS\n\nEarlier summary: Runs JS8Call as a companion program next to FoxSDR and shows what it decodes: JS8 digital mode.\n\nA companion plugin for JS8Call (JS8 (JS8Call)). The decoder itself is a separate program that you add; this small plugin starts it, feeds it the signal of the radio you give it, and shows what it decodes and how it is doing (running, restarted, stalled, stopped and why). Several companions can run at the same time, each on its own radio. This program cannot hide identifiers: whatever it decodes (callsigns, addresses, serial numbers, message text) is shown exactly as the program prints it. The program's source is published at https://github.com/wonderingStars/foxsdr-companions.\n\nModes and what to search for: JS8 Normal A (15 s); JS8 Fast B (10 s); JS8 Turbo C (6 s); JS8 Slow E (30 s); JS8 Ultra I (4 s).\n\nSearch words: fast js8 js8call normal slow turbo ultra.",
       "category": "companions",
       "experimental": true,
-      "whatsNew": "0.1.2: names the repository that holds the program's source, says on its row whether the program can hide identifiers, and shows fldigimodes as GPL-3.0-only. 0.1.1: tells the host which radio it runs on and reports a companion that crashed, stalled, broke or was given up on (a count, nothing else).",
-      "published": "2026-11-16",
+      "whatsNew": "0.1.3: No change in what it does. Rebuilt so that a fault inside it can be named. 0.1.2: names the repository that holds the program's source, says on its row whether the program can hide identifiers, and shows fldigimodes as GPL-3.0-only. 0.1.1: tells the host which radio it runs on and reports a companion that crashed, stalled, broke or was given up on (a count, nothing else).",
+      "published": "2026-12-08",
       "screenshots": [],
       "legalNotice": "The companion program is separate software under its own licence (GPL-3.0-only) and is not included. Nothing here decodes encrypted traffic or transmits. Check what you may receive where you live.",
       "companion": {
@@ -3950,9 +3950,9 @@
         {
           "os": "windows",
           "arch": "x64",
-          "file": "companion-js8-0.1.2-abi3-win-x64.dll",
-          "url": "https://raw.githubusercontent.com/wonderingStars/foxsdr-plugins/master/plugins/companion-js8-0.1.2-abi3-win-x64.dll",
-          "sha256": "2264b2d397a96f2c8ff579c5452c1af93ad24e765a0d905c592f35181be31178",
+          "file": "companion-js8-0.1.3-abi3-win-x64.dll",
+          "url": "https://raw.githubusercontent.com/wonderingStars/foxsdr-plugins/master/plugins/companion-js8-0.1.3-abi3-win-x64.dll",
+          "sha256": "4831efaeea13083a9b374bb51b08a3bd828b832742933939d81a10d52a722b14",
           "sizeBytes": 563200
         }
       ]
@@ -3960,7 +3960,7 @@
     {
       "id": "companion-stdc",
       "name": "Inmarsat-C (STD-C) - inmarsatc companion",
-      "version": "0.1.2",
+      "version": "0.1.3",
       "author": "FoxSDR project",
       "licence": "Free to use, source not published",
       "abiVersion": 3,
@@ -3972,8 +3972,8 @@
       "description": "WHAT YOU NEED\nThe separate helper program inmarsatc, which is not part of FoxSDR. It listens to the audio of the radio you give it. The store's 'Inmarsat-C EGC and Inmarsat Aero (P channel)' already decodes Inmarsat-C.\n\nWHAT YOU WILL SEE\nA panel with what the helper decodes and how it is doing (running, restarted, stalled, stopped and why). 'Hide identifiers' is ticked by default, so callsigns, addresses and serial numbers are left out.\n\nHOW TO START\nFirst install the helper program inmarsatc. The copy of FoxSDR from the website cannot install it, so this plugin cannot be used there. No preset: with the program installed, point 'Program folder' or 'Program file' at it, then press START on its row.\n\nDETAILS\n\nEarlier summary: Runs inmarsatc as a companion program next to FoxSDR and shows what it decodes: Inmarsat-C (STD-C).\n\nA companion plugin for inmarsatc (Inmarsat-C (STD-C)). The decoder itself is a separate program that you add; this small plugin starts it, feeds it the signal of the radio you give it, and shows what it decodes and how it is doing (running, restarted, stalled, stopped and why). Several companions can run at the same time, each on its own radio. It has a switch to hide identifiers (Hide identifiers, on by default), so callsigns, addresses and serial numbers are left out unless you turn it off. The program's source is published at https://github.com/wonderingStars/foxsdr-companions.\n\nModes and what to search for: Inmarsat-C (STD-C).\n\nSearch words: egc inmarsat safetynet satellite.",
       "category": "companions",
       "experimental": true,
-      "whatsNew": "0.1.2: names the repository that holds the program's source, says on its row whether the program can hide identifiers, and shows fldigimodes as GPL-3.0-only. 0.1.1: tells the host which radio it runs on and reports a companion that crashed, stalled, broke or was given up on (a count, nothing else).",
-      "published": "2026-11-16",
+      "whatsNew": "0.1.3: No change in what it does. Rebuilt so that a fault inside it can be named. 0.1.2: names the repository that holds the program's source, says on its row whether the program can hide identifiers, and shows fldigimodes as GPL-3.0-only. 0.1.1: tells the host which radio it runs on and reports a companion that crashed, stalled, broke or was given up on (a count, nothing else).",
+      "published": "2026-12-08",
       "screenshots": [],
       "legalNotice": "The companion program is separate software under its own licence (GPL-3.0) and is not included. Nothing here decodes encrypted traffic or transmits. Check what you may receive where you live.",
       "companion": {
@@ -3994,10 +3994,10 @@
         {
           "os": "windows",
           "arch": "x64",
-          "file": "companion-stdc-0.1.2-abi3-win-x64.dll",
-          "url": "https://raw.githubusercontent.com/wonderingStars/foxsdr-plugins/master/plugins/companion-stdc-0.1.2-abi3-win-x64.dll",
-          "sha256": "6742c440cd68fc25ab32f5e9d9f73a935424e564a7399910ed6accbaae1e0bda",
-          "sizeBytes": 563200
+          "file": "companion-stdc-0.1.3-abi3-win-x64.dll",
+          "url": "https://raw.githubusercontent.com/wonderingStars/foxsdr-plugins/master/plugins/companion-stdc-0.1.3-abi3-win-x64.dll",
+          "sha256": "88cdf1c756b5ba270fa1818c4da153791cfa5398320aa8f8943a47960601263d",
+          "sizeBytes": 562688
         }
       ]
     },
@@ -4049,7 +4049,7 @@
     {
       "id": "companion-trunkctl",
       "name": "SmartNet and EDACS trunking - trunk-recorder and edacs-fm companion",
-      "version": "0.1.2",
+      "version": "0.1.3",
       "author": "FoxSDR project",
       "licence": "Free to use, source not published",
       "abiVersion": 3,
@@ -4061,8 +4061,8 @@
       "description": "WHAT YOU NEED\nThe separate helper program trunk-recorder and edacs-fm, which is not part of FoxSDR. It listens to the audio of the radio you give it. Tune the control channel of the system.\n\nWHAT YOU WILL SEE\nA panel with what the helper decodes and how it is doing (running, restarted, stalled, stopped and why). 'Hide identifiers' is ticked by default, so callsigns, addresses and serial numbers are left out.\n\nHOW TO START\nFirst install the helper program trunk-recorder and edacs-fm. The copy of FoxSDR from the website cannot install it, so this plugin cannot be used there. No preset: with the program installed, point 'Program folder' or 'Program file' at it, and choose the system in 'Mode' (Automatic, SmartNet / SmartZone or EDACS), then press START on its row.\n\nDETAILS\n\nEarlier summary: Runs trunk-recorder and edacs-fm as a companion program next to FoxSDR and shows what it decodes: SmartNet and EDACS trunking.\n\nA companion plugin for trunk-recorder and edacs-fm (Trunking control channels (SmartNet, EDACS)). The decoder itself is a separate program that you add; this small plugin starts it, feeds it the signal of the radio you give it, and shows what it decodes and how it is doing (running, restarted, stalled, stopped and why). Several companions can run at the same time, each on its own radio. It has a switch to hide identifiers (Hide identifiers, on by default), so callsigns, addresses and serial numbers are left out unless you turn it off. The program's source is published at https://github.com/wonderingStars/foxsdr-companions.\n\nModes and what to search for: Automatic (SmartNet and EDACS); Motorola SmartNet / SmartZone; EDACS.\n\nSearch words: ericsson ge harris ii motorola smartzone trunking type.",
       "category": "companions",
       "experimental": true,
-      "whatsNew": "0.1.2: names the repository that holds the program's source, says on its row whether the program can hide identifiers, and shows fldigimodes as GPL-3.0-only. 0.1.1: tells the host which radio it runs on and reports a companion that crashed, stalled, broke or was given up on (a count, nothing else).",
-      "published": "2026-11-16",
+      "whatsNew": "0.1.3: No change in what it does. Rebuilt so that a fault inside it can be named. 0.1.2: names the repository that holds the program's source, says on its row whether the program can hide identifiers, and shows fldigimodes as GPL-3.0-only. 0.1.1: tells the host which radio it runs on and reports a companion that crashed, stalled, broke or was given up on (a count, nothing else).",
+      "published": "2026-12-08",
       "screenshots": [],
       "legalNotice": "The companion program is separate software under its own licence (GPL-3.0-only) and is not included. Nothing here decodes encrypted traffic or transmits. Check what you may receive where you live.",
       "companion": {
@@ -4083,17 +4083,17 @@
         {
           "os": "windows",
           "arch": "x64",
-          "file": "companion-trunkctl-0.1.2-abi3-win-x64.dll",
-          "url": "https://raw.githubusercontent.com/wonderingStars/foxsdr-plugins/master/plugins/companion-trunkctl-0.1.2-abi3-win-x64.dll",
-          "sha256": "35535b867fcd60d0daf14fc87ca080cb238e86dd949ae0b1f286724bc1c5a8aa",
-          "sizeBytes": 563200
+          "file": "companion-trunkctl-0.1.3-abi3-win-x64.dll",
+          "url": "https://raw.githubusercontent.com/wonderingStars/foxsdr-plugins/master/plugins/companion-trunkctl-0.1.3-abi3-win-x64.dll",
+          "sha256": "5feb6a2da8d3e76deda919eb589b6672cc585a2c7f1f4c0c3dd4e5f7cc0984ac",
+          "sizeBytes": 562688
         }
       ]
     },
     {
       "id": "companion-weakmodes",
       "name": "FT2, MSK144 and JT9 - WSJT-X companion",
-      "version": "0.1.2",
+      "version": "0.1.3",
       "author": "FoxSDR project",
       "licence": "Free to use, source not published",
       "abiVersion": 3,
@@ -4105,8 +4105,8 @@
       "description": "WHAT YOU NEED\nThe separate helper program WSJT-X, which is not part of FoxSDR. It listens to the audio of the radio you give it. No frequency is built in: find one yourself. FT8 and FT4 are in the store's 'FT8, JT65 and WSPR Decoder'.\n\nWHAT YOU WILL SEE\nA panel with what the helper decodes and how it is doing (running, restarted, stalled, stopped and why). Callsigns, addresses, serial numbers and message text appear exactly as the program prints them.\n\nHOW TO START\nFirst install the helper program WSJT-X. The copy of FoxSDR from the website cannot install it, so this plugin cannot be used there. No preset: with the program installed, point 'Program folder' or 'Program file' at it, and choose the mode in 'Mode', then press START on its row.\n\nDETAILS\n\nEarlier summary: Runs WSJT-X as a companion program next to FoxSDR and shows what it decodes: FT2, MSK144 and JT9.\n\nA companion plugin for WSJT-X (WSJT-X weak-signal modes (FT2, MSK144, JT9)). The decoder itself is a separate program that you add; this small plugin starts it, feeds it the signal of the radio you give it, and shows what it decodes and how it is doing (running, restarted, stalled, stopped and why). Several companions can run at the same time, each on its own radio. This program cannot hide identifiers: whatever it decodes (callsigns, addresses, serial numbers, message text) is shown exactly as the program prints it. The program's source is published at https://github.com/wonderingStars/foxsdr-companions.\n\nModes and what to search for: FT2; MSK144; JT9.\n\nSearch words: ft2 ft2l meteor scatter signal weak wsjt.",
       "category": "companions",
       "experimental": true,
-      "whatsNew": "0.1.2: names the repository that holds the program's source, says on its row whether the program can hide identifiers, and shows fldigimodes as GPL-3.0-only. 0.1.1: tells the host which radio it runs on and reports a companion that crashed, stalled, broke or was given up on (a count, nothing else).",
-      "published": "2026-11-16",
+      "whatsNew": "0.1.3: No change in what it does. Rebuilt so that a fault inside it can be named. 0.1.2: names the repository that holds the program's source, says on its row whether the program can hide identifiers, and shows fldigimodes as GPL-3.0-only. 0.1.1: tells the host which radio it runs on and reports a companion that crashed, stalled, broke or was given up on (a count, nothing else).",
+      "published": "2026-12-08",
       "screenshots": [],
       "legalNotice": "The companion program is separate software under its own licence (GPL-3.0-or-later) and is not included. Nothing here decodes encrypted traffic or transmits. Check what you may receive where you live.",
       "companion": {
@@ -4127,9 +4127,9 @@
         {
           "os": "windows",
           "arch": "x64",
-          "file": "companion-weakmodes-0.1.2-abi3-win-x64.dll",
-          "url": "https://raw.githubusercontent.com/wonderingStars/foxsdr-plugins/master/plugins/companion-weakmodes-0.1.2-abi3-win-x64.dll",
-          "sha256": "d4cfa6c42811f93294a83814043930ee94dfd444dce596a497e932a92ab4847b",
+          "file": "companion-weakmodes-0.1.3-abi3-win-x64.dll",
+          "url": "https://raw.githubusercontent.com/wonderingStars/foxsdr-plugins/master/plugins/companion-weakmodes-0.1.3-abi3-win-x64.dll",
+          "sha256": "de14b5a0eee84a441d0ce1d31e00ae9f6b094c28ac6a1a2dc7480fc598a2d807",
           "sizeBytes": 563200
         }
       ]
@@ -4137,7 +4137,7 @@
     {
       "id": "companion-weakmodes2",
       "name": "FST4, FST4W and Q65 - WSJT-X and OnAir companion",
-      "version": "0.1.2",
+      "version": "0.1.3",
       "author": "FoxSDR project",
       "licence": "Free to use, source not published",
       "abiVersion": 3,
@@ -4149,8 +4149,8 @@
       "description": "WHAT YOU NEED\nThe separate helper program WSJT-X and OnAir, which is not part of FoxSDR. It listens to the audio of the radio you give it. No frequency is built in: find one yourself. FT8 and FT4 are in the store's 'FT8, JT65 and WSPR Decoder'.\n\nWHAT YOU WILL SEE\nA panel with what the helper decodes and how it is doing (running, restarted, stalled, stopped and why). Callsigns, addresses, serial numbers and message text appear exactly as the program prints them.\n\nHOW TO START\nFirst install the helper program WSJT-X and OnAir. The copy of FoxSDR from the website cannot install it, so this plugin cannot be used there. No preset: with the program installed, point 'Program folder' or 'Program file' at it, and choose the mode in 'Mode', then press START on its row.\n\nDETAILS\n\nEarlier summary: Runs WSJT-X and OnAir as a companion program next to FoxSDR and shows what it decodes: FST4, FST4W and Q65.\n\nA companion plugin for WSJT-X and OnAir (WSJT-X weak-signal modes (FST4, FST4W, Q65)). The decoder itself is a separate program that you add; this small plugin starts it, feeds it the signal of the radio you give it, and shows what it decodes and how it is doing (running, restarted, stalled, stopped and why). Several companions can run at the same time, each on its own radio. This program cannot hide identifiers: whatever it decodes (callsigns, addresses, serial numbers, message text) is shown exactly as the program prints it. The program's source is published at https://github.com/wonderingStars/foxsdr-companions.\n\nModes and what to search for: FST4 60 s; FST4W 120 s; Q65 60 s sub-mode A.\n\nSearch words: eme fst4 fst4w lf mf q65 wsjt wspr.",
       "category": "companions",
       "experimental": true,
-      "whatsNew": "0.1.2: names the repository that holds the program's source, says on its row whether the program can hide identifiers, and shows fldigimodes as GPL-3.0-only. 0.1.1: tells the host which radio it runs on and reports a companion that crashed, stalled, broke or was given up on (a count, nothing else).",
-      "published": "2026-11-16",
+      "whatsNew": "0.1.3: No change in what it does. Rebuilt so that a fault inside it can be named. 0.1.2: names the repository that holds the program's source, says on its row whether the program can hide identifiers, and shows fldigimodes as GPL-3.0-only. 0.1.1: tells the host which radio it runs on and reports a companion that crashed, stalled, broke or was given up on (a count, nothing else).",
+      "published": "2026-12-08",
       "screenshots": [],
       "legalNotice": "The companion program is separate software under its own licence (GPL-3.0-or-later) and is not included. Nothing here decodes encrypted traffic or transmits. Check what you may receive where you live.",
       "companion": {
@@ -4171,9 +4171,9 @@
         {
           "os": "windows",
           "arch": "x64",
-          "file": "companion-weakmodes2-0.1.2-abi3-win-x64.dll",
-          "url": "https://raw.githubusercontent.com/wonderingStars/foxsdr-plugins/master/plugins/companion-weakmodes2-0.1.2-abi3-win-x64.dll",
-          "sha256": "0cc09b428e4cdacad68a1aca900b9423b8d6ee0b300ad8e113ba482a44abec20",
+          "file": "companion-weakmodes2-0.1.3-abi3-win-x64.dll",
+          "url": "https://raw.githubusercontent.com/wonderingStars/foxsdr-plugins/master/plugins/companion-weakmodes2-0.1.3-abi3-win-x64.dll",
+          "sha256": "ed0ad9a49d673aeb9179d09022936a7d4d85b9801bedae52a3ee5bc90d244d23",
           "sizeBytes": 563200
         }
       ]
@@ -4181,7 +4181,7 @@
     {
       "id": "companion-fldigimodes",
       "name": "Olivia, Contestia, MFSK, MT63 and THOR - fldigi companion",
-      "version": "0.1.2",
+      "version": "0.1.3",
       "author": "FoxSDR project",
       "licence": "Free to use, source not published",
       "abiVersion": 3,
@@ -4193,8 +4193,8 @@
       "description": "WHAT YOU NEED\nThe separate helper program fldigi, which is not part of FoxSDR. It listens to the audio of the radio you give it. The store's 'PSK31, Olivia, MFSK16 and DominoEX Decoder' already covers some of these modes.\n\nWHAT YOU WILL SEE\nA panel with what the helper decodes and how it is doing (running, restarted, stalled, stopped and why). Callsigns, addresses, serial numbers and message text appear exactly as the program prints them.\n\nHOW TO START\nFirst install the helper program fldigi. The copy of FoxSDR from the website cannot install it, so this plugin cannot be used there. No preset: with the program installed, point 'Program folder' or 'Program file' at it, and choose the mode in 'Mode' (Olivia 8/500 by default), then press START on its row.\n\nDETAILS\n\nEarlier summary: Runs fldigi as a companion program next to FoxSDR and shows what it decodes: Olivia, Contestia, MFSK, MT63 and THOR.\n\nA companion plugin for fldigi (Olivia, Contestia, MFSK, MT63 and THOR (fldigi)). The decoder itself is a separate program that you add; this small plugin starts it, feeds it the signal of the radio you give it, and shows what it decodes and how it is doing (running, restarted, stalled, stopped and why). Several companions can run at the same time, each on its own radio. This program cannot hide identifiers: whatever it decodes (callsigns, addresses, serial numbers, message text) is shown exactly as the program prints it. The program's source is published at https://github.com/wonderingStars/foxsdr-companions.\n\nModes and what to search for: Olivia 8/500; Olivia 16/500; Olivia 32/1000; Contestia 8/500; Contestia 16/500; MFSK4; MFSK8; MFSK11; MFSK16; MFSK22; MFSK31; MFSK32; MFSK64; MFSK128; MFSK64L; MFSK128L; MT63-500 short; MT63-500 long; MT63-1000 short; MT63-1000 long; MT63-2000 short; MT63-2000 long; THOR Micro; THOR 4; THOR 5; THOR 8; THOR 11; THOR 16; THOR 22; THOR 25x4; THOR 50x1; THOR 50x2; THOR 100; RSID only (the mode announcer).\n\nSearch words: contestia id mfsk mt63 olivia reed rsid solomon thor.",
       "category": "companions",
       "experimental": true,
-      "whatsNew": "0.1.2: names the repository that holds the program's source, says on its row whether the program can hide identifiers, and shows fldigimodes as GPL-3.0-only. 0.1.1: tells the host which radio it runs on and reports a companion that crashed, stalled, broke or was given up on (a count, nothing else).",
-      "published": "2026-11-16",
+      "whatsNew": "0.1.3: No change in what it does. Rebuilt so that a fault inside it can be named. 0.1.2: names the repository that holds the program's source, says on its row whether the program can hide identifiers, and shows fldigimodes as GPL-3.0-only. 0.1.1: tells the host which radio it runs on and reports a companion that crashed, stalled, broke or was given up on (a count, nothing else).",
+      "published": "2026-12-08",
       "screenshots": [],
       "legalNotice": "The companion program is separate software under its own licence (GPL-3.0-only) and is not included. Nothing here decodes encrypted traffic or transmits. Check what you may receive where you live.",
       "companion": {
@@ -4215,9 +4215,9 @@
         {
           "os": "windows",
           "arch": "x64",
-          "file": "companion-fldigimodes-0.1.2-abi3-win-x64.dll",
-          "url": "https://raw.githubusercontent.com/wonderingStars/foxsdr-plugins/master/plugins/companion-fldigimodes-0.1.2-abi3-win-x64.dll",
-          "sha256": "845f445d0f23270b4a1629d9870ac0850264eb8c28ebc784ddc87ece0a3ba0e2",
+          "file": "companion-fldigimodes-0.1.3-abi3-win-x64.dll",
+          "url": "https://raw.githubusercontent.com/wonderingStars/foxsdr-plugins/master/plugins/companion-fldigimodes-0.1.3-abi3-win-x64.dll",
+          "sha256": "9421456655db91d866140af9884da6744372383e5b681c49628d0398f5a703ed",
           "sizeBytes": 563200
         }
       ]
@@ -4270,7 +4270,7 @@
     {
       "id": "companion-msumrcal",
       "name": "Meteor MSU-MR calibration - SatDump companion",
-      "version": "0.1.2",
+      "version": "0.1.3",
       "author": "FoxSDR project",
       "licence": "Free to use, source not published",
       "abiVersion": 3,
@@ -4282,8 +4282,8 @@
       "description": "WHAT YOU NEED\nThe separate helper program SatDump, which is not part of FoxSDR. It reads a text file of the T and P lines a Meteor LRPT decoder wrote, named in 'Text file'; it does not listen to a radio or a satellite signal.\n\nWHAT YOU WILL SEE\nA panel with what the helper decodes and how it is doing (running, restarted, stalled, stopped and why). Callsigns, addresses, serial numbers and message text appear exactly as the program prints them.\n\nHOW TO START\nFirst install the helper program SatDump. The copy of FoxSDR from the website cannot install it, so this plugin cannot be used there. No preset: with the program installed, point 'Program folder' or 'Program file' at it, then press START on its row.\n\nDETAILS\n\nEarlier summary: Runs SatDump as a companion program next to FoxSDR and shows what it decodes: Meteor MSU-MR calibration.\n\nA companion plugin for SatDump (Meteor MSU-MR infrared calibration (SatDump)). The decoder itself is a separate program that you add; this small plugin starts it, feeds it the signal of the radio you give it, and shows what it decodes and how it is doing (running, restarted, stalled, stopped and why). Several companions can run at the same time, each on its own radio. This program cannot hide identifiers: whatever it decodes (callsigns, addresses, serial numbers, message text) is shown exactly as the program prints it. The program's source is published at https://github.com/wonderingStars/foxsdr-companions.\n\nModes and what to search for: Meteor MSU-MR calibration (text lines from a file).\n\nSearch words: calibration infrared lrpt meteor msu-mr satellite.",
       "category": "companions",
       "experimental": true,
-      "whatsNew": "0.1.2: names the repository that holds the program's source, says on its row whether the program can hide identifiers, and shows fldigimodes as GPL-3.0-only. 0.1.1: tells the host which radio it runs on and reports a companion that crashed, stalled, broke or was given up on (a count, nothing else).",
-      "published": "2026-11-16",
+      "whatsNew": "0.1.3: No change in what it does. Rebuilt so that a fault inside it can be named. 0.1.2: names the repository that holds the program's source, says on its row whether the program can hide identifiers, and shows fldigimodes as GPL-3.0-only. 0.1.1: tells the host which radio it runs on and reports a companion that crashed, stalled, broke or was given up on (a count, nothing else).",
+      "published": "2026-12-08",
       "screenshots": [],
       "legalNotice": "The companion program is separate software under its own licence (GPL-3.0-only) and is not included. Nothing here decodes encrypted traffic or transmits. Check what you may receive where you live.",
       "companion": {
@@ -4304,17 +4304,17 @@
         {
           "os": "windows",
           "arch": "x64",
-          "file": "companion-msumrcal-0.1.2-abi3-win-x64.dll",
-          "url": "https://raw.githubusercontent.com/wonderingStars/foxsdr-plugins/master/plugins/companion-msumrcal-0.1.2-abi3-win-x64.dll",
-          "sha256": "3d18d931e724d8f4b2578917c25e45b438e90f9a31e20b8d84853596dfd6aec4",
-          "sizeBytes": 563200
+          "file": "companion-msumrcal-0.1.3-abi3-win-x64.dll",
+          "url": "https://raw.githubusercontent.com/wonderingStars/foxsdr-plugins/master/plugins/companion-msumrcal-0.1.3-abi3-win-x64.dll",
+          "sha256": "9b68a037a06573d2412b19f792f6df5cebaea52b3558b3cde12b20c2963f6397",
+          "sizeBytes": 562688
         }
       ]
     },
     {
       "id": "companion-mdc",
       "name": "MDC-1200 and Fleetsync I - mdc-encode-decode companion",
-      "version": "0.1.2",
+      "version": "0.1.3",
       "author": "FoxSDR project",
       "licence": "Free to use, source not published",
       "abiVersion": 3,
@@ -4326,8 +4326,8 @@
       "description": "WHAT YOU NEED\nThe separate helper program mdc-encode-decode, which is not part of FoxSDR. It listens to the audio of the radio you give it.\n\nWHAT YOU WILL SEE\nA panel with what the helper decodes and how it is doing (running, restarted, stalled, stopped and why). 'Hide identifiers' is ticked by default, so callsigns, addresses and serial numbers are left out.\n\nHOW TO START\nFirst install the helper program mdc-encode-decode. The copy of FoxSDR from the website cannot install it, so this plugin cannot be used there. No preset: with the program installed, point 'Program folder' or 'Program file' at it, and choose the mode in 'Mode', then press START on its row.\n\nDETAILS\n\nEarlier summary: Runs mdc-encode-decode as a companion program next to FoxSDR and shows what it decodes: MDC-1200 and Fleetsync I.\n\nA companion plugin for mdc-encode-decode (MDC-1200 and Fleetsync I). The decoder itself is a separate program that you add; this small plugin starts it, feeds it the signal of the radio you give it, and shows what it decodes and how it is doing (running, restarted, stalled, stopped and why). Several companions can run at the same time, each on its own radio. It has a switch to hide identifiers (Hide identifiers, on by default), so callsigns, addresses and serial numbers are left out unless you turn it off. The program's source is published at https://github.com/wonderingStars/foxsdr-companions.\n\nModes and what to search for: MDC-1200; Fleetsync I.\n\nSearch words: fleetsync kenwood mdc motorola.",
       "category": "companions",
       "experimental": true,
-      "whatsNew": "0.1.2: names the repository that holds the program's source, says on its row whether the program can hide identifiers, and shows fldigimodes as GPL-3.0-only. 0.1.1: tells the host which radio it runs on and reports a companion that crashed, stalled, broke or was given up on (a count, nothing else).",
-      "published": "2026-11-16",
+      "whatsNew": "0.1.3: No change in what it does. Rebuilt so that a fault inside it can be named. 0.1.2: names the repository that holds the program's source, says on its row whether the program can hide identifiers, and shows fldigimodes as GPL-3.0-only. 0.1.1: tells the host which radio it runs on and reports a companion that crashed, stalled, broke or was given up on (a count, nothing else).",
+      "published": "2026-12-08",
       "screenshots": [],
       "legalNotice": "The companion program is separate software under its own licence (GPL-2.0-only) and is not included. Nothing here decodes encrypted traffic or transmits. Check what you may receive where you live.",
       "companion": {
@@ -4348,9 +4348,9 @@
         {
           "os": "windows",
           "arch": "x64",
-          "file": "companion-mdc-0.1.2-abi3-win-x64.dll",
-          "url": "https://raw.githubusercontent.com/wonderingStars/foxsdr-plugins/master/plugins/companion-mdc-0.1.2-abi3-win-x64.dll",
-          "sha256": "cb3770e21609a9e3da9220ee477fea676b02acf4b3f764c0747dc54ba10ff048",
+          "file": "companion-mdc-0.1.3-abi3-win-x64.dll",
+          "url": "https://raw.githubusercontent.com/wonderingStars/foxsdr-plugins/master/plugins/companion-mdc-0.1.3-abi3-win-x64.dll",
+          "sha256": "713d6d95dfbe75ac0a73738ad5e018a3702b2cf7a09187c231c2d48ece696945",
           "sizeBytes": 563200
         }
       ]
